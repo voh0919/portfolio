@@ -387,7 +387,7 @@ mark{background:linear-gradient(transparent 58%,#cdd5ff 58%,#cdd5ff 92%,transpar
         <p class="tag">Hangman, spelled with your hands</p>
         <dl class="meta"><div><dt>Role</dt><dd>Project lead</dd></div><div><dt>Program</dt><dd>Princeton AI4ALL, 1 of 30 students</dd></div><div><dt>Timeline</dt><dd>Summer 2024</dd></div><div><dt>Tools</dt><dd>MediaPipe, PyTorch, ONNX</dd></div></dl>
         <p class="sn">01 · Overview</p>
-        <h3>What if practice felt like play?</h3>
+        <h3>Spelled, not typed</h3>
         <p class="q">What if practising fingerspelling felt like a game?</p>
         <p>At Princeton AI4ALL, a fully funded summer program in machine learning and AI ethics, I led a team building SignMan: hangman you play in American Sign Language. You fingerspell letters to your webcam, and a model running in your browser turns your signs into guesses.</p>
         <p class="sn">02 · How it works</p>
@@ -447,7 +447,7 @@ mark{background:linear-gradient(transparent 58%,#cdd5ff 58%,#cdd5ff 92%,transpar
         <p class="tag">No meal swipe left behind</p>
         <dl class="meta"><div><dt>Role</dt><dd>Growth Strategist</dd></div><div><dt>Company</dt><dd>Bijective Markets</dd></div><div><dt>Timeline</dt><dd>Nov 2026 to now</dd></div><div><dt>Scope</dt><dd>Growth, marketing, product design</dd></div></dl>
         <p class="sn">01 · Overview</p>
-        <h3>No swipe left behind</h3>
+        <h3>Waste not, pay less</h3>
         <p class="q">How might we make sure no meal swipe goes to waste?</p>
         <p>Block Market is a campus dining marketplace. Students with extra meal swipes order food for classmates, who pay less than restaurant prices, and the sellers earn money for meals they would otherwise waste.</p>
         <p class="sn">02 · The problem</p>
@@ -886,6 +886,29 @@ const hint=on=>[book,spread,pgL,pgR].forEach(e=>e.style.willChange=on?'transform
 const fromRect=()=>{const el=origin&&document.contains(origin)?origin:null;if(!el)return null;const r=el.getBoundingClientRect();if(!r.width||r.bottom<0||r.top>innerHeight)return null;const w=bw.getBoundingClientRect();
  const pw=mob()?w.width:w.width/2;return{dx:r.left+r.width/2-(w.left+w.width/2),dy:r.top+r.height/2-(w.top+w.height/2),s:Math.max(.12,Math.min(r.width/pw,1))}};
 
+
+/* ---------- genie helpers ---------- */
+let gClick={x:0,y:0,t:-1e9},gOrigin=null;
+addEventListener('pointerdown',e=>{gClick={x:e.clientX,y:e.clientY,t:performance.now()}},true);
+const originPoint=(preferTile)=>{if(!preferTile&&performance.now()-gClick.t<1500)return{x:gClick.x,y:gClick.y};
+ const el=origin&&document.contains(origin)?origin:null;if(el){const r=el.getBoundingClientRect();if(r.width&&r.bottom>0&&r.top<innerHeight)return{x:r.left+r.width/2,y:r.top+r.height/2}}
+ return{x:innerWidth/2,y:innerHeight-20}};
+/* four keyframe outlines (TL, TR, BR, BL), from a point to the full page */
+const genie=o=>{const r=book.getBoundingClientRect(),W=r.width,H=r.height,ox=o.x-r.left,oy=o.y-r.top,L=(a,b,t)=>a+(b-a)*t;
+ const dx=(ox-W/2)/W,dy=(oy-H/2)/H,P=pts=>'polygon('+pts.map(p=>p[0].toFixed(1)+'px '+p[1].toFixed(1)+'px').join(',')+')';
+ const pt=[ox,oy],f0=P([pt,pt,pt,pt]);
+ if(Math.abs(dy)>=Math.abs(dx)){const nb=oy>H/2,ny=nb?H:0,fy=nb?0:H,w1=W*.05,
+  near1=[[ox-w1,L(oy,ny,.45)],[ox+w1,L(oy,ny,.45)]],far1=[[L(ox,0,.55),L(oy,fy,.7)],[L(ox,W,.55),L(oy,fy,.7)]],
+  near2=[[L(ox,0,.6),ny],[L(ox,W,.6),ny]],far2=[[0,fy],[W,fy]],
+  ord=(n,f)=>nb?[f[0],f[1],n[1],n[0]]:[n[0],n[1],f[1],f[0]];
+  return[f0,P(ord(near1,far1)),P(ord(near2,far2)),P(ord([[0,ny],[W,ny]],[[0,fy],[W,fy]]))]}
+ const nr=ox>W/2,nx=nr?W:0,fx=nr?0:W,h1=H*.05,
+  near1=[[L(ox,nx,.45),oy-h1],[L(ox,nx,.45),oy+h1]],far1=[[L(ox,fx,.7),L(oy,0,.55)],[L(ox,fx,.7),L(oy,H,.55)]],
+  near2=[[nx,L(oy,0,.6)],[nx,L(oy,H,.6)]],
+  ord=(n,f)=>nr?[f[0],n[0],n[1],f[1]]:[n[0],f[0],f[1],n[1]];
+ return[f0,P(ord(near1,far1)),P(ord(near2,[[fx,0],[fx,H]])),P(ord([[nx,0],[nx,H]],[[fx,0],[fx,H]]))]};
+/* the contents lean toward the origin while they pour out */
+const gSkew=o=>{const r=book.getBoundingClientRect();return{x:(o.x-(r.left+r.width/2))*.35,y:(o.y-(r.top+r.height/2))*.35}};
 const openBook=async(k,hash=true)=>{if(busy)return;if(isCase(k))k=(k+projs.length)%projs.length;
  if(!sheet.hidden){if(k!==cur&&isCase(k)&&isCase(cur))turn(k,k>cur?1:-1,hash);else if(k!==cur){busy=true;await done(spread.animate([{opacity:1},{opacity:0}],{duration:180,easing:IN}));cur=k;fill(k);if(hash)setHash(k);spread.animate([{opacity:0},{opacity:1}],{duration:320,easing:DEC});rise(pgR,0);busy=false}return}
  busy=true;cur=k;lastFocus=lastFocus||document.activeElement;origin=isCase(k)?projs[k].querySelector('.tile'):(origin||document.querySelector(`a[href="#${k}"]`));
@@ -893,24 +916,20 @@ const openBook=async(k,hash=true)=>{if(busy)return;if(isCase(k))k=(k+projs.lengt
  const f=fromRect();requestAnimationFrame(()=>sheet.classList.add('open'));book.focus({preventScroll:true});
  if(RM){busy=false;return}
  hint(true);
- const start=f?`translate(${f.dx}px,${f.dy}px) scale(${f.s})`:'translateY(24px) scale(.94)';
- if(mob()){await done(book.animate([{transform:start,opacity:0},{opacity:1,offset:.2},{transform:'none',opacity:1}],{duration:620,easing:OUT}));rise(pgR,0);hint(false);busy=false;return}
- /* three overlapping motions: the page grows out of its tile; then, together,
-    the spread slides to centre while the right page swings open from the fold */
- book.animate([{transform:start,opacity:0},{opacity:1,offset:.25},{transform:'none',opacity:1}],{duration:620,easing:OUT});
- spread.animate([{transform:'translateX(25%)'},{transform:'translateX(0)'}],{duration:780,delay:360,easing:INOUT,fill:'backwards'});
- const a=pgR.animate([{transform:'rotateY(-180deg)'},{transform:'rotateY(0deg)'}],{duration:780,delay:360,easing:INOUT,fill:'backwards'});
- rise(pgR,820);await done(a);hint(false);busy=false};
+ /* genie: the booklet pours out of the spot you clicked, narrow edge first */
+ gOrigin=originPoint();
+ const g=genie(gOrigin);
+ book.animate([{clipPath:g[0],opacity:0},{clipPath:g[1],opacity:1,offset:.38},{clipPath:g[2],offset:.72},{clipPath:g[3]}],{duration:820,easing:'cubic-bezier(.55,0,.25,1)'});
+ const sk=gSkew(gOrigin);
+ await done(spread.animate([{transform:`translate(${sk.x}px,${sk.y}px) scale(.92)`},{transform:'none'}],{duration:820,easing:'cubic-bezier(.3,0,.15,1)'}));
+ rise(pgR,0);hint(false);busy=false};
 
 const closeBook=async()=>{if(sheet.hidden||busy)return;busy=true;
  if(location.hash){try{history.replaceState(null,'',location.href.split('#')[0])}catch(e){}}
- const f=fromRect(),end=f?`translate(${f.dx}px,${f.dy}px) scale(${f.s})`:'translateY(20px) scale(.95)';
  sheet.classList.remove('open');
- if(!RM){hint(true);
-  if(mob())await done(book.animate([{transform:'none',opacity:1},{opacity:1,offset:.6},{transform:end,opacity:0}],{duration:440,easing:INOUT,fill:'forwards'}));
-  else{pgR.animate([{transform:'rotateY(0deg)'},{transform:'rotateY(-180deg)'}],{duration:560,easing:INOUT,fill:'forwards'});
-   spread.animate([{transform:'translateX(0)'},{transform:'translateX(25%)'}],{duration:560,easing:INOUT,fill:'forwards'});
-   await done(book.animate([{transform:'none',opacity:1},{opacity:1,offset:.6},{transform:end,opacity:0}],{duration:460,delay:420,easing:'cubic-bezier(.4,0,.2,1)',fill:'both'}))}}
+ if(!RM){hint(true);const o=fromRect()?originPoint(true):(gOrigin||originPoint(true)),g=genie(o),sk=gSkew(o);
+  spread.animate([{transform:'none'},{transform:`translate(${sk.x}px,${sk.y}px) scale(.92)`}],{duration:640,easing:'cubic-bezier(.6,0,.85,.5)',fill:'forwards'});
+  await done(book.animate([{clipPath:g[3]},{clipPath:g[2],offset:.3},{clipPath:g[1],opacity:1,offset:.62},{clipPath:g[0],opacity:0}],{duration:640,easing:'cubic-bezier(.6,0,.85,.5)',fill:'forwards'}))}
  sheet.hidden=true;[book,spread,pgL,pgR].forEach(e=>e.getAnimations().forEach(a=>a.cancel()));hint(false);sheet.querySelectorAll('video').forEach(v=>v.pause());
  document.documentElement.classList.remove('lock');mSrc=mDst=null;cur=null;origin=null;busy=false;
  if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true});lastFocus=null};
