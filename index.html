@@ -318,32 +318,35 @@ em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:40
 @media(prefers-reduced-motion:reduce){.rv{opacity:1!important;transform:none!important;transition:none!important}}
 
 .hero .slash{grid-template-columns:minmax(0,1fr)!important;row-gap:6px;margin-top:24px}
+
+mark{background:linear-gradient(transparent 58%,#cdd5ff 58%,#cdd5ff 92%,transparent 92%);color:inherit;padding:0 .04em}
+.proj .out em{font-size:1.12em}
 </style>
 </head>
 <body>
 <nav><div class="wrap"><a class="home" href="#top">Vivian Oh</a><ul id="navList"><span class="ind" id="ind" aria-hidden="true"></span><li><a href="#work">Work</a></li><li><a href="#play">Play</a></li><li><a href="#about">About</a></li></ul></div></nav>
 
 <header class="hero wrap" id="top">
-  <h1 class="rise">Hi, I'm Vivian. I design products, <em>build</em> them, then help them <em>grow</em><span class="jelly" id="jelly" title="Hi, I'm Gloop. Click me."><svg viewBox="-50 -50 100 100" id="jellySvg" aria-hidden="true"></svg></span></h1>
+  <h1 class="rise">Hello, I'm Vivian. I make software that feels <mark>a little alive</mark>, then help it <em>grow</em><span class="jelly" id="jelly" title="Hi, I'm Gloop. Click me."><svg viewBox="-50 -50 100 100" id="jellySvg" aria-hidden="true"></svg></span></h1>
   <div class="status rise d2"><span class="pill"><i class="dot"></i>Open to summer 2027 internships</span><span class="pill muted">Pittsburgh, <time id="clock">4:00 pm</time></span></div>
   <ul class="slash rise d3">
-    <li>Growth Strategist at Bijective Markets</li>
-    <li>Information Systems at Carnegie Mellon</li>
+    <li>Growing a campus marketplace at Bijective Markets</li>
+    <li>Studying Information Systems at Carnegie Mellon</li>
   </ul>
 </header>
 
 <section id="work"><div class="wrap">
-  <div class="label"><h2>Selected work</h2><span>Four projects</span></div>
+  <div class="label"><h2>Things I've made</h2><span>Four, so far</span></div>
   <div class="grid">
     <article class="proj" data-slug="contract-manager">
-      <div class="tile" data-cursor="Read the case study" style="background:#f1f1ee"><svg id="sSol" viewBox="0 0 400 300" role="img" aria-label="A click sends approved projects from the pre-referendum table to the post-referendum table"></svg></div>
+      <div class="tile" data-cursor="Open the book" style="background:#f1f1ee"><svg id="sSol" viewBox="0 0 400 300" role="img" aria-label="A click sends approved projects from the pre-referendum table to the post-referendum table"></svg></div>
       <div class="cap"><h3>Contract Manager</h3><span>Client project · 2025 to 2026</span></div>
-      <p class="out">Replacing an architecture firm's error-prone spreadsheets with one workflow.</p>
+      <p class="out">Rescuing a school-building firm from <em>its own spreadsheets</em>.</p>
       <div class="chips2"><span>Real client</span><span>Deployed on AWS</span><span>Team of 3</span></div>
-      <div class="morerow"><button type="button" class="more">Read the case study <span>→</span></button><em class="rt"></em></div>
+      <div class="morerow"><button type="button" class="more">Open the book <span>→</span></button><em class="rt"></em></div>
       <template>
         <h2>Contract Manager</h2>
-        <p class="tag">Replacing an architecture firm's error-prone spreadsheets with one workflow</p>
+        <p class="tag">Rescuing a school-building firm from its own spreadsheets</p>
         <dl class="meta"><div><dt>Client</dt><dd>Solutions Architecture</dd></div><div><dt>Team</dt><dd>Me, Liam and Martina</dd></div><div><dt>Timeline</dt><dd>Sep 2025 to June 2026</dd></div><div><dt>Tools</dt><dd>React, Express, PostgreSQL, AWS, Gemini</dd></div></dl>
         <p class="sn">01 · Overview</p>
         <h3>Our first real client</h3>
@@ -362,23 +365,23 @@ em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:40
         <p><b>Prompts, tested.</b> We compared prompting approaches, and role-based prompts produced rows closest to the firm's real spreadsheets. Scanned PDFs go straight to Gemini's vision model, which turned out faster than extracting text first.</p>
         <p><b>Keep the deliverable.</b> Clients already expected Google Sheets, so exports land there in the same format instead of asking anyone to change.</p>
         <p class="sn">05 · Where it stands</p>
-        <h3>Deployed, with a trial next</h3>
+        <h3>So, did it work?</h3>
         <p>The app runs on AWS. Next is a trial period with the firm's staff, so they can log real issues before we hand it over.</p>
         <p class="sn">06 · What I learned</p>
-        <h3>Lessons I'll keep</h3>
+        <h3>Things I'd tell past me</h3>
         <ul><li>Know exactly what you're paying for. Our first month on AWS cost $120 we didn't expect.</li><li>It's fine to switch tools partway through when something fits better.</li><li>Build with security in mind from day one, for users and for yourself.</li></ul>
         <p class="lk"><a href="https://github.com/voh0919/Solutions-Architecture">Read the project overview</a></p>
       </template>
     </article>
     <article class="proj" data-slug="signman">
-      <div class="tile" data-cursor="Read the case study" style="background:#eceaff"><svg id="sSign" viewBox="0 0 400 300" role="img" aria-label="A tracked hand fingerspells B, A, B, Y, and each letter drops into a hangman word"></svg></div>
+      <div class="tile" data-cursor="Open the book" style="background:#eceaff"><svg id="sSign" viewBox="0 0 400 300" role="img" aria-label="A tracked hand fingerspells B, A, B, Y, and each letter drops into a hangman word"></svg></div>
       <div class="cap"><h3>SignMan</h3><span>Princeton AI4ALL · 2024</span></div>
-      <p class="out">Turning ASL practice into a game of hangman.</p>
+      <p class="out">Hangman, <em>spelled with your hands</em>.</p>
       <div class="chips2"><span>Live and playable</span><span>1 of 30 selected</span><span>Runs in your browser</span></div>
-      <div class="morerow"><button type="button" class="more">Read the case study <span>→</span></button><em class="rt"></em></div>
+      <div class="morerow"><button type="button" class="more">Open the book <span>→</span></button><em class="rt"></em></div>
       <template>
         <h2>SignMan</h2>
-        <p class="tag">Turning ASL practice into a game of hangman</p>
+        <p class="tag">Hangman, spelled with your hands</p>
         <dl class="meta"><div><dt>Role</dt><dd>Project lead</dd></div><div><dt>Program</dt><dd>Princeton AI4ALL, 1 of 30 students</dd></div><div><dt>Timeline</dt><dd>Summer 2024</dd></div><div><dt>Tools</dt><dd>MediaPipe, PyTorch, ONNX</dd></div></dl>
         <p class="sn">01 · Overview</p>
         <h3>What if practice felt like play?</h3>
@@ -397,20 +400,20 @@ em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:40
         <p><b>Private by default.</b> Everything runs in your browser. No video is ever uploaded.</p>
         <p><b>Be honest about limits.</b> J and Z need motion, which the model can't read, so the on-screen keyboard covers them. The whole game also works without a camera.</p>
         <p class="sn">05 · Where it stands</p>
-        <h3>Live and free to play</h3>
+        <h3>Go on, try it</h3>
         <p>Open the link, allow your camera and start signing.</p>
         <p class="lk"><a href="https://voh0919.github.io/SignMan/">Play SignMan</a> <a href="https://github.com/voh0919/SignMan">GitHub</a></p>
       </template>
     </article>
     <article class="proj" data-slug="gloop">
-      <div class="tile" data-cursor="Poke it, or open the case study" style="background:#e3ebff" id="gloopTile"><svg id="sGloop" viewBox="0 0 400 300" role="img" aria-label="Gloop's jelly creature shrinks as time runs out, asks a friend for more, and springs back when they say yes"></svg></div>
+      <div class="tile" data-cursor="Poke it" style="background:#e3ebff" id="gloopTile"><svg id="sGloop" viewBox="0 0 400 300" role="img" aria-label="Gloop's jelly creature shrinks as time runs out, asks a friend for more, and springs back when they say yes"></svg></div>
       <div class="cap"><h3>Gloop</h3><span>Personal project · 2026</span></div>
-      <p class="out">Letting your friends hold the key to your screen time.</p>
+      <p class="out">Screen time, held by <em>your friends</em>.</p>
       <div class="chips2"><span>SwiftUI prototype</span><span>Solo</span><span>Motion-first</span></div>
-      <div class="morerow"><button type="button" class="more">Read the case study <span>→</span></button><em class="rt"></em></div>
+      <div class="morerow"><button type="button" class="more">Open the book <span>→</span></button><em class="rt"></em></div>
       <template>
         <h2>Gloop</h2>
-        <p class="tag">Letting your friends hold the key to your screen time</p>
+        <p class="tag">Screen time, held by your friends</p>
         <dl class="meta"><div><dt>Role</dt><dd>Designer and developer</dd></div><div><dt>Team</dt><dd>Solo project</dd></div><div><dt>Platform</dt><dd>iPhone, iOS 17</dd></div><div><dt>Tools</dt><dd>SwiftUI, Supabase</dd></div></dl>
         <p class="sn">01 · Overview</p>
         <h3>Limits are easy to ignore</h3>
@@ -425,20 +428,20 @@ em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:40
         <p><b>A playful no.</b> Turning down a friend is the hardest part of holding their key, so saying no is a goo splat instead of a cold rejection.</p>
         <p><b>Consent first.</b> Inviting someone walks through who holds the key, buddy or family, and a consent screen. A setting decides how answers count once two or more people hold your key.</p>
         <p class="sn">04 · Where it stands</p>
-        <h3>A working prototype</h3>
+        <h3>Alive, in the Simulator</h3>
         <p>It runs on mock data so the whole flow can be tried in the Simulator, and sign-in with email, Google and Apple already runs on Supabase.</p>
         <p class="lk"><a href="https://github.com/voh0919/Gloop">See the code on GitHub</a></p>
       </template>
     </article>
     <article class="proj" data-slug="block-market">
-      <div class="tile" data-cursor="Read the case study" style="background:#eaf5cf"><svg id="sBlock" viewBox="0 0 400 300" role="img" aria-label="An order travels to a student with spare meal swipes, the meal travels back, and the seller gets paid"></svg></div>
+      <div class="tile" data-cursor="Open the book" style="background:#eaf5cf"><svg id="sBlock" viewBox="0 0 400 300" role="img" aria-label="An order travels to a student with spare meal swipes, the meal travels back, and the seller gets paid"></svg></div>
       <div class="cap"><h3>Block Market</h3><span>Bijective Markets · 2026 to now</span></div>
-      <p class="out">Growing a marketplace that turns spare meal swipes into cheaper meals.</p>
+      <p class="out">No meal swipe <em>left behind</em>.</p>
       <div class="chips2"><span>Live product</span><span>4 campuses</span><span>Just started</span></div>
-      <div class="morerow"><button type="button" class="more">Read the case study <span>→</span></button><em class="rt"></em></div>
+      <div class="morerow"><button type="button" class="more">Open the book <span>→</span></button><em class="rt"></em></div>
       <template>
         <h2>Block Market</h2>
-        <p class="tag">Growing a marketplace that turns spare meal swipes into cheaper meals</p>
+        <p class="tag">No meal swipe left behind</p>
         <dl class="meta"><div><dt>Role</dt><dd>Growth Strategist</dd></div><div><dt>Company</dt><dd>Bijective Markets</dd></div><div><dt>Timeline</dt><dd>Nov 2026 to now</dd></div><div><dt>Scope</dt><dd>Growth, marketing, product design</dd></div></dl>
         <p class="sn">01 · Overview</p>
         <h3>No swipe left behind</h3>
@@ -454,7 +457,7 @@ em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:40
         <h3>Growth and product, both sides</h3>
         <p>I joined in November 2026. I work on bringing in buyers and sellers across CMU, Pitt, Duquesne and NYU, and on designing new product features in Figma.</p>
         <p class="sn">05 · Where it stands</p>
-        <h3>Just getting started</h3>
+        <h3>Stay tuned</h3>
         <p>Block Market is live. My part is new, and I'll add results here as they come in.</p>
         <p class="lk"><a href="https://blockmarket.app">Visit blockmarket.app</a></p>
       </template>
@@ -537,14 +540,14 @@ em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:40
 </template>
 
 <section id="play"><div class="wrap">
-  <div class="label"><h2>Play</h2><span>Little things I built to learn. Poke them.</span></div>
+  <div class="label"><h2>Little experiments</h2><span>Built to learn, kept because they're fun. Poke them.</span></div>
   <div class="toys">
 
     <article class="toy">
       <div class="box" style="background:#ffe8f0"><svg id="tBeat" viewBox="0 0 400 260" role="img" aria-label="A ball bouncing on each of four beats, with a rhyme word dropping on beat four"></svg>
         <div class="ctl top"><button type="button" class="ic" id="beatSound" aria-pressed="false" aria-label="Turn sound on" title="Sound"><svg viewBox="0 0 20 20"><path d="M3 8h3l4-4v12l-4-4H3z" fill="currentColor"/><path id="wave" d="M13 7c1.5 1.6 1.5 4.4 0 6M15.5 5c2.8 2.8 2.8 7.2 0 10" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" opacity=".3"/></svg></button><button type="button" class="ic" id="beatWord" aria-label="New rhymes" title="New rhymes"><svg viewBox="0 0 20 20"><path d="M3 6h9l-2.5-2.5M17 14H8l2.5 2.5" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
       <div class="cap"><h3>Freestyle Frenzy</h3><span>Luau</span></div>
-      <p>Roblox rap practice: rhymes drop on beat four.</p>
+      <p>Rap practice where the beat tells you when to rhyme.</p>
       <div class="links"><a href="https://github.com/voh0919/Freestyle-Frenzy">GitHub</a></div>
     </article>
 
@@ -552,7 +555,7 @@ em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:40
       <div class="box" id="shadeBox" style="background:#f7efe6;cursor:none"><svg id="tShade" viewBox="0 0 400 260" role="img" aria-label="Move over the still life to pick a shade"></svg>
         <div class="swatch" id="swatch" aria-live="polite"><i id="swC"></i><span><b id="swN">Peach fuzz</b><small id="swH">#F2B49B</small></span></div></div>
       <div class="cap"><h3>ShadeFinder</h3><span>JavaScript</span></div>
-      <p>Find beauty products that match any colour, with Sarah and Mia.</p>
+      <p>Point at any colour, find the lipstick. With Sarah and Mia.</p>
       <div class="links"><a href="#shadefinder-demo">Watch the demo</a><a href="https://github.com/voh0919/ShadeFinder">GitHub</a></div>
     </article>
 
@@ -561,7 +564,7 @@ em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:40
         <div class="chips" id="chips" role="group" aria-label="Filter photos"><button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="coast">Coast</button><button type="button" data-f="people">People</button><button type="button" data-f="light">Light</button></div>
         <div class="gal" id="gal"></div></div>
       <div class="cap"><h3>Photography</h3><span>HTML, JS</span></div>
-      <p>Coastlines, people and light, filterable.</p>
+      <p>Coastlines, people and light, mostly on film.</p>
       <div class="links"><a href="#photo-demo">Watch the demo</a><a href="https://github.com/voh0919/Photography-Portfolio-Site">GitHub</a></div>
     </article>
 
@@ -571,7 +574,7 @@ em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:40
         <div class="expr" id="lamExpr" aria-live="polite"></div>
         <div class="ctl"><button type="button" id="lamStep">Step →</button><button type="button" id="lamNext">Next</button></div></div>
       <div class="cap"><h3>The Lambda Lab</h3><span>Java</span></div>
-      <p>A lambda calculus interpreter, with Mia Subrahmanyam.</p>
+      <p>Tiny functions, all the way down. Built with Mia Subrahmanyam.</p>
       <div class="links"><a href="https://github.com/voh0919/TheLamdaLab">GitHub</a></div>
     </article>
 
@@ -579,23 +582,24 @@ em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:40
 </div></section>
 
 <section id="about"><div class="wrap">
-  <div class="label"><h2>About</h2><span>Pittsburgh, PA</span></div>
+  <div class="label"><h2>A little about me</h2><span>Pittsburgh, PA</span></div>
   <h3 class="big">Raised on <em>small batches</em></h3>
   <div class="aboutgrid"><div class="story">
     <p>My two sisters and I turned a love of baking into Sister Street, a small-batch cookie business. We've sold more than 700 cookies, and I've handled everything from pricing and production to building our website. It taught me early that a product is more than the thing itself: it's how people find it, order it and come back for more.</p>
     <p>Now I study Information Systems at Carnegie Mellon, and I'm drawn to the whole arc of a product: talking to the people who'll use it, designing the flow, building it, then figuring out how to get it into more hands. At Stevens I researched how humans and AI models perceive music differently, which made me curious about the gap between how a system reads something and how a person feels it.</p>
     <p>Away from screens you'll find me behind a film camera, shooting for Lunar Gala, or on a tennis court.</p>
+    <p>I care about making things that feel human: a little playful, genuinely useful, and honest about what they are.</p>
   </div>
   <div class="nums">
     <div><strong>700+</strong><span>cookies sold at Sister Street</span></div>
-    <div><strong>$4,000+</strong><span>in revenue from the business</span></div>
+    <div><strong>$4,000+</strong><span>in revenue, one batch at a time</span></div>
     <div><strong>40+</strong><span>members in the Hack Club I co-founded</span></div>
     <div><strong>$20K+</strong><span>raised for youth art programs in a year</span></div>
   </div></div>
 </div></section>
 
 <section><div class="wrap">
-  <div class="label"><h2>Experience</h2><span>Design, growth, research</span></div>
+  <div class="label"><h2>Where I've been</h2><span>2023 to now</span></div>
   <ul class="rows">
     <li><div><b>Growth Strategist</b><small>Bijective Markets</small><time>2026 to now</time></div></li>
     <li><div><b>AI Engineer</b><small>ScottyLabs, Carnegie Mellon</small><time>2026 to now</time></div></li>
@@ -607,13 +611,13 @@ em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:40
 </div></section>
 
 <section class="contact" id="contact"><div class="wrap">
-  <h2>Let's build something people <em>love using</em>.</h2>
-  <p>I'm looking for product design, product management and startup internships for summer 2027. Reach me at vivianoh0919@gmail.com.</p>
+  <h2>Say hello. I reply faster than <em>Gloop gets sleepy</em>.</h2>
+  <p>I'm looking for product design, product management and startup internships for summer 2027. Write to vivianoh0919@gmail.com.</p>
   <div class="links"><a href="mailto:vivianoh0919@gmail.com">Email</a><a href="#resume">Résumé</a><a href="https://www.linkedin.com/in/vivian-oh-3b901b32b/">LinkedIn</a><a href="https://github.com/voh0919">GitHub</a></div>
 </div></section>
 
-<footer><div class="wrap"><a href="#top" class="totop">Back to top <span>↑</span></a><span>© 2026 Vivian Oh. Designed and built by me, with one jelly. Psst, type “gloop”.</span></div></footer>
-<div class="dock" id="dock"><span class="av"><svg viewBox="-50 -50 100 100" aria-hidden="true"><path d="M0-38C22-38 40-24 40 2S24 42 0 42-40 26-40 2-22-38 0-38Z" fill="#2b3dff"/><ellipse cx="-13" cy="-2" rx="7" ry="7" fill="#fff"/><ellipse cx="13" cy="-2" rx="7" ry="7" fill="#fff"/><circle cx="-11" cy="0" r="3.4" fill="#141519"/><circle cx="15" cy="0" r="3.4" fill="#141519"/></svg></span><a class="talk" href="mailto:vivianoh0919@gmail.com">Let's talk <span>→</span></a><a class="rs" href="#resume">Résumé</a></div>
+<footer><div class="wrap"><a href="#top" class="totop">Back to top <span>↑</span></a><span>© 2026 Vivian Oh. Made by hand (and one jelly) in Pittsburgh. Psst, type “gloop”.</span></div></footer>
+<div class="dock" id="dock"><span class="av"><svg viewBox="-50 -50 100 100" aria-hidden="true"><path d="M0-38C22-38 40-24 40 2S24 42 0 42-40 26-40 2-22-38 0-38Z" fill="#2b3dff"/><ellipse cx="-13" cy="-2" rx="7" ry="7" fill="#fff"/><ellipse cx="13" cy="-2" rx="7" ry="7" fill="#fff"/><circle cx="-11" cy="0" r="3.4" fill="#141519"/><circle cx="15" cy="0" r="3.4" fill="#141519"/></svg></span><a class="talk" href="mailto:vivianoh0919@gmail.com">Say hello <span>→</span></a><a class="rs" href="#resume">Résumé</a></div>
 <div class="cpill" id="cpill" aria-hidden="true"></div><div class="toast" id="toast" role="status"></div>
 
 <script>
