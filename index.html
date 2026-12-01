@@ -311,7 +311,7 @@ em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:40
 </style>
 </head>
 <body>
-<nav><div class="wrap"><a class="home" href="#top">Vivian Oh</a><ul id="navList"><span class="ind" id="ind" aria-hidden="true"></span><li><a href="#work">Work</a></li><li><a href="#play">Play</a></li><li><a href="#about">About</a></li><li><a href="#resume">Résumé</a></li></ul></div></nav>
+<nav><div class="wrap"><a class="home" href="#top">Vivian Oh</a><ul id="navList"><span class="ind" id="ind" aria-hidden="true"></span><li><a href="#work">Work</a></li><li><a href="#play">Play</a></li><li><a href="#about">About</a></li></ul></div></nav>
 
 <header class="hero wrap" id="top">
   <h1 class="rise">Hi, I'm Vivian. I design products, <em>build</em> them, then help them <em>grow</em><span class="jelly" id="jelly" title="Hi, I'm Gloop. Click me."><svg viewBox="-50 -50 100 100" id="jellySvg" aria-hidden="true"></svg></span></h1>
@@ -603,7 +603,7 @@ em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:40
 <section class="contact" id="contact"><div class="wrap">
   <h2>Let's build something people <em>love using</em>.</h2>
   <p>I'm looking for product design, product management and startup internships for summer 2027. Reach me at vivianoh0919@gmail.com.</p>
-  <div class="links"><a href="mailto:vivianoh0919@gmail.com">Email</a><button type="button" class="copy" id="copyEmail">Copy email</button><a href="#resume">Résumé</a><a href="https://www.linkedin.com/in/vivian-oh-3b901b32b/">LinkedIn</a><a href="https://github.com/voh0919">GitHub</a></div>
+  <div class="links"><a href="mailto:vivianoh0919@gmail.com">Email</a><a href="#resume">Résumé</a><a href="https://www.linkedin.com/in/vivian-oh-3b901b32b/">LinkedIn</a><a href="https://github.com/voh0919">GitHub</a></div>
 </div></section>
 
 <footer><div class="wrap"><a href="#top" class="totop">Back to top <span>↑</span></a><span>© 2026 Vivian Oh. Designed and built by me, with one jelly. Psst, type “gloop”.</span></div></footer>
@@ -831,7 +831,7 @@ const clk=document.getElementById('clock');const tick=()=>{try{clk.textContent=n
 /* ---------- toast + copy email ---------- */
 const toastEl=document.getElementById('toast');let tt=0;
 const toast=m=>{toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('on'),2200)};
-document.getElementById('copyEmail').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('vivianoh0919@gmail.com');toast('Email copied. Talk soon!');jj=1}catch(e){toast('vivianoh0919@gmail.com')}});
+document.getElementById('copyEmail')?.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('vivianoh0919@gmail.com');toast('Email copied. Talk soon!');jj=1}catch(e){toast('vivianoh0919@gmail.com')}});
 
 /* ---------- Gloop squishes when you scroll fast ---------- */
 let lastY=scrollY;addEventListener('scroll',()=>{const v=Math.abs(scrollY-lastY);lastY=scrollY;jj=Math.min(1,jj+v/900)},{passive:true});
