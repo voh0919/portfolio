@@ -348,60 +348,21 @@ mark{background:linear-gradient(transparent 12%,#d3daff 12%,#d3daff 94%,transpar
 .rows li div b{transition:color .25s}
 .rows time{color:var(--muted)!important}
 
-/* ---- where I've been: doodles, flip-quips, mini timeline ---- */
-.jug{display:inline-flex;align-items:center;gap:6px}.jug svg{width:22px;height:22px;overflow:visible}
+/* ---- where I've been: quiet rows, a quip on hover ---- */
 .xps{list-style:none;margin:0;padding:0}
-.xp{display:grid;grid-template-columns:44px minmax(0,1fr) 150px 110px;align-items:center;gap:0 20px;padding:14px 12px;margin-inline:-12px;background:linear-gradient(var(--line),var(--line)) 12px 100%/calc(100% - 24px) 1px no-repeat;border-radius:12px;cursor:default;outline:none;transition:background .3s ease,transform .45s cubic-bezier(.2,.8,.2,1)}
-.xp:hover,.xp:focus-visible{background:#e7eaff}
-.xp .tx{min-width:0}
+.xp{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 20px;padding:16px 12px;margin-inline:-12px;background:linear-gradient(var(--line),var(--line)) 12px 100%/calc(100% - 24px) 1px no-repeat;border-radius:10px;cursor:default;outline:none;transition:background-color .3s ease}
+.xp:hover,.xp:focus-visible{background-color:#eef0ff}
 .xp b{display:block;font-weight:500;transition:color .25s}
 .xp:hover b,.xp:focus-visible b{color:#2232c9}
-.xp .flip{display:block;height:1.45em;overflow:hidden;font-size:15px;line-height:1.45}
-.xp .flip small{display:block;font-size:15px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:transform .5s cubic-bezier(.2,.9,.25,1.15)}
-.xp .flip .q{color:#2232c9;font-family:"Instrument Serif",serif;font-style:italic;font-size:17px}
+.xp .flip{display:block;height:1.45em;overflow:hidden;line-height:1.45}
+.xp .flip small{display:block;font-size:15px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:transform .55s cubic-bezier(.22,1,.36,1)}
+.xp .flip .q{color:#2232c9}
 .xp:hover .flip small,.xp:focus-visible .flip small{transform:translateY(-100%)}
-.xp time{text-align:right;color:var(--muted);font-size:15px;white-space:nowrap}
-.ic{width:44px;height:44px;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);display:grid;place-items:center;transition:transform .5s cubic-bezier(.3,1.6,.5,1),background .3s}
-.ic svg{width:28px;height:28px;fill:#141519;stroke:#141519;stroke-width:0;overflow:visible}
-.xp:hover .ic,.xp:focus-visible .ic{transform:rotate(-6deg) scale(1.08);background:#fff}
-/* growth: bars climb */
-.ic-grow rect{fill:#2b3dff;transform-box:fill-box;transform-origin:bottom;transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
-.ic-grow .b1{transform:scaleY(.6)}.ic-grow .b2{transform:scaleY(.55)}.ic-grow .b3{transform:scaleY(.5)}
-.xp:hover .ic-grow rect,.xp:focus-visible .ic-grow rect{transform:none}.xp:hover .ic-grow .b2{transition-delay:.06s}.xp:hover .ic-grow .b3{transition-delay:.12s}
-/* ai: sparkle twinkles */
-.ic-ai .spk{fill:#2b3dff;transform-box:fill-box;transform-origin:center}.ic-ai .spk2{fill:#a8d13a;transform-box:fill-box;transform-origin:center}
-.xp:hover .ic-ai .spk,.xp:focus-visible .ic-ai .spk{animation:twk 1.1s ease-in-out infinite}.xp:hover .ic-ai .spk2{animation:twk 1.1s .35s ease-in-out infinite}
-@keyframes twk{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(.7) rotate(45deg)}}
-/* camera: shutter + flash */
-.ic-cam .ap{fill:#2b3dff;transform-box:fill-box;transform-origin:center}.ic-cam .flash{opacity:0}
-.xp:hover .ic-cam .ap,.xp:focus-visible .ic-cam .ap{animation:shut .9s ease-out}.xp:hover .ic-cam .flash,.xp:focus-visible .ic-cam .flash{animation:fl .9s ease-out}
-@keyframes shut{0%{transform:scale(1)}20%{transform:scale(.2)}45%,100%{transform:scale(1)}}@keyframes fl{0%,15%{opacity:0}22%{opacity:.95}100%{opacity:0}}
-/* research: magnifier snoops around */
-.ic-lens .mg{stroke:#2b3dff}.ic-lens .mg circle{fill:#e7eaff}
-.xp:hover .ic-lens .mg,.xp:focus-visible .ic-lens .mg{animation:snoop 1.6s ease-in-out infinite}
-@keyframes snoop{0%,100%{transform:translate(0,0)}25%{transform:translate(2.5px,-1.5px)}50%{transform:translate(0,1.5px)}75%{transform:translate(-2.5px,-1px)}}
-/* ui: cursor clicks the button */
-.ic-ui rect{stroke:#141519}.ic-ui .cur{fill:#141519;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}.ic-ui .rip{stroke:#2b3dff;opacity:0;transform-box:fill-box;transform-origin:center}
-.ic-ui .cur{transform:translate(4px,4px)}
-.xp:hover .ic-ui .cur,.xp:focus-visible .ic-ui .cur{transform:none}
-.xp:hover .ic-ui .rip,.xp:focus-visible .ic-ui .rip{animation:rip .9s .3s ease-out infinite}
-@keyframes rip{0%{opacity:.9;transform:scale(.3)}100%{opacity:0;transform:scale(1.6)}}
-/* cookie: somebody takes a bite */
-.ic-cookie svg{overflow:hidden}.ic-cookie .bt{transform-origin:24px 5px;transform:translate(9px,-9px);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
-.xp:hover .ic-cookie .bt,.xp:focus-visible .ic-cookie .bt{transform:none}
-.xp:hover .ic-cookie svg,.xp:focus-visible .ic-cookie svg{animation:munch .35s ease-out}
-@keyframes munch{50%{transform:rotate(8deg) scale(.92)}}
-/* the mini timeline */
-.trk{position:relative;height:8px;border-radius:8px;background:repeating-linear-gradient(90deg,transparent 0 calc(33.33% - 1px),var(--line) calc(33.33% - 1px) 33.33%),#eeede9}
-.trk i{position:absolute;top:0;bottom:0;left:calc(var(--s)*100%);width:calc((var(--e) - var(--s))*100%);border-radius:8px;background:#b9c1ff;transform-origin:left;transform:scaleX(0);transition:transform 1.1s cubic-bezier(.16,1,.3,1) .25s,background .3s}
-.xp:not(.rv) .trk i,.xp.in .trk i{transform:scaleX(1)}
-.xp:hover .trk i,.xp:focus-visible .trk i{background:#2b3dff}
-.xp.now .trk i::after{content:"";position:absolute;right:-3px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:#2b3dff;box-shadow:0 0 0 0 rgba(43,61,255,.45);animation:nowp 1.8s ease-out infinite}
-@keyframes nowp{0%{box-shadow:0 0 0 0 rgba(43,61,255,.45)}100%{box-shadow:0 0 0 9px rgba(43,61,255,0)}}
-.xlegend{display:grid;grid-template-columns:44px minmax(0,1fr) 150px 110px;gap:0 20px;padding:10px 0 0}
-.xlegend .yrs{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}.xlegend em{font-style:normal;font-family:inherit}
-@media(max-width:760px){.xp{grid-template-columns:40px minmax(0,1fr) auto;gap:0 14px}.ic{width:40px;height:40px}.trk,.xlegend{display:none}.xp .flip small{white-space:normal}.xp .flip{height:auto}.xp .flip .q{display:none}.xp time{font-size:13px}}
-@media(prefers-reduced-motion:reduce){.xp *{animation:none!important;transition:none!important}.trk i{transform:none!important}}
+.xp time{color:var(--muted);font-size:15px;white-space:nowrap;display:inline-flex;align-items:center;gap:8px}
+.xp.now time::before{content:"";width:6px;height:6px;border-radius:50%;background:#2b3dff;animation:nowp 2.4s ease-out infinite}
+@keyframes nowp{0%{box-shadow:0 0 0 0 rgba(43,61,255,.35)}70%,100%{box-shadow:0 0 0 6px rgba(43,61,255,0)}}
+@media(max-width:760px){.xp .flip{height:auto}.xp .flip small{white-space:normal}.xp .flip .q{display:none}.xp time{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.xp *,.xp time::before{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -677,15 +638,14 @@ mark{background:linear-gradient(transparent 12%,#d3daff 12%,#d3daff 94%,transpar
 </div></section>
 
 <section><div class="wrap">
-  <div class="label"><h2>Where I've been</h2><span class="jug">Currently juggling four <svg viewBox="-12 -12 24 24" aria-hidden="true"><circle r="2.6" fill="#2b3dff"><animateMotion dur="1.5s" repeatCount="indefinite" path="M-8,4 C-8,-12 8,-12 8,4 C8,10 -8,10 -8,4Z"/></circle><circle r="2.6" fill="#a8d13a"><animateMotion dur="1.5s" begin="-.5s" repeatCount="indefinite" path="M-8,4 C-8,-12 8,-12 8,4 C8,10 -8,10 -8,4Z"/></circle><circle r="2.6" fill="#141519"><animateMotion dur="1.5s" begin="-1s" repeatCount="indefinite" path="M-8,4 C-8,-12 8,-12 8,4 C8,10 -8,10 -8,4Z"/></circle></svg></span></div>
+  <div class="label"><h2>Where I've been</h2><span class="jug">Juggling four right now</span></div>
   <ul class="xps">
-    <li class="xp now" tabindex="0" style="--s:0.667;--e:0.97"><span class="ic ic-grow" aria-hidden="true"><svg viewBox="0 0 28 28"><rect class="b1" x="5" y="15" width="4" height="8" rx="1.5"/><rect class="b2" x="12" y="11" width="4" height="12" rx="1.5"/><rect class="b3" x="19" y="6" width="4" height="17" rx="1.5"/></svg></span><span class="tx"><b>Growth Strategist</b><span class="flip"><small>Bijective Markets</small><small class="q">Turning spare meal swipes into someone’s lunch.</small></span></span><span class="trk" aria-hidden="true"><i></i></span><time>2026 to now</time></li>
-    <li class="xp now" tabindex="0" style="--s:0.667;--e:0.97"><span class="ic ic-ai" aria-hidden="true"><svg viewBox="0 0 28 28"><path class="spk" d="M14 4 C15 10 17 12 23 14 C17 16 15 18 14 24 C13 18 11 16 5 14 C11 12 13 10 14 4Z"/><circle class="spk2" cx="22" cy="6" r="2"/></svg></span><span class="tx"><b>AI Engineer</b><span class="flip"><small>ScottyLabs, Carnegie Mellon</small><small class="q">Teaching campus tools to talk back (nicely).</small></span></span><span class="trk" aria-hidden="true"><i></i></span><time>2026 to now</time></li>
-    <li class="xp now" tabindex="0" style="--s:0.667;--e:0.97"><span class="ic ic-cam" aria-hidden="true"><svg viewBox="0 0 28 28"><rect x="4" y="9" width="20" height="14" rx="3.5"/><rect x="9" y="6" width="7" height="4" rx="1.5"/><circle cx="14" cy="16" r="4.6" fill="#fff"/><circle class="ap" cx="14" cy="16" r="2.6"/><rect class="flash" x="0" y="0" width="28" height="28" rx="6" fill="#fff"/></svg></span><span class="tx"><b>Photographer</b><span class="flip"><small>Lunar Gala, Carnegie Mellon</small><small class="q">Freezing the runway at 1/250th of a second.</small></span></span><span class="trk" aria-hidden="true"><i></i></span><time>2026 to now</time></li>
-    <li class="xp" tabindex="0" style="--s:0.333;--e:0.75"><span class="ic ic-lens" aria-hidden="true"><svg viewBox="0 0 28 28"><g class="mg"><circle cx="12" cy="12" r="6.5" fill="none" stroke-width="2.6"/><path d="M17 17 L23 23" stroke-width="3" stroke-linecap="round"/></g></svg></span><span class="tx"><b>HCI Research Intern</b><span class="flip"><small>Stevens Institute of Technology</small><small class="q">Asking how machines hear music, and how we do.</small></span></span><span class="trk" aria-hidden="true"><i></i></span><time>2025 to 2026</time></li>
-    <li class="xp" tabindex="0" style="--s:0.333;--e:0.75"><span class="ic ic-ui" aria-hidden="true"><svg viewBox="0 0 28 28"><rect x="4" y="6" width="20" height="10" rx="5" fill="none" stroke-width="2"/><circle class="rip" cx="16" cy="11" r="5" fill="none" stroke-width="1.6"/><path class="cur" d="M14 10 L14 23 L17.3 20 L19.6 25 L21.7 24 L19.5 19.3 L23.5 19.3Z" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></svg></span><span class="tx"><b>UI/UX Designer</b><span class="flip"><small>This Is, a startup under Schieber Research</small><small class="q">Nudging pixels until they felt obvious.</small></span></span><span class="trk" aria-hidden="true"><i></i></span><time>2025 to 2026</time></li>
-    <li class="xp now" tabindex="0" style="--s:0;--e:0.97"><span class="ic ic-cookie" aria-hidden="true"><svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="10.5" fill="#e9c58f"/><g fill="#5b3a1e"><circle cx="10" cy="11" r="1.6"/><circle cx="16" cy="17" r="1.7"/><circle cx="11" cy="18" r="1.3"/><circle cx="18" cy="9.5" r="1.4"/></g><g class="bt" fill="#fff"><circle cx="23" cy="6" r="5"/><circle cx="19" cy="3" r="3.6"/><circle cx="25.5" cy="10.5" r="3.4"/></g></svg></span><span class="tx"><b>Co-Founder and Operator</b><span class="flip"><small>Sister Street</small><small class="q">Three sisters, 700+ cookies, zero leftovers.</small></span></span><span class="trk" aria-hidden="true"><i></i></span><time>2024 to now</time></li>
-    <li class="xlegend" aria-hidden="true"><span></span><span></span><span class="yrs"><em>’24</em><em>’25</em><em>’26</em><em>now</em></span><span></span></li>
+    <li class="xp now" tabindex="0" style="--s:0.667;--e:0.97"><span class="tx"><b>Growth Strategist</b><span class="flip"><small>Bijective Markets</small><small class="q">Turning spare meal swipes into someone’s lunch.</small></span></span><time>2026 to now</time></li>
+    <li class="xp now" tabindex="0" style="--s:0.667;--e:0.97"><span class="tx"><b>AI Engineer</b><span class="flip"><small>ScottyLabs, Carnegie Mellon</small><small class="q">Teaching campus tools to talk back (nicely).</small></span></span><time>2026 to now</time></li>
+    <li class="xp now" tabindex="0" style="--s:0.667;--e:0.97"><span class="tx"><b>Photographer</b><span class="flip"><small>Lunar Gala, Carnegie Mellon</small><small class="q">Freezing the runway at 1/250th of a second.</small></span></span><time>2026 to now</time></li>
+    <li class="xp" tabindex="0" style="--s:0.333;--e:0.75"><span class="tx"><b>HCI Research Intern</b><span class="flip"><small>Stevens Institute of Technology</small><small class="q">Asking how machines hear music, and how we do.</small></span></span><time>2025 to 2026</time></li>
+    <li class="xp" tabindex="0" style="--s:0.333;--e:0.75"><span class="tx"><b>UI/UX Designer</b><span class="flip"><small>This Is, a startup under Schieber Research</small><small class="q">Nudging pixels until they felt obvious.</small></span></span><time>2025 to 2026</time></li>
+    <li class="xp now" tabindex="0" style="--s:0;--e:0.97"><span class="tx"><b>Co-Founder and Operator</b><span class="flip"><small>Sister Street</small><small class="q">Three sisters, 700+ cookies, zero leftovers.</small></span></span><time>2024 to now</time></li>
   </ul>
 </div></section>
 
