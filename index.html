@@ -290,6 +290,20 @@ em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:40
 .dock .talk{background:var(--ink);color:var(--bg)}.dock .talk span{transition:transform .3s cubic-bezier(.3,1.5,.5,1)}.dock .talk:hover span{transform:translateX(4px)}
 .dock .rs{color:var(--ink)}.dock .rs:hover{background:var(--hover)}
 @media(max-width:600px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))!important}.toys{display:flex!important}.slash li{font-size:15.5px}}
+
+/* ---- wider layout, measured against the reference sites at 1440px ---- */
+.wrap{max-width:1200px}
+.hero h1{font-size:clamp(36px,5.4vw,68px);max-width:22ch}
+.bookwrap{width:min(1120px,100%)}
+@media(min-width:900px){
+ .slash{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px;row-gap:10px;max-width:none}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:56px 32px!important}
+ .tile{aspect-ratio:4/3}
+ .aboutgrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:64px;align-items:start}
+ .aboutgrid .nums{grid-template-columns:repeat(2,minmax(0,1fr))!important;margin-top:0;padding-top:0;border-top:0;gap:28px 24px}
+ .aboutgrid .nums strong{font-size:clamp(30px,3.4vw,44px)!important}
+}
+@media(min-width:1000px){.toys{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
 </style>
 </head>
 <body>
@@ -557,7 +571,7 @@ em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:40
 <section id="about"><div class="wrap">
   <div class="label"><h2>About</h2><span>Pittsburgh, PA</span></div>
   <h3 class="big">Raised on <em>small batches</em></h3>
-  <div class="story">
+  <div class="aboutgrid"><div class="story">
     <p>My two sisters and I turned a love of baking into Sister Street, a small-batch cookie business. We've sold more than 700 cookies, and I've handled everything from pricing and production to building our website. It taught me early that a product is more than the thing itself: it's how people find it, order it and come back for more.</p>
     <p>Now I study Information Systems at Carnegie Mellon, and I'm drawn to the whole arc of a product: talking to the people who'll use it, designing the flow, building it, then figuring out how to get it into more hands. At Stevens I researched how humans and AI models perceive music differently, which made me curious about the gap between how a system reads something and how a person feels it.</p>
     <p>Away from screens you'll find me behind a film camera, shooting for Lunar Gala, or on a tennis court.</p>
@@ -567,7 +581,7 @@ em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:40
     <div><strong>$4,000+</strong><span>in revenue from the business</span></div>
     <div><strong>40+</strong><span>members in the Hack Club I co-founded</span></div>
     <div><strong>$20K+</strong><span>raised for youth art programs in a year</span></div>
-  </div>
+  </div></div>
 </div></section>
 
 <section><div class="wrap">
