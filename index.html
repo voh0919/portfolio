@@ -348,6 +348,15 @@ mark{background:linear-gradient(transparent 12%,#d3daff 12%,#d3daff 94%,transpar
 .rows li div b{transition:color .25s}
 .rows time{color:var(--muted)!important}
 
+.jug svg{width:22px;height:22px;overflow:visible}
+/* ---- a jelly peeking over the footer line ---- */
+footer{position:relative}
+.peek{position:absolute;bottom:100%;right:max(24px,calc((100% - 1200px)/2 + 48px));width:84px;height:52px;padding:0;border:0;background:none;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.peek svg{position:absolute;left:0;top:0;width:84px;height:70px;transform:translateY(60px);transition:transform 1s cubic-bezier(.34,1.45,.5,1)}
+.peek.up svg{transform:translateY(0)}
+.peek.up:hover svg{transform:translateY(-5px);transition-duration:.4s}
+.peek:focus-visible{outline:2px solid #2b3dff;outline-offset:2px;border-radius:8px}
+@media(prefers-reduced-motion:reduce){.peek svg{transform:none;transition:none}}
 /* ---- where I've been: quiet rows, a quip on hover ---- */
 .xps{list-style:none;margin:0;padding:0}
 .xp{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 20px;padding:16px 12px;margin-inline:-12px;background:linear-gradient(var(--line),var(--line)) 12px 100%/calc(100% - 24px) 1px no-repeat;border-radius:10px;cursor:default;outline:none;transition:background-color .3s ease}
@@ -638,7 +647,7 @@ mark{background:linear-gradient(transparent 12%,#d3daff 12%,#d3daff 94%,transpar
 </div></section>
 
 <section><div class="wrap">
-  <div class="label"><h2>Where I've been</h2><span class="jug">Juggling four right now</span></div>
+  <div class="label"><h2>Where I've been</h2><span class="jug">Juggling four right now <svg viewBox="-12 -12 24 24" aria-hidden="true"><circle r="2.6" fill="#2b3dff"><animateMotion dur="1.5s" repeatCount="indefinite" path="M-8,4 C-8,-12 8,-12 8,4 C8,10 -8,10 -8,4Z"/></circle><circle r="2.6" fill="#a8d13a"><animateMotion dur="1.5s" begin="-.5s" repeatCount="indefinite" path="M-8,4 C-8,-12 8,-12 8,4 C8,10 -8,10 -8,4Z"/></circle><circle r="2.6" fill="#141519"><animateMotion dur="1.5s" begin="-1s" repeatCount="indefinite" path="M-8,4 C-8,-12 8,-12 8,4 C8,10 -8,10 -8,4Z"/></circle></svg></span></div>
   <ul class="xps">
     <li class="xp now" tabindex="0" style="--s:0.667;--e:0.97"><span class="tx"><b>Growth Strategist</b><span class="flip"><small>Bijective Markets</small><small class="q">Turning spare meal swipes into someone’s lunch.</small></span></span><time>2026 to now</time></li>
     <li class="xp now" tabindex="0" style="--s:0.667;--e:0.97"><span class="tx"><b>AI Engineer</b><span class="flip"><small>ScottyLabs, Carnegie Mellon</small><small class="q">Teaching campus tools to talk back (nicely).</small></span></span><time>2026 to now</time></li>
@@ -655,7 +664,7 @@ mark{background:linear-gradient(transparent 12%,#d3daff 12%,#d3daff 94%,transpar
   <div class="links"><a href="mailto:vivianoh0919@gmail.com">Email</a><a href="#resume">Résumé</a><a href="https://www.linkedin.com/in/vivian-oh-3b901b32b/">LinkedIn</a><a href="https://github.com/voh0919">GitHub</a></div>
 </div></section>
 
-<footer><div class="wrap"><a href="#top" class="totop">Back to top <span>↑</span></a><span>© 2026 Vivian Oh. Made by hand (and one jelly) in Pittsburgh. Psst, type “gloop”.</span></div></footer>
+<footer><button type="button" class="peek" id="peek" aria-label="Poke the jelly"><svg viewBox="-50 -42 100 84" id="peekSvg" aria-hidden="true"></svg></button><div class="wrap"><a href="#top" class="totop">Back to top <span>↑</span></a><span>© 2026 Vivian Oh. Made by hand (and one jelly) in Pittsburgh. Psst, type “gloop”.</span></div></footer>
 <div class="dock" id="dock"><button type="button" class="av" id="dockGloop" aria-label="Poke Gloop"><svg viewBox="-50 -50 100 100" id="dockSvg" aria-hidden="true"></svg></button><a class="talk" href="#contact">Say hello <span>→</span></a><a class="dres" href="#resume">Résumé</a></div>
 <div class="cpill" id="cpill" aria-hidden="true"></div><div class="toast" id="toast" role="status"></div>
 
@@ -1030,6 +1039,16 @@ if(!RM&&'IntersectionObserver' in window){
 }
 
 
+
+/* ---------- a jelly peeks over the footer to say bye ---------- */
+{const pk=document.getElementById('peek'),ps=document.getElementById('peekSvg');let pj=0,pw=0;
+ new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!pk.classList.contains('up')){pk.classList.add('up');pw=1}}),{threshold:.6}).observe(document.querySelector('footer'));
+ pk.addEventListener('click',()=>{pj=1;const m=['You made it to the end!','Bye for now!','Boing.','Go on, say hello.'];toast(m[Math.floor(Math.random()*m.length)])});
+ add(ps,t=>{const r=ps.getBoundingClientRect();const lx=clamp((px-r.left-r.width/2)/260,-1,1),ly=clamp((py-r.top-r.height/2)/260,-1,1);pj*=.93;pw*=.985;
+  const open=(t%4300<140)?.1:1,sq=Math.sin(t/180)*pj*.12,bob=Math.sin(t/700)*1.2,wave=Math.sin(t/120)*pw*16;
+  ps.innerHTML=`<g transform="translate(0,${(2+bob).toFixed(1)}) scale(${(1+sq).toFixed(3)},${(1-sq).toFixed(3)})"><path d="${blob(0,0,30,8,t/450,.05+pj*.25,4)}" fill="#2b3dff"/>${eyes(0,0,30,lx,ly,open)}<path d="M-6 10 Q0 ${(15+pj*4).toFixed(1)} 6 10" stroke="#141519" stroke-width="2.2" fill="none" stroke-linecap="round"/></g>`+
+   `<ellipse cx="-22" cy="21" rx="8" ry="6" fill="#2b3dff"/><ellipse cx="22" cy="${(21-Math.abs(wave)*.9).toFixed(1)}" rx="8" ry="6" fill="#2b3dff" transform="rotate(${wave.toFixed(1)} 22 21)"/>`});
+}
 /* ---------- reading time, dock ---------- */
 
 const dock=document.getElementById('dock');const dockTick=()=>{const past=scrollY>innerHeight*.6,end=innerHeight+scrollY>document.body.scrollHeight-160;dock.classList.toggle('on',past&&!end)};addEventListener('scroll',dockTick,{passive:true});dockTick();
