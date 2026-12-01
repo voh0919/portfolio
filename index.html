@@ -47,7 +47,7 @@ section{padding-block:clamp(36px,5vw,64px)}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,36px) clamp(16px,2.4vw,28px)}
 .tile{position:relative;aspect-ratio:4/3;border-radius:18px;overflow:hidden;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 .tile svg{position:absolute;inset:0;width:100%;height:100%}
-.proj:hover .tile{transform:scale(.985)}
+.proj .tile{transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(var(--ts,1));transition:transform .6s cubic-bezier(.2,.8,.2,1)}
 .cap{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:14px}
 .cap h3{font-size:19px}
 .cap span{color:var(--muted);font-size:15px;white-space:nowrap}
@@ -341,7 +341,7 @@ mark{background:linear-gradient(transparent 12%,#d3daff 12%,#d3daff 94%,transpar
 .totop{color:var(--accent)!important}
 @media(max-width:899px){.heroArt{display:none}}
 
-@media(min-width:900px){.hero h1{font-size:clamp(36px,4.5vw,62px);max-width:16.5ch}}
+@media(min-width:900px){.hero h1{font-size:clamp(36px,4.8vw,66px);max-width:20ch}}
 </style>
 </head>
 <body>
@@ -350,7 +350,7 @@ mark{background:linear-gradient(transparent 12%,#d3daff 12%,#d3daff 94%,transpar
 <header class="hero wrap" id="top">
   <h1 class="rise">Hello, I'm Vivian. I make software that feels <mark>a little alive</mark>, then help it <em>grow</em><span class="jelly" id="jelly" title="Hi, I'm Gloop. Click me."><svg viewBox="-50 -50 100 100" id="jellySvg" aria-hidden="true"></svg></span></h1>
   <div class="status rise d2"><span class="pill"><i class="dot"></i>Open to summer 2027 internships</span></div>
-  <div class="heroArt" aria-hidden="true"><svg viewBox="-200 -200 400 400" id="heroArt"></svg></div>
+  
   <ul class="slash rise d3">
     <li>Growing a campus marketplace at Bijective Markets</li>
     <li>Studying Information Systems at Carnegie Mellon</li>
@@ -653,7 +653,7 @@ const eyes=(x,y,r,lx,ly,open)=>{let s='';for(const dx of[-.33,.33]){const ex=x+d
 const T=(x,y,str,o='')=>`<text x="${x}" y="${y}" font-family="Instrument Sans,sans-serif" ${o}>${str}</text>`;
 
 const scenes=[],vis=new Map();
-const io=new IntersectionObserver(es=>es.forEach(e=>vis.set(e.target,e.isIntersecting)),{rootMargin:'80px'});
+const t0=new Map();const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!vis.get(e.target))t0.set(e.target,performance.now());vis.set(e.target,e.isIntersecting)}),{rootMargin:'80px'});
 const add=(el,fn)=>{scenes.push([el,fn]);vis.set(el,true);io.observe(el)};
 let px=-1e4,py=-1e4;addEventListener('pointermove',e=>{px=e.clientX;py=e.clientY});
 
@@ -683,7 +683,7 @@ add(sB,t=>{const P=6400,loopN=Math.floor(t/P),p=(t%P)/P,ci=loopN%4;
  s+=`<path d="M120 120 Q200 70 280 120" stroke="${INK}" stroke-opacity=".18" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round" fill="none"/><path d="M120 196 Q200 246 280 196" stroke="${INK}" stroke-opacity=".18" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round" fill="none"/>`;
  const fade=1-seg(p,.94,1);
  /* seller phone (left) */
- const bal=36+6*(loopN%6)+(p>.8?6:0),claimed=p>.47,arrived=p>.36;
+ const bal=Math.round(36+6*(loopN%6)+6*eout(seg(p,.8,.9))),claimed=p>.47,arrived=p>.36;
  const tapC=p>.42&&p<.47;
  let L=`<g transform="translate(42,70)"><rect x="3" y="5" width="76" height="150" rx="15" fill="#000" opacity=".07"/><rect width="76" height="150" rx="15" fill="#fff" stroke="${INK}" stroke-width="2.5"/><rect x="28" y="8" width="20" height="4" rx="2" fill="${INK}"/>`+T(10,32,'Earnings','font-size="8.5" fill="#62656f"')+T(10,50,'$'+bal,'font-weight="600" font-size="17" fill="'+INK+'"');
  if(arrived){const a=back(seg(p,.36,.42));L+=`<g opacity="${fade}" transform="translate(38,${(86+(1-a)*-14).toFixed(1)}) scale(${(.6+.4*a).toFixed(3)})"><rect x="-30" y="-20" width="60" height="44" rx="8" fill="#f3f4f8"/>`+T(-24,-6,'Bowl','font-weight="600" font-size="8.5" fill="'+INK+'"')+T(24,-6,'$7','text-anchor="end" font-weight="600" font-size="8.5" fill="'+INK+'"')+`<rect x="-24" y="${tapC?4:2}" width="48" height="15" rx="7.5" fill="${claimed?LIME:BLUE}"/>`+T(0,claimed?14:(tapC?15:13),claimed?'Claimed ✓':'Claim',`text-anchor="middle" font-weight="600" font-size="8" fill="${claimed?INK:'#fff'}"`)+`</g>`}
@@ -691,7 +691,7 @@ add(sB,t=>{const P=6400,loopN=Math.floor(t/P),p=(t%P)/P,ci=loopN%4;
  L+=`</g>`+T(80,240,'Has swipes','text-anchor="middle" font-weight="500" font-size="13" fill="'+INK+'"');
  /* buyer phone (right) */
  const tapO=p>.05&&p<.1,picked=p>.74;
- let R=`<g transform="translate(282,70)"><rect x="3" y="5" width="76" height="150" rx="15" fill="#000" opacity=".07"/><rect width="76" height="150" rx="15" fill="#fff" stroke="${INK}" stroke-width="2.5"/><rect x="28" y="8" width="20" height="4" rx="2" fill="${INK}"/><rect x="10" y="22" width="56" height="54" rx="9" fill="#f3f4f8"/>${p<.12||p>.74?bag(38,50,1.3):''}`+T(10,92,'Bowl','font-weight="600" font-size="9" fill="'+INK+'"')+T(66,92,'$7','text-anchor="end" font-weight="600" font-size="9" fill="'+INK+'"')+T(10,104,'Under menu price','font-size="7.5" fill="#62656f"');
+ let R=`<g transform="translate(282,70)"><rect x="3" y="5" width="76" height="150" rx="15" fill="#000" opacity=".07"/><rect width="76" height="150" rx="15" fill="#fff" stroke="${INK}" stroke-width="2.5"/><rect x="28" y="8" width="20" height="4" rx="2" fill="${INK}"/><rect x="10" y="22" width="56" height="54" rx="9" fill="#f3f4f8"/>${p<.12?bag(38,50,1.3*(1-eio(seg(p,.07,.12)))):p>.74?bag(38,50,1.3*back(seg(p,.74,.8))):''}`+T(10,92,'Bowl','font-weight="600" font-size="9" fill="'+INK+'"')+T(66,92,'$7','text-anchor="end" font-weight="600" font-size="9" fill="'+INK+'"')+T(10,104,'Under menu price','font-size="7.5" fill="#62656f"');
  R+=picked?`<rect x="10" y="${116}" width="56" height="20" rx="10" fill="${LIME}" opacity="${fade}"/>`+T(38,129.5,'Picked up ✓',`text-anchor="middle" font-weight="600" font-size="8.5" fill="${INK}" opacity="${fade}"`):`<rect x="10" y="${tapO?118:116}" width="56" height="20" rx="10" fill="${p>.1?'#62656f':INK}"/>`+T(38,tapO?131.5:129.5,p>.1?'Waiting…':'Order','text-anchor="middle" font-weight="600" font-size="9" fill="#fff"');
  R+=`</g>`+T(320,240,'Wants food','text-anchor="middle" font-weight="500" font-size="13" fill="'+INK+'"');
  if(tapO){const u=seg(p,.05,.1);R+=`<circle cx="320" cy="196" r="${(8+u*16).toFixed(1)}" fill="none" stroke="${BLUE}" stroke-width="2" opacity="${(1-u).toFixed(2)}"/>`}
@@ -706,7 +706,7 @@ add(sB,t=>{const P=6400,loopN=Math.floor(t/P),p=(t%P)/P,ci=loopN%4;
 const sG=document.getElementById('sGloop');let gJ=0;document.getElementById('gloopTile').addEventListener('click',()=>{gJ=1});
 const conf=Array.from({length:22},(_,i)=>{let r=(i*9301+49297)%233280/233280,q=(i*4096+150889)%714025/714025;return{a:-Math.PI/2+(r-.5)*2.4,v:120+q*130,c:['#2b3dff','#d6f07a','#ff7aa8','#14b8a6','#ffb400'][i%5],w:4+i%3*2}});
 add(sG,t=>{const P=10000,p=(t%P)/P;gJ*=.95;
- let left;if(p<.56)left=1-eio(seg(p,0,.56))*.94;else if(p<.8)left=.06;else left=.06+.94*clamp(spring(seg(p,.8,1)),0,1.15);
+ let left;if(p<.56)left=1-eio(seg(p,0,.56))*.94;else if(p<.8)left=.06;else left=.06+.94*clamp(spring(seg(p,.8,1)),0,1.04);
  const lc=clamp(left,0,1),col=lc>.5?mix('#8fd65a','#14b8a6',(1-lc)*2):mix('#14b8a6','#2f5fe0',(.5-lc)*2);
  const R=38+left*44,bob=Math.sin(t/260)*.035,happy=p>.7;
  const gx=p<.56?200:p<.62?lerp(200,150,eio(seg(p,.56,.62))):p<.8?150:lerp(150,200,eio(seg(p,.8,.88)));
@@ -720,7 +720,7 @@ add(sG,t=>{const P=10000,p=(t%P)/P;gJ*=.95;
   if(p>.68){const b2=back(seg(p,.68,.72));s+=`<g transform="translate(276,152) scale(${b2.toFixed(3)})"><rect x="-6" y="-15" width="58" height="28" rx="14" fill="${BLUE}"/>`+T(23,3.5,'Yes!','text-anchor="middle" font-weight="600" font-size="10.5" fill="#fff"')+`</g>`}
   s+=`</g>`}
  /* confetti */
- if(p>.72&&p<.92){const u=(p-.72)*P/1000;conf.forEach(c=>{const x=150+Math.cos(c.a)*c.v*u,y=110+Math.sin(c.a)*c.v*u+260*u*u;s+=`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${c.w}" height="${c.w*1.6}" rx="1" fill="${c.c}" transform="rotate(${(u*400+c.v).toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})" opacity="${(1-seg(p,.84,.92)).toFixed(2)}"/>`})}
+ if(p>.72&&p<.9){const u=(p-.72)*P/1000;conf.forEach(c=>{const x=150+Math.cos(c.a)*c.v*u*.8,y=118+Math.sin(c.a)*c.v*u*.8+300*u*u;if(y>232)return;s+=`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${c.w}" height="${c.w*1.6}" rx="1" fill="${c.c}" transform="rotate(${(u*400+c.v).toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})" opacity="${(1-seg(p,.8,.9)).toFixed(2)}"/>`})}
  /* time bar with label */
  const mins=Math.round(lc*120),lab=mins>=60?`${Math.floor(mins/60)}h${mins%60?' '+mins%60+'m':''} left`:`${mins}m left`;
  s+=T(100,258,lab,'font-weight="600" font-size="11" fill="#0b2a5b"')+`<rect x="100" y="267" width="200" height="8" rx="4" fill="#0b2a5b" opacity=".1"/><rect x="100" y="267" width="${(200*lc).toFixed(1)}" height="8" rx="4" fill="${col}"/>`;
@@ -760,19 +760,19 @@ const sO=document.getElementById('sSol');const rows=[1,0,1,1,0];
 add(sO,t=>{const P=8400,p=(t%P)/P,fade=1-seg(p,.94,1);
  const tbl=(x,title)=>`<rect x="${x}" y="64" width="164" height="196" rx="12" fill="#fff"/>${T(x+14,88,title,'font-weight="600" font-size="12.5" fill="'+INK+'"')}<line x1="${x}" y1="100" x2="${x+164}" y2="100" stroke="#e8e9ee" stroke-width="1.5"/>`;
  let s=tbl(22,'Pre-referendum')+tbl(214,'Post-referendum'),m=0;
- rows.forEach((y,i)=>{const ry=114+i*28,hi=y&&p>.2+m*.04;const pop=y?back(seg(p,.2+m*.04,.26+m*.04)):1;
+ rows.forEach((y,i)=>{const ry=114+i*28,hi=y&&p>.2+m*.04;const pop=y?1+.18*Math.sin(Math.PI*seg(p,.2+m*.04,.27+m*.04)):1;
   const sent=y&&p>.38+m*.1+.12;
   s+=`<g opacity="${y?1:.55}"><rect x="34" y="${ry}" width="62" height="11" rx="5.5" fill="#eceef2"/><rect x="102" y="${ry}" width="34" height="11" rx="5.5" fill="#eceef2"/></g><g transform="translate(159,${ry+5.5}) scale(${hi?pop.toFixed(3):1})"><rect x="-15" y="-8" width="30" height="16" rx="8" fill="${y?(hi?LIME:'#eef6d3'):'#f7dedb'}"/>`+T(0,3.5,sent&&fade>.5?'✓':(y?'Yes':'No'),'text-anchor="middle" font-weight="600" font-size="9.5" fill="'+INK+'"')+`</g>`;
   if(y){const st=.38+m*.1,u=eio(seg(p,st,st+.14)),ty=114+m*28,x=lerp(34,226,u),yy=lerp(ry,ty,u);
    if(p>st&&fade>0){const grow=eout(seg(p,.72+m*.03,.84+m*.03));
-    s+=`<g opacity="${fade.toFixed(2)}"><rect x="${x.toFixed(1)}" y="${yy.toFixed(1)}" width="62" height="11" rx="5.5" fill="${BLUE}"/><rect x="${(x+68).toFixed(1)}" y="${yy.toFixed(1)}" width="34" height="11" rx="5.5" fill="${BLUE}" opacity=".5"/>`;
+    s+=`<g opacity="${(fade*Math.min(1,seg(p,st,st+.03)*1.2+.15)).toFixed(2)}"><rect x="${x.toFixed(1)}" y="${yy.toFixed(1)}" width="62" height="11" rx="5.5" fill="${BLUE}"/><rect x="${(x+68).toFixed(1)}" y="${yy.toFixed(1)}" width="34" height="11" rx="5.5" fill="${BLUE}" opacity=".5"/>`;
     if(u>=1)s+=`<rect x="${(x+108).toFixed(1)}" y="${yy.toFixed(1)}" width="${(30*grow).toFixed(1)}" height="11" rx="5.5" fill="${BLUE}" opacity=".25"/><rect x="${(x+68).toFixed(1)}" y="${(yy+14).toFixed(1)}" width="${(70*grow).toFixed(1)}" height="5" rx="2.5" fill="${BLUE}" opacity=".15"/>`;
     s+=`</g>`}m++}});
  /* cursor travels to the button and clicks */
  const pr=p>.14&&p<.2,cu=eio(seg(p,0,.14)),cxp=lerp(330,214,cu),cyp=lerp(250,42,cu)+(pr?2:0);
  s+=`<rect x="130" y="${pr?24:20}" width="140" height="28" rx="14" fill="${INK}"/>`+T(200,pr?42:38,'Send to post-ref →','text-anchor="middle" font-weight="600" font-size="11.5" fill="#fff"');
  if(p>.14&&p<.3){const q=seg(p,.14,.3);s+=`<rect x="${130-q*10}" y="${20-q*10}" width="${140+q*20}" height="${28+q*20}" rx="${14+q*10}" fill="none" stroke="${BLUE}" stroke-width="2" opacity="${(1-q).toFixed(2)}"/>`}
- if(p<.4)s+=`<path transform="translate(${cxp.toFixed(1)},${cyp.toFixed(1)}) scale(${pr?.9:1})" d="M0 0 L0 17 L4.5 13 L7.5 20 L10.5 18.6 L7.6 12 L13 12Z" fill="${INK}" stroke="#fff" stroke-width="1.5" stroke-linejoin="round" opacity="${(1-seg(p,.3,.4)).toFixed(2)}"/>`;
+ if(p<.4)s+=`<path transform="translate(${cxp.toFixed(1)},${cyp.toFixed(1)}) scale(${pr?.9:1})" d="M0 0 L0 17 L4.5 13 L7.5 20 L10.5 18.6 L7.6 12 L13 12Z" fill="${INK}" stroke="#fff" stroke-width="1.5" stroke-linejoin="round" opacity="${(seg(p,0,.05)*(1-seg(p,.3,.4))).toFixed(2)}"/>`;
  /* toast */
  if(p>.84){const a=back(seg(p,.84,.88))*fade;s+=`<g transform="translate(200,284) scale(${clamp(a,0,1.2).toFixed(3)})" opacity="${fade.toFixed(2)}"><rect x="-74" y="-13" width="148" height="26" rx="13" fill="${INK}"/>`+T(0,4,'3 projects moved ✓','text-anchor="middle" font-weight="600" font-size="11" fill="#fff"')+`</g>`}
  sO.innerHTML=s});
@@ -1024,12 +1024,12 @@ add(dSvg,t=>{const r=dSvg.getBoundingClientRect();const lx=clamp((px-r.left-r.wi
  dSvg.innerHTML=`<path d="${blob(0,4,36,8,t/420,.05+dj*.28,2)}" fill="#2b3dff"/>${eyes(0,4,36,lx,ly,open)}`});
 document.querySelector('.dock .talk').addEventListener('click',e=>{e.preventDefault();const c=document.getElementById('contact');c.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});const h=c.querySelector('h2');setTimeout(()=>{h.classList.remove('hi');void h.offsetWidth;h.classList.add('hi')},700)});
 
-/* hero art: three soft blue blobs that slowly drift and morph */
-const ha=document.getElementById('heroArt');
-if(ha){add(ha,t=>{const b1=blob(-10,0,150,9,t/2600,.07,0),b2=blob(70+Math.sin(t/3100)*14,-90+Math.cos(t/2700)*10,62,7,t/1900,.1,2),b3=blob(-110+Math.cos(t/2900)*12,110+Math.sin(t/2300)*10,40,7,t/1700,.12,4);
- let dots='';for(let i=0;i<10;i++){const a=i*.63+t/9000,rr=175+(i%3)*12;dots+=`<circle cx="${(Math.cos(a)*rr).toFixed(1)}" cy="${(Math.sin(a)*rr).toFixed(1)}" r="${2+i%3}" fill="#2b3dff" opacity=".35"/>`}
- ha.innerHTML=`<defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dfe4ff"/><stop offset="1" stop-color="#c3ccff"/></linearGradient></defs><path d="${b1}" fill="url(#hg)"/><path d="${b2}" fill="#2b3dff" opacity=".85"/><path d="${b3}" fill="#9fb0ff"/>${dots}`})}
-const loop=t=>{for(const[el,fn]of scenes)if(vis.get(el)||(mSrc&&el===mSrc))fn(t);if(!RM)requestAnimationFrame(loop)};
+
+/* project tiles lean gently toward the cursor */
+if(!RM&&matchMedia('(pointer:fine)').matches)document.querySelectorAll('.proj .tile').forEach(tl=>{
+ tl.addEventListener('pointermove',e=>{const r=tl.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;tl.style.setProperty('--ry',(x*5).toFixed(2)+'deg');tl.style.setProperty('--rx',(-y*5).toFixed(2)+'deg');tl.style.setProperty('--ts','1.01')});
+ tl.addEventListener('pointerleave',()=>{tl.style.setProperty('--ry','0deg');tl.style.setProperty('--rx','0deg');tl.style.setProperty('--ts','1')})});
+const loop=t=>{for(const[el,fn]of scenes)if(vis.get(el)||(mSrc&&el===mSrc))fn(el.closest('.tile')?Math.max(0,t-(t0.get(el)||0)):t);if(!RM)requestAnimationFrame(loop)};
 requestAnimationFrame(t=>loop(RM?2000:t));
 }
 </script>
