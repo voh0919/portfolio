@@ -289,7 +289,10 @@ em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:40
 .dock .av svg{width:28px;height:28px}
 .dock a{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 16px;border-radius:99px;text-decoration:none;font-weight:600;font-size:15px}
 .dock .talk{background:var(--ink);color:var(--bg)}.dock .talk span{transition:transform .3s cubic-bezier(.3,1.5,.5,1)}.dock .talk:hover span{transform:translateX(4px)}
-.dock .rs{color:var(--ink)}.dock .rs:hover{background:var(--hover)}
+.dock .dres{color:var(--ink)}.dock .dres:hover{background:var(--hover)}
+.dock .av{border:0;padding:0;cursor:pointer;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}.dock .av:hover{transform:scale(1.08)}.dock .av:active{transform:scale(.92)}
+.contact h2.hi{animation:hello 1.4s cubic-bezier(.3,1.4,.5,1)}
+@keyframes hello{0%{transform:none}25%{transform:translateY(-6px) rotate(-1deg)}55%{transform:translateY(2px)}100%{transform:none}}
 @media(max-width:600px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))!important}.toys{display:flex!important}.slash li{font-size:15.5px}}
 
 /* ---- wider layout, measured against the reference sites at 1440px ---- */
@@ -617,7 +620,7 @@ mark{background:linear-gradient(transparent 58%,#cdd5ff 58%,#cdd5ff 92%,transpar
 </div></section>
 
 <footer><div class="wrap"><a href="#top" class="totop">Back to top <span>↑</span></a><span>© 2026 Vivian Oh. Made by hand (and one jelly) in Pittsburgh. Psst, type “gloop”.</span></div></footer>
-<div class="dock" id="dock"><span class="av"><svg viewBox="-50 -50 100 100" aria-hidden="true"><path d="M0-38C22-38 40-24 40 2S24 42 0 42-40 26-40 2-22-38 0-38Z" fill="#2b3dff"/><ellipse cx="-13" cy="-2" rx="7" ry="7" fill="#fff"/><ellipse cx="13" cy="-2" rx="7" ry="7" fill="#fff"/><circle cx="-11" cy="0" r="3.4" fill="#141519"/><circle cx="15" cy="0" r="3.4" fill="#141519"/></svg></span><a class="talk" href="mailto:vivianoh0919@gmail.com">Say hello <span>→</span></a><a class="rs" href="#resume">Résumé</a></div>
+<div class="dock" id="dock"><button type="button" class="av" id="dockGloop" aria-label="Poke Gloop"><svg viewBox="-50 -50 100 100" id="dockSvg" aria-hidden="true"></svg></button><a class="talk" href="#contact">Say hello <span>→</span></a><a class="dres" href="#resume">Résumé</a></div>
 <div class="cpill" id="cpill" aria-hidden="true"></div><div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -957,6 +960,13 @@ if(!RM&&'IntersectionObserver' in window){
 /* ---------- reading time, dock ---------- */
 document.querySelectorAll('.proj').forEach(p=>{const w=p.querySelector('template').content.textContent.trim().split(/\s+/).length;p.querySelector('.rt').textContent=Math.max(2,Math.round(w/200))+' min read'});
 const dock=document.getElementById('dock');const dockTick=()=>{const past=scrollY>innerHeight*.6,end=innerHeight+scrollY>document.body.scrollHeight-160;dock.classList.toggle('on',past&&!end)};addEventListener('scroll',dockTick,{passive:true});dockTick();
+
+/* ---------- dock: a tiny live Gloop, and Say hello glides to the contact section ---------- */
+const dSvg=document.getElementById('dockSvg');let dj=0;
+document.getElementById('dockGloop').addEventListener('click',()=>{dj=1;jj=1;const msgs=['Gloop says hi!','Boing.','Hehe, that tickles.','Gloop is awake now.'];toast(msgs[Math.floor(Math.random()*msgs.length)])});
+add(dSvg,t=>{const r=dSvg.getBoundingClientRect();const lx=clamp((px-r.left-r.width/2)/220,-1,1),ly=clamp((py-r.top-r.height/2)/220,-1,1);dj*=.94;const open=(t%5100<130)?.1:1;
+ dSvg.innerHTML=`<path d="${blob(0,4,36,8,t/420,.05+dj*.28,2)}" fill="#2b3dff"/>${eyes(0,4,36,lx,ly,open)}`});
+document.querySelector('.dock .talk').addEventListener('click',e=>{e.preventDefault();const c=document.getElementById('contact');c.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});const h=c.querySelector('h2');setTimeout(()=>{h.classList.remove('hi');void h.offsetWidth;h.classList.add('hi')},700)});
 const loop=t=>{for(const[el,fn]of scenes)if(vis.get(el)||(mSrc&&el===mSrc))fn(t);if(!RM)requestAnimationFrame(loop)};
 requestAnimationFrame(t=>loop(RM?2000:t));
 }
