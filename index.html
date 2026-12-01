@@ -333,13 +333,20 @@ mark{background:linear-gradient(transparent 12%,#d3daff 12%,#d3daff 94%,transpar
 .heroArt{position:absolute;right:max(3vw,16px);top:clamp(80px,9vw,130px);width:min(26vw,360px);aspect-ratio:1;pointer-events:none;z-index:-1}
 .heroArt svg{width:100%;height:100%;overflow:visible}
 .nums strong{color:var(--accent)}
-.rows time{color:var(--accent)!important}
 .totop{color:var(--accent)!important}
 @media(max-width:899px){.heroArt{display:none}}
 
 @media(min-width:900px){.hero h1{font-size:clamp(36px,4.8vw,66px);max-width:20ch}}
 
 .contact h2{max-width:none}
+
+/* experience rows: no dots, a soft blue hover */
+.rows li div::before{display:none!important}
+.rows li div{transition:background .3s ease,padding .35s cubic-bezier(.2,.8,.2,1)}
+.rows li div:hover{background:#e7eaff!important;padding-left:22px}
+.rows li div:hover b{color:#2232c9}
+.rows li div b{transition:color .25s}
+.rows time{color:var(--muted)!important}
 </style>
 </head>
 <body>
