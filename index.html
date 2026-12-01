@@ -322,8 +322,26 @@ em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:40
 
 .hero .slash{grid-template-columns:minmax(0,1fr)!important;row-gap:6px;margin-top:24px}
 
-mark{background:linear-gradient(transparent 58%,#cdd5ff 58%,#cdd5ff 92%,transparent 92%);color:inherit;padding:0 .04em}
+mark{background:linear-gradient(transparent 12%,#d3daff 12%,#d3daff 94%,transparent 94%);color:inherit;padding:0 .12em;margin:0 -.04em;border-radius:.12em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .proj .out em{font-size:1.12em}
+
+/* blue details */
+.label h2{display:flex;align-items:center;gap:10px}
+.label h2::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}
+.chips2 span{background:#e7eaff;color:#2232c9}
+.hero{position:relative}
+.heroArt{position:absolute;right:max(3vw,16px);top:clamp(80px,9vw,130px);width:min(26vw,360px);aspect-ratio:1;pointer-events:none;z-index:-1}
+.heroArt svg{width:100%;height:100%;overflow:visible}
+.nums strong{color:var(--accent)}
+.rows time{color:var(--accent)!important}
+.contact .wrap{background:linear-gradient(135deg,#eef0ff,#e2e7ff);border-radius:28px;padding:clamp(32px,5vw,64px)!important;position:relative;overflow:hidden}
+.contact .wrap::after{content:"";position:absolute;right:-60px;bottom:-80px;width:280px;height:280px;border-radius:44% 56% 52% 48%;background:#2b3dff;opacity:.08}
+.contact{padding-inline:max(5vw,16px)}
+.contact p{color:#3b3f55}
+.totop{color:var(--accent)!important}
+@media(max-width:899px){.heroArt{display:none}}
+
+@media(min-width:900px){.hero h1{font-size:clamp(36px,4.5vw,62px);max-width:16.5ch}}
 </style>
 </head>
 <body>
@@ -331,7 +349,8 @@ mark{background:linear-gradient(transparent 58%,#cdd5ff 58%,#cdd5ff 92%,transpar
 
 <header class="hero wrap" id="top">
   <h1 class="rise">Hello, I'm Vivian. I make software that feels <mark>a little alive</mark>, then help it <em>grow</em><span class="jelly" id="jelly" title="Hi, I'm Gloop. Click me."><svg viewBox="-50 -50 100 100" id="jellySvg" aria-hidden="true"></svg></span></h1>
-  <div class="status rise d2"><span class="pill"><i class="dot"></i>Open to summer 2027 internships</span><span class="pill muted">Pittsburgh, <time id="clock">4:00 pm</time></span></div>
+  <div class="status rise d2"><span class="pill"><i class="dot"></i>Open to summer 2027 internships</span></div>
+  <div class="heroArt" aria-hidden="true"><svg viewBox="-200 -200 400 400" id="heroArt"></svg></div>
   <ul class="slash rise d3">
     <li>Growing a campus marketplace at Bijective Markets</li>
     <li>Studying Information Systems at Carnegie Mellon</li>
@@ -907,6 +926,24 @@ const genie=o=>{const r=book.getBoundingClientRect(),W=r.width,H=r.height,ox=o.x
   near2=[[nx,L(oy,0,.6)],[nx,L(oy,H,.6)]],
   ord=(n,f)=>nr?[f[0],n[0],n[1],f[1]]:[n[0],f[0],f[1],n[1]];
  return[f0,P(ord(near1,far1)),P(ord(near2,[[fx,0],[fx,H]])),P(ord([[nx,0],[nx,H]],[[fx,0],[fx,H]]))]};
+
+/* smooth genie: curved sides, computed frame by frame (p = 0 is a point, p = 1 is the open book) */
+const genieFrames=(o,opening)=>{const r=book.getBoundingClientRect(),W=r.width,H=r.height,ox=o.x-r.left,oy=o.y-r.top;
+ const L=(a,b,t)=>a+(b-a)*t,cl=v=>Math.max(0,Math.min(1,v)),eo=t=>1-(1-t)**3,sm=t=>t*t*(3-2*t);
+ const core=(x0,y0,w,h,p)=>{const a=eo(cl(p/.62)),b=sm(cl((p-.22)/.78)),c=sm(cl(p/.75)),pin=w*.035*cl(p*5);
+  const fy=L(y0,0,a),fl=L(x0,0,a),fr=L(x0,w,a),ny=L(y0,h,c),nl=L(x0-pin,0,b),nr=L(x0+pin,w,b);
+  const side=(f,n,t)=>[L(f,n,sm(t)),L(fy,ny,t)];
+  return[[fl,fy],[fr,fy],side(fr,nr,1/3),side(fr,nr,2/3),[nr,ny],[nl,ny],side(fl,nl,2/3),side(fl,nl,1/3)]};
+ const dx=(ox-W/2)/W,dy=(oy-H/2)/H,vert=Math.abs(dy)>=Math.abs(dx);
+ const shape=p=>{let pts;
+  if(vert){pts=oy>=H/2?core(ox,oy,W,H,p):core(ox,H-oy,W,H,p).map(([x,y])=>[x,H-y])}
+  else{pts=ox>=W/2?core(oy,ox,H,W,p).map(([y,x])=>[x,y]):core(oy,W-ox,H,W,p).map(([y,x])=>[W-x,y])}
+  return'polygon('+pts.map(q=>q[0].toFixed(1)+'px '+q[1].toFixed(1)+'px').join(',')+')'};
+ const N=16,clip=[],lean=[],sx=(o.x-(r.left+W/2))*.3,sy=(o.y-(r.top+H/2))*.3;
+ for(let k=0;k<=N;k++){const t=k/N,p=opening?1-(1-t)**2.3:1-t**2.1;
+  clip.push({offset:t,clipPath:shape(p),opacity:Math.min(1,p/.12)});
+  lean.push({offset:t,transform:`translate(${(sx*(1-p)).toFixed(1)}px,${(sy*(1-p)).toFixed(1)}px) scale(${L(.9,1,p).toFixed(4)})`})}
+ return{clip,lean}};
 /* the contents lean toward the origin while they pour out */
 const gSkew=o=>{const r=book.getBoundingClientRect();return{x:(o.x-(r.left+r.width/2))*.35,y:(o.y-(r.top+r.height/2))*.35}};
 const openBook=async(k,hash=true)=>{if(busy)return;if(isCase(k))k=(k+projs.length)%projs.length;
@@ -918,18 +955,18 @@ const openBook=async(k,hash=true)=>{if(busy)return;if(isCase(k))k=(k+projs.lengt
  hint(true);
  /* genie: the booklet pours out of the spot you clicked, narrow edge first */
  gOrigin=originPoint();
- const g=genie(gOrigin);
- book.animate([{clipPath:g[0],opacity:0},{clipPath:g[1],opacity:1,offset:.38},{clipPath:g[2],offset:.72},{clipPath:g[3]}],{duration:820,easing:'cubic-bezier(.55,0,.25,1)'});
- const sk=gSkew(gOrigin);
- await done(spread.animate([{transform:`translate(${sk.x}px,${sk.y}px) scale(.92)`},{transform:'none'}],{duration:820,easing:'cubic-bezier(.3,0,.15,1)'}));
- rise(pgR,0);hint(false);busy=false};
+ const gf=genieFrames(gOrigin,true);
+ book.animate(gf.clip,{duration:760,easing:'linear'});
+ rise(pgR,420);
+ await done(spread.animate(gf.lean,{duration:760,easing:'linear'}));
+ hint(false);busy=false};
 
 const closeBook=async()=>{if(sheet.hidden||busy)return;busy=true;
  if(location.hash){try{history.replaceState(null,'',location.href.split('#')[0])}catch(e){}}
  sheet.classList.remove('open');
- if(!RM){hint(true);const o=fromRect()?originPoint(true):(gOrigin||originPoint(true)),g=genie(o),sk=gSkew(o);
-  spread.animate([{transform:'none'},{transform:`translate(${sk.x}px,${sk.y}px) scale(.92)`}],{duration:640,easing:'cubic-bezier(.6,0,.85,.5)',fill:'forwards'});
-  await done(book.animate([{clipPath:g[3]},{clipPath:g[2],offset:.3},{clipPath:g[1],opacity:1,offset:.62},{clipPath:g[0],opacity:0}],{duration:640,easing:'cubic-bezier(.6,0,.85,.5)',fill:'forwards'}))}
+ if(!RM){hint(true);const o=fromRect()?originPoint(true):(gOrigin||originPoint(true)),gf=genieFrames(o,false);
+  spread.animate(gf.lean,{duration:560,easing:'linear',fill:'forwards'});
+  await done(book.animate(gf.clip,{duration:560,easing:'linear',fill:'forwards'}))}
  sheet.hidden=true;[book,spread,pgL,pgR].forEach(e=>e.getAnimations().forEach(a=>a.cancel()));hint(false);sheet.querySelectorAll('video').forEach(v=>v.pause());
  document.documentElement.classList.remove('lock');mSrc=mDst=null;cur=null;origin=null;busy=false;
  if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true});lastFocus=null};
@@ -986,6 +1023,12 @@ document.getElementById('dockGloop').addEventListener('click',()=>{dj=1;jj=1;con
 add(dSvg,t=>{const r=dSvg.getBoundingClientRect();const lx=clamp((px-r.left-r.width/2)/220,-1,1),ly=clamp((py-r.top-r.height/2)/220,-1,1);dj*=.94;const open=(t%5100<130)?.1:1;
  dSvg.innerHTML=`<path d="${blob(0,4,36,8,t/420,.05+dj*.28,2)}" fill="#2b3dff"/>${eyes(0,4,36,lx,ly,open)}`});
 document.querySelector('.dock .talk').addEventListener('click',e=>{e.preventDefault();const c=document.getElementById('contact');c.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});const h=c.querySelector('h2');setTimeout(()=>{h.classList.remove('hi');void h.offsetWidth;h.classList.add('hi')},700)});
+
+/* hero art: three soft blue blobs that slowly drift and morph */
+const ha=document.getElementById('heroArt');
+if(ha){add(ha,t=>{const b1=blob(-10,0,150,9,t/2600,.07,0),b2=blob(70+Math.sin(t/3100)*14,-90+Math.cos(t/2700)*10,62,7,t/1900,.1,2),b3=blob(-110+Math.cos(t/2900)*12,110+Math.sin(t/2300)*10,40,7,t/1700,.12,4);
+ let dots='';for(let i=0;i<10;i++){const a=i*.63+t/9000,rr=175+(i%3)*12;dots+=`<circle cx="${(Math.cos(a)*rr).toFixed(1)}" cy="${(Math.sin(a)*rr).toFixed(1)}" r="${2+i%3}" fill="#2b3dff" opacity=".35"/>`}
+ ha.innerHTML=`<defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dfe4ff"/><stop offset="1" stop-color="#c3ccff"/></linearGradient></defs><path d="${b1}" fill="url(#hg)"/><path d="${b2}" fill="#2b3dff" opacity=".85"/><path d="${b3}" fill="#9fb0ff"/>${dots}`})}
 const loop=t=>{for(const[el,fn]of scenes)if(vis.get(el)||(mSrc&&el===mSrc))fn(t);if(!RM)requestAnimationFrame(loop)};
 requestAnimationFrame(t=>loop(RM?2000:t));
 }
