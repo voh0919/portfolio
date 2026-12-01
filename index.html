@@ -6,7 +6,7 @@
 <title>Vivian Oh Portfolio</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 40 40%27%3E%3Cpath d=%27M20 3c9 0 17 6 17 16s-6 18-17 18S3 30 3 20 11 3 20 3z%27 fill=%27%232b3dff%27/%3E%3Ccircle cx=%2715%27 cy=%2718%27 r=%273.4%27 fill=%27white%27/%3E%3Ccircle cx=%2725%27 cy=%2718%27 r=%273.4%27 fill=%27white%27/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE calm, confident, a little playful: the gallery's best portfolios, not a poster
    IDEA a shelf of working prototypes; each project tile is the product moving, everything else stays quiet
@@ -244,128 +244,200 @@ nav.hide{transform:translateY(-100%)}
 @media(max-width:480px){.facts{grid-template-columns:minmax(0,1fr)}nav ul a{padding:0 7px;font-size:15px}nav .home{white-space:nowrap}}
 @media(max-width:420px){nav ul li:has(a[href="#play"]){display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* ---- refresh: calm column, serif accents, outcome-led cards ---- */
+html{overflow-x:clip}
+:root{--bg:light-dark(#f6f5f2,#0f1013);--hover:light-dark(#ebe9e4,#1a1b20);--line:light-dark(#e2e0da,#25272d);--paper:light-dark(#fffefc,#17181c)}
+.wrap{max-width:820px}
+.pg{background:var(--paper)}.pg.r{background:linear-gradient(to right,color-mix(in srgb,var(--ink) 5%,transparent),#0000 16px),var(--paper)}.pno{background:linear-gradient(#0000,var(--paper) 55%)}
+em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:0}
+.hero{padding-block:clamp(48px,9vw,110px) clamp(32px,5vw,56px)}
+.hero h1{font-size:clamp(34px,5vw,52px);line-height:1.1;max-width:18ch}
+.hero h1 em{font-size:1.1em;line-height:1}
+.status{margin-top:26px}
+.slash{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:8px;max-width:60ch}
+.slash li{position:relative;padding-left:22px;font-size:16.5px;color:var(--ink)}
+.slash li::before{content:"/";position:absolute;left:0;color:var(--muted)}
+.label h2{font-size:17px}
+.grid{grid-template-columns:minmax(0,1fr)!important;gap:clamp(44px,6vw,72px)}
+.tile{aspect-ratio:16/10;border-radius:22px}
+.cap{margin-top:18px}.cap h3{font-size:22px}
+.proj .out{font-size:18px;color:var(--ink);margin:6px 0 0;max-width:46ch}
+.chips2{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.chips2 span{font-size:13px;padding:4px 11px;border-radius:99px;background:var(--hover);color:var(--ink)}
+.morerow{display:flex;align-items:center;gap:14px;margin-top:6px}
+.morerow .rt{font-style:normal;font-family:inherit;font-size:14px;color:var(--muted)}
+.more{color:var(--accent)}
+.toys{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.big{font-size:clamp(30px,4vw,42px);line-height:1.1;margin:0 0 20px}
+.big em{font-size:1.1em}
+.story p{margin:0 0 14px;max-width:62ch}
+.nums{grid-template-columns:repeat(4,minmax(0,1fr))!important;margin-top:32px;padding-top:24px;border-top:1px solid var(--line)}
+.nums strong{font-size:clamp(24px,3vw,32px)!important}
+.contact{padding-bottom:120px}
+.contact h2{font-size:clamp(32px,4.4vw,46px);max-width:18ch;line-height:1.1}
+.contact h2 em{font-size:1.1em}
+/* booklet sections */
+.pg .sn{font-size:13px!important;color:var(--accent);font-weight:600;margin:34px 0 4px!important;letter-spacing:.01em}
+.pg.r>.sn:first-child{margin-top:2px!important}
+.pg .sn+h3{font-size:22px;color:var(--ink);font-weight:500;letter-spacing:-.015em;margin:0 0 10px}
+/* floating dock */
+.dock{position:fixed;left:50%;bottom:18px;z-index:40;display:flex;align-items:center;gap:6px;padding:6px;border-radius:99px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);box-shadow:0 10px 30px -12px #0b0c1040;transform:translate(-50%,140%);opacity:0;transition:transform .6s cubic-bezier(.3,1.3,.5,1),opacity .35s}
+.dock.on{transform:translate(-50%,0);opacity:1}
+.dock .av{width:40px;height:40px;border-radius:50%;background:var(--hover);display:grid;place-items:center}
+.dock .av svg{width:28px;height:28px}
+.dock a{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 16px;border-radius:99px;text-decoration:none;font-weight:600;font-size:15px}
+.dock .talk{background:var(--ink);color:var(--bg)}.dock .talk span{transition:transform .3s cubic-bezier(.3,1.5,.5,1)}.dock .talk:hover span{transform:translateX(4px)}
+.dock .rs{color:var(--ink)}.dock .rs:hover{background:var(--hover)}
+@media(max-width:600px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))!important}.toys{display:flex!important}.slash li{font-size:15.5px}}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><a class="home" href="#top">Vivian Oh</a><ul id="navList"><span class="ind" id="ind" aria-hidden="true"></span><li><a href="#work">Work</a></li><li><a href="#play">Play</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li><li><a href="#resume">Résumé</a></li></ul></div></nav>
+<nav><div class="wrap"><a class="home" href="#top">Vivian Oh</a><ul id="navList"><span class="ind" id="ind" aria-hidden="true"></span><li><a href="#work">Work</a></li><li><a href="#play">Play</a></li><li><a href="#about">About</a></li><li><a href="#resume">Résumé</a></li></ul></div></nav>
 
 <header class="hero wrap" id="top">
-  <h1 class="rise">Vivian Oh is a product designer who builds what she designs, then helps it grow<span class="jelly" id="jelly" title="Hi, I'm Gloop. Click me."><svg viewBox="-50 -50 100 100" id="jellySvg" aria-hidden="true"></svg></span></h1>
-  <div class="facts">
-    <div class="rise d2"><h2>Currently</h2><p>Information Systems at Carnegie Mellon. Growth and product design for Block Market at Bijective Markets, and AI engineering with ScottyLabs.</p></div>
-    <div class="rise d3"><h2>Previously</h2><p>UI/UX design at This Is, HCI research at Stevens, and co-founding Sister Street with my sisters.</p></div>
-  </div>
-  <div class="status rise d3"><span class="pill"><i class="dot"></i>Open to summer 2027 internships</span><span class="pill muted">Pittsburgh, <time id="clock">2:45 pm</time></span></div>
+  <h1 class="rise">Hi, I'm Vivian. I design products, <em>build</em> them, then help them <em>grow</em><span class="jelly" id="jelly" title="Hi, I'm Gloop. Click me."><svg viewBox="-50 -50 100 100" id="jellySvg" aria-hidden="true"></svg></span></h1>
+  <div class="status rise d2"><span class="pill"><i class="dot"></i>Open to summer 2027 internships</span><span class="pill muted">Pittsburgh, <time id="clock">4:00 pm</time></span></div>
+  <ul class="slash rise d3">
+    <li>Studying Information Systems at Carnegie Mellon</li>
+    <li>Growth Strategist at Bijective Markets, growing a campus meal-swipe marketplace</li>
+    <li>AI engineer at ScottyLabs and photographer for Lunar Gala</li>
+    <li>Co-founded a small-batch baking business with my two sisters, 700+ cookies sold</li>
+    <li>Led an ASL hangman project as 1 of 30 Princeton AI4ALL students</li>
+    <li>Film photographer, state-champion tennis player, occasional jelly animator</li>
+  </ul>
 </header>
 
 <section id="work"><div class="wrap">
-  <div class="label"><h2>Selected work</h2><span>2024 to now</span></div>
+  <div class="label"><h2>Selected work</h2><span>Four projects</span></div>
   <div class="grid">
-
-    <article class="proj" data-slug="block-market">
-      <div class="tile" data-cursor="Read the case study" style="background:#eaf5cf"><svg id="sBlock" viewBox="0 0 400 300" role="img" aria-label="An order travels to a student with spare meal swipes, the meal travels back, and the seller gets paid"></svg></div>
-      <div class="cap"><h3>Block Market</h3><span>Growth Strategist, 2026</span></div>
-      <p>Turning spare meal swipes into cheaper meals for classmates.</p>
-      <button type="button" class="more">Read the case study <span>→</span></button>
-      <template>
-        <h2>Block Market</h2>
-        <p class="tag">Turning spare meal swipes into cheaper meals for classmates</p>
-        <dl class="meta"><div><dt>Role</dt><dd>Growth Strategist</dd></div><div><dt>Company</dt><dd>Bijective Markets</dd></div><div><dt>Timeline</dt><dd>Nov 2026 to now</dd></div><div><dt>Scope</dt><dd>Growth, marketing, product design</dd></div></dl>
-        <h3>Overview</h3>
-        <p class="q">How might we make sure no meal swipe goes to waste?</p>
-        <p>Block Market is a campus dining marketplace. Students with extra meal swipes order food for classmates, who pay less than restaurant prices, and the sellers earn money for meals they would otherwise waste.</p>
-        <h3>The problem</h3>
-        <p>On the same campus, one student's swipes go unused while another pays full price at the same dining spots. A marketplace can fix both at once, but only when enough buyers and enough sellers show up at the same time. Growing one side without the other leaves orders unclaimed or sellers with nothing to do.</p>
-        <h3>How it works</h3>
-        <ul><li>Buyers choose items from campus spots, pay with Apple Pay or card, and pick up with a receipt screenshot.</li><li>Sellers claim open orders, place them on their meal plan, upload the receipt and withdraw earnings to Venmo.</li><li>A meal plan tracker and an iPhone app round it out.</li></ul>
-        <h3>My role</h3>
-        <p>I joined in November 2026. I work on both sides of the marketplace: bringing in buyers and sellers across CMU, Pitt, Duquesne and NYU, and designing new product features in Figma.</p>
-        <h3>Where it stands</h3>
-        <p>Block Market is live. My part is just getting started, and I'll add results here as they come in.</p>
-        <p class="lk"><a href="https://blockmarket.app">Visit blockmarket.app</a></p>
-      </template>
-    </article>
-
-    <article class="proj" data-slug="gloop">
-      <div class="tile" data-cursor="Poke it, or open the case study" style="background:#e3ebff" id="gloopTile"><svg id="sGloop" viewBox="0 0 400 300" role="img" aria-label="Gloop's jelly creature shrinks as time runs out, asks a friend for more, and springs back when they say yes"></svg></div>
-      <div class="cap"><h3>Gloop</h3><span>Designer and developer, 2026</span></div>
-      <p>A screen time app where your friends hold the key.</p>
-      <button type="button" class="more">Read the case study <span>→</span></button>
-      <template>
-        <h2>Gloop</h2>
-        <p class="tag">A screen time app where your friends hold the key</p>
-        <dl class="meta"><div><dt>Role</dt><dd>Designer and developer</dd></div><div><dt>Team</dt><dd>Solo project</dd></div><div><dt>Platform</dt><dd>iPhone, iOS 17</dd></div><div><dt>Tools</dt><dd>SwiftUI, Supabase</dd></div></dl>
-        <h3>Overview</h3>
-        <p class="q">How might we make screen time limits harder to ignore, without making them feel like punishment?</p>
-        <p>A limit you set for yourself is one tap away from being ignored. In Gloop, the friends and family you trust hold the key to your distracting apps instead.</p>
-        <h3>How it works</h3>
-        <ul><li>Tap a limited app and you land on a block screen. Ask a keyholder for more time, with a photo or video if you like.</li><li>A yes pops the lock open with confetti and a note from them. A no gets you slimed.</li><li>Your crew can send nudges and hearts, and a board ranks everyone by streak or by how much they're cutting back.</li></ul>
-        <h3>Key decisions</h3>
-        <p><b>Make time feel alive.</b> Your remaining time is a jelly creature that wobbles, blinks and shrinks as you use it, fading from slime green to deep ocean blue and getting sleepy as you run low. It's much harder to shrug off than a progress bar.</p>
-        <p><b>Make "no" playful.</b> Turning down a friend is the hardest part of holding their key, so saying no is a goo splat instead of a cold rejection.</p>
-        <p><b>Ask for consent.</b> Inviting someone walks through who holds the key, buddy or family, and a consent screen. A setting decides how answers count once two or more people hold your key.</p>
-        <h3>Where it stands</h3>
-        <p>A working SwiftUI prototype. It runs on mock data so the whole flow can be tried in the Simulator, and sign-in with email, Google and Apple already runs on Supabase.</p>
-        <p class="lk"><a href="https://github.com/voh0919/Gloop">See the code on GitHub</a></p>
-      </template>
-    </article>
-
-    <article class="proj" data-slug="signman">
-      <div class="tile" data-cursor="Read the case study" style="background:#eceaff"><svg id="sSign" viewBox="0 0 400 300" role="img" aria-label="A tracked hand fingerspells B, A, B, Y, and each letter drops into a hangman word"></svg></div>
-      <div class="cap"><h3>SignMan</h3><span>Project lead, 2024</span></div>
-      <p>Hangman you play in American Sign Language.</p>
-      <button type="button" class="more">Read the case study <span>→</span></button>
-      <template>
-        <h2>SignMan</h2>
-        <p class="tag">Hangman you play in American Sign Language</p>
-        <dl class="meta"><div><dt>Role</dt><dd>Project lead</dd></div><div><dt>Program</dt><dd>Princeton AI4ALL, 1 of 30 students</dd></div><div><dt>Timeline</dt><dd>Summer 2024</dd></div><div><dt>Tools</dt><dd>MediaPipe, PyTorch, ONNX</dd></div></dl>
-        <h3>Overview</h3>
-        <p class="q">What if practising fingerspelling felt like a game?</p>
-        <p>SignMan is hangman played in ASL. You fingerspell letters to your webcam, and a model running in your browser turns your signs into guesses.</p>
-        <h3>How it works</h3>
-        <ul><li>MediaPipe Hands finds 21 keypoints on your hand.</li><li>Their coordinates go into a small PyTorch network, exported to ONNX and run right in the browser.</li><li>Six wrong guesses and the game is over.</li></ul>
-        <h3>See it running</h3>
-        <div class="demo"><video src="media/signman.mp4" poster="media/signman.jpg" muted loop playsinline autoplay preload="metadata"></video></div>
-        <p class="dcap">A real game, recorded in December 2026. The recording browser had no camera, so letters are tapped on the on-screen keyboard instead of signed.</p>
-        <h3>Key decisions</h3>
-        <p><b>Lock in only when steady.</b> A letter appears only once it holds steady for several frames, and you confirm it with Space or Lock in, so a half-formed sign never costs you a guess.</p>
-        <p><b>Private by default.</b> Everything runs in your browser. No video is ever uploaded.</p>
-        <p><b>Be honest about limits.</b> J and Z need motion, which the model can't read, so the on-screen keyboard covers them. The whole game also works without a camera.</p>
-        <h3>Where it stands</h3>
-        <p>Live and free to play: open the link, allow your camera and start signing.</p>
-        <p class="lk"><a href="https://voh0919.github.io/SignMan/">Play SignMan</a> <a href="https://github.com/voh0919/SignMan">GitHub</a></p>
-      </template>
-    </article>
-
     <article class="proj" data-slug="contract-manager">
       <div class="tile" data-cursor="Read the case study" style="background:#f1f1ee"><svg id="sSol" viewBox="0 0 400 300" role="img" aria-label="A click sends approved projects from the pre-referendum table to the post-referendum table"></svg></div>
-      <div class="cap"><h3>Contract Manager</h3><span>Client project, 2025 to 2026</span></div>
-      <p>Replacing an architecture firm's error-prone spreadsheets.</p>
-      <button type="button" class="more">Read the case study <span>→</span></button>
+      <div class="cap"><h3>Contract Manager</h3><span>Client project · 2025 to 2026</span></div>
+      <p class="out">Replacing an architecture firm's error-prone spreadsheets with one workflow.</p>
+      <div class="chips2"><span>Real client</span><span>Deployed on AWS</span><span>Team of 3</span></div>
+      <div class="morerow"><button type="button" class="more">Read the case study <span>→</span></button><em class="rt"></em></div>
       <template>
         <h2>Contract Manager</h2>
-        <p class="tag">Replacing an architecture firm's error-prone spreadsheets</p>
-        <dl class="meta"><div><dt>Client</dt><dd>Solutions Architecture</dd></div><div><dt>Team</dt><dd>Me, Liam and Martina</dd></div><div><dt>Timeline</dt><dd>2025 to 2026</dd></div><div><dt>Tools</dt><dd>React, Express, PostgreSQL, AWS, Gemini</dd></div></dl>
-        <h3>Overview</h3>
-        <p class="q">How might we stop a busy Principal from spending his days fixing spreadsheet mistakes?</p>
-        <p>Solutions Architecture is a small firm focused on public works like schools, municipal buildings and community centers. Its Principal oversees large projects and still works hands-on in drawings and spreadsheets, and too much of his time went to correcting errors. We set out to make sure he never had to again.</p>
-        <h3>The problem</h3>
-        <p>Every project moves through three stages: a facilities audit full of PDFs, a pre-referendum spreadsheet of every possible project, and a post-referendum spreadsheet for the projects voters approve. Audit details were copied in by hand, overlapping information was retyped from one spreadsheet to the next, and nothing stopped a wrong value or a broken formula.</p>
-        <h3>What we built</h3>
+        <p class="tag">Replacing an architecture firm's error-prone spreadsheets with one workflow</p>
+        <dl class="meta"><div><dt>Client</dt><dd>Solutions Architecture</dd></div><div><dt>Team</dt><dd>Me, Liam and Martina</dd></div><div><dt>Timeline</dt><dd>Sep 2025 to June 2026</dd></div><div><dt>Tools</dt><dd>React, Express, PostgreSQL, AWS, Gemini</dd></div></dl>
+        <p class="sn">01 · Overview</p>
+        <h3>Our first real client</h3>
+        <p>For our senior capstone, Liam, Martina and I built software for Solutions Architecture, a small firm that designs public schools, municipal buildings and community centers. Its Principal oversees large projects and still works hands-on in the drawings and spreadsheets.</p>
+        <p>Too much of his week went to correcting mistakes. Our goal was simple: make sure he never had to again.</p>
+        <p class="sn">02 · The problem</p>
+        <h3>Same data, typed three times</h3>
+        <p>Every project moves through three stages: a facilities audit full of PDFs, a pre-referendum spreadsheet listing every possible project, and a post-referendum spreadsheet for the projects voters approve.</p>
+        <p>Audit details were copied in by hand. Overlapping information was retyped from one spreadsheet to the next. Nothing stopped a wrong value or a broken formula, and every district's sheet looked a little different.</p>
+        <p class="sn">03 · What we built</p>
+        <h3>One table, three stages</h3>
         <ul><li>A standard table designed from years of the firm's own spreadsheets, with cells limited to the right type of data and formulas that stay the same across every district.</li><li>A Send to post-ref button that carries every approved project into the next stage in one click.</li><li>Gemini 2.5 Flash reads audit PDFs and drafts table rows, and staff review each one before it's added.</li><li>Google Sheets export in the format clients already receive, with one tab per category and empty columns left out.</li></ul>
-        <h3>Key decisions</h3>
-        <p><b>Fit their workflow, not ours.</b> We planned server-side rendering, but only one person edits a table at a time, so a simpler client-rendered app matched how the firm works.</p>
-        <p><b>Test the prompts.</b> We compared prompting approaches, and role-based prompts produced rows closest to the firm's real spreadsheets. Scanned PDFs go straight to Gemini's vision model, which turned out faster than extracting text first.</p>
-        <h3>What I learned</h3>
-        <p>Know exactly what you're paying for: our first month on AWS cost $120 we didn't expect. It's fine to switch tools partway through when something fits better. And build with security in mind from day one, both for users and for yourself.</p>
-        <h3>Where it stands</h3>
-        <p>Deployed on AWS. Next is a trial period with the firm's staff, so they can log real issues before we hand it over.</p>
+        <p class="sn">04 · Key decisions</p>
+        <h3>Fit their workflow, not ours</h3>
+        <p><b>Simpler rendering.</b> We planned server-side rendering, then realized only one person edits a table at a time. A simpler client-rendered app matched how the firm actually works.</p>
+        <p><b>Prompts, tested.</b> We compared prompting approaches, and role-based prompts produced rows closest to the firm's real spreadsheets. Scanned PDFs go straight to Gemini's vision model, which turned out faster than extracting text first.</p>
+        <p><b>Keep the deliverable.</b> Clients already expected Google Sheets, so exports land there in the same format instead of asking anyone to change.</p>
+        <p class="sn">05 · Where it stands</p>
+        <h3>Deployed, with a trial next</h3>
+        <p>The app runs on AWS. Next is a trial period with the firm's staff, so they can log real issues before we hand it over.</p>
+        <p class="sn">06 · What I learned</p>
+        <h3>Lessons I'll keep</h3>
+        <ul><li>Know exactly what you're paying for. Our first month on AWS cost $120 we didn't expect.</li><li>It's fine to switch tools partway through when something fits better.</li><li>Build with security in mind from day one, for users and for yourself.</li></ul>
         <p class="lk"><a href="https://github.com/voh0919/Solutions-Architecture">Read the project overview</a></p>
       </template>
     </article>
-
+    <article class="proj" data-slug="signman">
+      <div class="tile" data-cursor="Read the case study" style="background:#eceaff"><svg id="sSign" viewBox="0 0 400 300" role="img" aria-label="A tracked hand fingerspells B, A, B, Y, and each letter drops into a hangman word"></svg></div>
+      <div class="cap"><h3>SignMan</h3><span>Princeton AI4ALL · 2024</span></div>
+      <p class="out">Turning ASL practice into a game of hangman.</p>
+      <div class="chips2"><span>Live and playable</span><span>1 of 30 selected</span><span>Runs in your browser</span></div>
+      <div class="morerow"><button type="button" class="more">Read the case study <span>→</span></button><em class="rt"></em></div>
+      <template>
+        <h2>SignMan</h2>
+        <p class="tag">Turning ASL practice into a game of hangman</p>
+        <dl class="meta"><div><dt>Role</dt><dd>Project lead</dd></div><div><dt>Program</dt><dd>Princeton AI4ALL, 1 of 30 students</dd></div><div><dt>Timeline</dt><dd>Summer 2024</dd></div><div><dt>Tools</dt><dd>MediaPipe, PyTorch, ONNX</dd></div></dl>
+        <p class="sn">01 · Overview</p>
+        <h3>What if practice felt like play?</h3>
+        <p class="q">What if practising fingerspelling felt like a game?</p>
+        <p>At Princeton AI4ALL, a fully funded summer program in machine learning and AI ethics, I led a team building SignMan: hangman you play in American Sign Language. You fingerspell letters to your webcam, and a model running in your browser turns your signs into guesses.</p>
+        <p class="sn">02 · How it works</p>
+        <h3>21 points on a hand</h3>
+        <ul><li>MediaPipe Hands finds 21 keypoints on your hand.</li><li>Their coordinates go into a small PyTorch network, exported to ONNX and run right in the browser.</li><li>Six wrong guesses and the game is over.</li></ul>
+        <p class="sn">03 · See it running</p>
+        <h3>A real game</h3>
+        <div class="demo"><video src="media/signman.mp4" poster="media/signman.jpg" muted loop playsinline autoplay preload="metadata"></video></div>
+        <p class="dcap">Recorded in December 2026. The recording browser had no camera, so letters are tapped on the on-screen keyboard instead of signed.</p>
+        <p class="sn">04 · Key decisions</p>
+        <h3>Make the model forgiving</h3>
+        <p><b>Lock in only when steady.</b> A letter appears only once it holds steady for several frames, and you confirm it with Space or Lock in, so a half-formed sign never costs you a guess.</p>
+        <p><b>Private by default.</b> Everything runs in your browser. No video is ever uploaded.</p>
+        <p><b>Be honest about limits.</b> J and Z need motion, which the model can't read, so the on-screen keyboard covers them. The whole game also works without a camera.</p>
+        <p class="sn">05 · Where it stands</p>
+        <h3>Live and free to play</h3>
+        <p>Open the link, allow your camera and start signing.</p>
+        <p class="lk"><a href="https://voh0919.github.io/SignMan/">Play SignMan</a> <a href="https://github.com/voh0919/SignMan">GitHub</a></p>
+      </template>
+    </article>
+    <article class="proj" data-slug="gloop">
+      <div class="tile" data-cursor="Poke it, or open the case study" style="background:#e3ebff" id="gloopTile"><svg id="sGloop" viewBox="0 0 400 300" role="img" aria-label="Gloop's jelly creature shrinks as time runs out, asks a friend for more, and springs back when they say yes"></svg></div>
+      <div class="cap"><h3>Gloop</h3><span>Personal project · 2026</span></div>
+      <p class="out">Letting your friends hold the key to your screen time.</p>
+      <div class="chips2"><span>SwiftUI prototype</span><span>Solo</span><span>Motion-first</span></div>
+      <div class="morerow"><button type="button" class="more">Read the case study <span>→</span></button><em class="rt"></em></div>
+      <template>
+        <h2>Gloop</h2>
+        <p class="tag">Letting your friends hold the key to your screen time</p>
+        <dl class="meta"><div><dt>Role</dt><dd>Designer and developer</dd></div><div><dt>Team</dt><dd>Solo project</dd></div><div><dt>Platform</dt><dd>iPhone, iOS 17</dd></div><div><dt>Tools</dt><dd>SwiftUI, Supabase</dd></div></dl>
+        <p class="sn">01 · Overview</p>
+        <h3>Limits are easy to ignore</h3>
+        <p class="q">How might we make screen time limits harder to ignore, without making them feel like punishment?</p>
+        <p>A limit you set for yourself is one tap away from being ignored. In Gloop, the friends and family you trust hold the key to your distracting apps instead.</p>
+        <p class="sn">02 · How it works</p>
+        <h3>Ask, and you might get slimed</h3>
+        <ul><li>Tap a limited app and you land on a block screen. Ask a keyholder for more time, with a photo or video if you like.</li><li>A yes pops the lock open with confetti and a note from them. A no gets you slimed.</li><li>Your crew can send nudges and hearts, and a board ranks everyone by streak or by how much they're cutting back.</li></ul>
+        <p class="sn">03 · Key decisions</p>
+        <h3>Make it feel alive</h3>
+        <p><b>Time you can see.</b> Your remaining time is a jelly creature that wobbles, blinks and shrinks as you use it, fading from slime green to deep ocean blue and getting sleepy as you run low. It's much harder to shrug off than a progress bar.</p>
+        <p><b>A playful no.</b> Turning down a friend is the hardest part of holding their key, so saying no is a goo splat instead of a cold rejection.</p>
+        <p><b>Consent first.</b> Inviting someone walks through who holds the key, buddy or family, and a consent screen. A setting decides how answers count once two or more people hold your key.</p>
+        <p class="sn">04 · Where it stands</p>
+        <h3>A working prototype</h3>
+        <p>It runs on mock data so the whole flow can be tried in the Simulator, and sign-in with email, Google and Apple already runs on Supabase.</p>
+        <p class="lk"><a href="https://github.com/voh0919/Gloop">See the code on GitHub</a></p>
+      </template>
+    </article>
+    <article class="proj" data-slug="block-market">
+      <div class="tile" data-cursor="Read the case study" style="background:#eaf5cf"><svg id="sBlock" viewBox="0 0 400 300" role="img" aria-label="An order travels to a student with spare meal swipes, the meal travels back, and the seller gets paid"></svg></div>
+      <div class="cap"><h3>Block Market</h3><span>Bijective Markets · 2026 to now</span></div>
+      <p class="out">Growing a marketplace that turns spare meal swipes into cheaper meals.</p>
+      <div class="chips2"><span>Live product</span><span>4 campuses</span><span>Just started</span></div>
+      <div class="morerow"><button type="button" class="more">Read the case study <span>→</span></button><em class="rt"></em></div>
+      <template>
+        <h2>Block Market</h2>
+        <p class="tag">Growing a marketplace that turns spare meal swipes into cheaper meals</p>
+        <dl class="meta"><div><dt>Role</dt><dd>Growth Strategist</dd></div><div><dt>Company</dt><dd>Bijective Markets</dd></div><div><dt>Timeline</dt><dd>Nov 2026 to now</dd></div><div><dt>Scope</dt><dd>Growth, marketing, product design</dd></div></dl>
+        <p class="sn">01 · Overview</p>
+        <h3>No swipe left behind</h3>
+        <p class="q">How might we make sure no meal swipe goes to waste?</p>
+        <p>Block Market is a campus dining marketplace. Students with extra meal swipes order food for classmates, who pay less than restaurant prices, and the sellers earn money for meals they would otherwise waste.</p>
+        <p class="sn">02 · The problem</p>
+        <h3>Two sides, one start</h3>
+        <p>On the same campus, one student's swipes go unused while another pays full price at the same dining spots. A marketplace fixes both at once, but only when enough buyers and sellers show up together. Grow one side without the other and orders sit unclaimed, or sellers have nothing to do.</p>
+        <p class="sn">03 · How it works</p>
+        <h3>Order, claim, pick up</h3>
+        <ul><li>Buyers choose items from campus spots, pay with Apple Pay or card, and pick up with a receipt screenshot.</li><li>Sellers claim open orders, place them on their meal plan, upload the receipt and withdraw earnings to Venmo.</li><li>A meal plan tracker and an iPhone app round it out.</li></ul>
+        <p class="sn">04 · My role</p>
+        <h3>Growth and product, both sides</h3>
+        <p>I joined in November 2026. I work on bringing in buyers and sellers across CMU, Pitt, Duquesne and NYU, and on designing new product features in Figma.</p>
+        <p class="sn">05 · Where it stands</p>
+        <h3>Just getting started</h3>
+        <p>Block Market is live. My part is new, and I'll add results here as they come in.</p>
+        <p class="lk"><a href="https://blockmarket.app">Visit blockmarket.app</a></p>
+      </template>
+    </article>
   </div>
 </div></section>
+
 
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="bTitle" hidden>
   <div class="scrim" id="scrim"></div>
@@ -482,6 +554,22 @@ nav.hide{transform:translateY(-100%)}
   </div>
 </div></section>
 
+<section id="about"><div class="wrap">
+  <div class="label"><h2>About</h2><span>Pittsburgh, PA</span></div>
+  <h3 class="big">Raised on <em>small batches</em></h3>
+  <div class="story">
+    <p>My two sisters and I turned a love of baking into Sister Street, a small-batch cookie business. We've sold more than 700 cookies, and I've handled everything from pricing and production to building our website. It taught me early that a product is more than the thing itself: it's how people find it, order it and come back for more.</p>
+    <p>Now I study Information Systems at Carnegie Mellon, and I'm drawn to the whole arc of a product: talking to the people who'll use it, designing the flow, building it, then figuring out how to get it into more hands. At Stevens I researched how humans and AI models perceive music differently, which made me curious about the gap between how a system reads something and how a person feels it.</p>
+    <p>Away from screens you'll find me behind a film camera, shooting for Lunar Gala, or on a tennis court.</p>
+  </div>
+  <div class="nums">
+    <div><strong>700+</strong><span>cookies sold at Sister Street</span></div>
+    <div><strong>$4,000+</strong><span>in revenue from the business</span></div>
+    <div><strong>40+</strong><span>members in the Hack Club I co-founded</span></div>
+    <div><strong>$20K+</strong><span>raised for youth art programs in a year</span></div>
+  </div>
+</div></section>
+
 <section><div class="wrap">
   <div class="label"><h2>Experience</h2><span>Design, growth, research</span></div>
   <ul class="rows">
@@ -494,30 +582,14 @@ nav.hide{transform:translateY(-100%)}
   </ul>
 </div></section>
 
-<section id="about"><div class="wrap">
-  <div class="label"><h2>About</h2><span>Pittsburgh, PA</span></div>
-  <div class="about">
-    <div>
-      <p>I'm a first-year at Carnegie Mellon studying Information Systems. I like the whole arc of a product: talking to the people who'll use it, designing the flow, building it, then figuring out how to get it into more hands.</p>
-      <p>That last part started early. With my two sisters I co-founded Sister Street, a small-batch baking business, and I've handled everything from production to the website since. At Stevens I researched how humans and AI models perceive music differently, which made me curious about the gap between how a system reads something and how a person feels it.</p>
-      <p>Away from screens you'll find me behind a camera, shooting for Lunar Gala at CMU, or on a tennis court. My high school team won our school's first state title and went undefeated for two seasons.</p>
-    </div>
-    <div class="nums">
-      <div><strong>700+</strong><span>cookies sold at Sister Street</span></div>
-      <div><strong>$4,000+</strong><span>in revenue from the business</span></div>
-      <div><strong>40+</strong><span>members in the Hack Club I co-founded</span></div>
-      <div><strong>$20K+</strong><span>raised for youth art programs in a year</span></div>
-    </div>
-  </div>
-</div></section>
-
 <section class="contact" id="contact"><div class="wrap">
-  <h2>Looking for product design, PM and startup internships for summer 2027.</h2>
-  <p>If you're building something people should love using, I'd like to hear about it. Reach me at vivianoh0919@gmail.com.</p>
+  <h2>Let's build something people <em>love using</em>.</h2>
+  <p>I'm looking for product design, product management and startup internships for summer 2027. Reach me at vivianoh0919@gmail.com.</p>
   <div class="links"><a href="mailto:vivianoh0919@gmail.com">Email</a><button type="button" class="copy" id="copyEmail">Copy email</button><a href="#resume">Résumé</a><a href="https://www.linkedin.com/in/vivian-oh-3b901b32b/">LinkedIn</a><a href="https://github.com/voh0919">GitHub</a></div>
 </div></section>
 
-<footer><div class="wrap"><a href="#top" class="totop">Back to top <span>↑</span></a><span>Designed and built by me, with one jelly. Psst, type “gloop”.</span></div></footer>
+<footer><div class="wrap"><a href="#top" class="totop">Back to top <span>↑</span></a><span>© 2026 Vivian Oh. Designed and built by me, with one jelly. Psst, type “gloop”.</span></div></footer>
+<div class="dock" id="dock"><span class="av"><svg viewBox="-50 -50 100 100" aria-hidden="true"><path d="M0-38C22-38 40-24 40 2S24 42 0 42-40 26-40 2-22-38 0-38Z" fill="#2b3dff"/><ellipse cx="-13" cy="-2" rx="7" ry="7" fill="#fff"/><ellipse cx="13" cy="-2" rx="7" ry="7" fill="#fff"/><circle cx="-11" cy="0" r="3.4" fill="#141519"/><circle cx="15" cy="0" r="3.4" fill="#141519"/></svg></span><a class="talk" href="mailto:vivianoh0919@gmail.com">Let's talk <span>→</span></a><a class="rs" href="#resume">Résumé</a></div>
 <div class="cpill" id="cpill" aria-hidden="true"></div><div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -766,7 +838,7 @@ const tplFor=k=>document.getElementById('T-'+k);
 const pages=k=>{const L=document.createElement('div'),R=document.createElement('div');
  if(!isCase(k)){const tpl=tplFor(k),t=tpl.content.cloneNode(true);L.innerHTML=`<p class="chap"><i style="background:var(--accent)"></i>${tpl.dataset.chap}</p>`;L.append(...t.querySelector('[data-page=L]').childNodes);R.append(...t.querySelector('[data-page=R]').childNodes);
   L.insertAdjacentHTML('beforeend','<span class="pno">1</span>');R.insertAdjacentHTML('beforeend','<span class="pno">2</span>');const h=L.querySelector('h2');if(h)h.id='bTitle';return{L:L.innerHTML,R:R.innerHTML,src:null,foot:tpl.dataset.foot}}
- const pr=projs[k],tile=pr.querySelector('.tile'),kids=[...pr.querySelector('template').content.cloneNode(true).children],cut=kids.findIndex(x=>x.tagName==='H3');
+ const pr=projs[k],tile=pr.querySelector('.tile'),kids=[...pr.querySelector('template').content.cloneNode(true).children],cut=kids.findIndex(x=>x.classList&&x.classList.contains('sn'));
  L.innerHTML=`<p class="chap"><i style="background:${TAB[pr.dataset.slug]}"></i>Case study ${k+1} of ${projs.length}</p><div class="btile" style="background:${tile.style.background}"><svg viewBox="0 0 400 300" aria-hidden="true"></svg></div>`;
  kids.slice(0,cut).forEach(x=>L.appendChild(x));kids.slice(cut).forEach(x=>R.appendChild(x));
  L.insertAdjacentHTML('beforeend',`<span class="pno">${k*2+1}</span>`);R.insertAdjacentHTML('beforeend',`<span class="pno">${k*2+2}</span>`);
@@ -845,6 +917,10 @@ navEl.addEventListener('focusin',()=>navEl.classList.remove('hide'));
 if(!RM&&'IntersectionObserver' in window){const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rio.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
  document.querySelectorAll('.label,.proj,.toy,.rows li,.about>div,.contact h2,.contact p').forEach((el,i)=>{if(el.getBoundingClientRect().top>innerHeight){el.classList.add('rv');const sib=[...el.parentElement.children].indexOf(el);el.style.transitionDelay=Math.min(sib,4)*70+'ms';rio.observe(el)}})}
 
+
+/* ---------- reading time, dock ---------- */
+document.querySelectorAll('.proj').forEach(p=>{const w=p.querySelector('template').content.textContent.trim().split(/\s+/).length;p.querySelector('.rt').textContent=Math.max(2,Math.round(w/200))+' min read'});
+const dock=document.getElementById('dock');const dockTick=()=>{const past=scrollY>innerHeight*.6,end=innerHeight+scrollY>document.body.scrollHeight-160;dock.classList.toggle('on',past&&!end)};addEventListener('scroll',dockTick,{passive:true});dockTick();
 const loop=t=>{for(const[el,fn]of scenes)if(vis.get(el)||(mSrc&&el===mSrc))fn(t);if(!RM)requestAnimationFrame(loop)};
 requestAnimationFrame(t=>loop(RM?2000:t));
 }
