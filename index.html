@@ -463,7 +463,7 @@ footer{position:relative}
       </template>
     </article>
     <article class="proj" data-slug="gloop">
-      <div class="tile" data-cursor="Poke it" style="background:#e3ebff" id="gloopTile"><svg id="sGloop" viewBox="0 0 400 300" role="img" aria-label="Gloop's jelly creature shrinks as time runs out, asks a friend for more, and springs back when they say yes"></svg></div>
+      <div class="tile" data-cursor="Open the book" style="background:#EDF5EE"><video id="vGloop" src="media/gloop-demo.mp4" poster="media/gloop-demo.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Alex runs out of Instagram time and asks Sam for 15 more minutes. Sam slimes the first request out; Alex asks again with a photo of the finished essay, and Sam says yes."></video></div>
       <div class="cap"><h3>Gloop</h3><span>2026</span></div>
       <p class="out">Screen time, held by <em>your friends</em>.</p>
       <button type="button" class="more">Open the book <span>→</span></button>
@@ -682,7 +682,7 @@ const toTop=()=>{if(!/^#(contract-manager|signman|gloop|block-market|resume|shad
 
 {
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-if(RM){['vSol','vSign'].forEach(id=>{const v=document.getElementById(id);if(v){v.removeAttribute('autoplay');v.pause()}})}
+if(RM){['vSol','vSign','vGloop'].forEach(id=>{const v=document.getElementById(id);if(v){v.removeAttribute('autoplay');v.pause()}})}
 const lerp=(a,b,t)=>a+(b-a)*t,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const mix=(c1,c2,t)=>{const p=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));const a=p(c1),b=p(c2);return'#'+a.map((v,i)=>Math.round(lerp(v,b[i],t)).toString(16).padStart(2,'0')).join('')};
 const blob=(cx,cy,r,n,t,amp,seed)=>{const P=[];for(let i=0;i<n;i++){const a=i/n*Math.PI*2,k=1+amp*(Math.sin(t*1.7+i*1.3+seed)*.6+Math.sin(t*2.9+i*2.1)*.4);P.push([cx+Math.cos(a)*r*k*1.06,cy+Math.sin(a)*r*k*(Math.sin(a)>0?.9:1)])}
@@ -740,29 +740,6 @@ add(sB,t=>{const P=6400,loopN=Math.floor(t/P),p=(t%P)/P,ci=loopN%4;
  if(p>.5&&p<.76){const u=eio(seg(p,.5,.74)),x=lerp(120,280,u),y=196+Math.sin(u*Math.PI)*46;s+=bag(x,y,1.25,Math.sin(u*Math.PI*3)*10)}
  sB.innerHTML=s});
 
-/* Gloop: time drains, ask a friend, they say yes, jelly springs back */
-const sG=document.getElementById('sGloop');let gJ=0;document.getElementById('gloopTile').addEventListener('click',()=>{gJ=1});
-const conf=Array.from({length:22},(_,i)=>{let r=(i*9301+49297)%233280/233280,q=(i*4096+150889)%714025/714025;return{a:-Math.PI/2+(r-.5)*2.4,v:120+q*130,c:['#2b3dff','#d6f07a','#ff7aa8','#14b8a6','#ffb400'][i%5],w:4+i%3*2}});
-add(sG,t=>{const P=10000,p=(t%P)/P;gJ*=.95;
- let left;if(p<.56)left=1-eio(seg(p,0,.56))*.94;else if(p<.8)left=.06;else left=.06+.94*clamp(spring(seg(p,.8,1)),0,1.04);
- const lc=clamp(left,0,1),col=lc>.5?mix('#8fd65a','#14b8a6',(1-lc)*2):mix('#14b8a6','#2f5fe0',(.5-lc)*2);
- const R=38+left*44,bob=Math.sin(t/260)*.035,happy=p>.7;
- const gx=p<.56?200:p<.62?lerp(200,150,eio(seg(p,.56,.62))):p<.8?150:lerp(150,200,eio(seg(p,.8,.88)));
- const cy=140+(82-R)*.45,sleepy=lc<.25&&!happy,open=sleepy?.35:((t%3800<150)?.1:1);
- let s=`<ellipse cx="${gx}" cy="${cy+R}" rx="${R*.85}" ry="${R*.12}" fill="#0b2a5b" opacity=".14"/><g transform="translate(${gx},${cy+R}) scale(${1+bob},${1-bob}) translate(${-gx},${-(cy+R)})"><path d="${blob(gx,cy,R,8,t/400,.05+gJ*.22,1)}" fill="${col}"/><path d="${blob(gx-R*.25,cy-R*.3,R*.3,6,t/300,.1,3)}" fill="#fff" opacity=".28"/>${eyes(gx,cy,R,p>.6&&p<.78?.9:Math.sin(t/1600)*.6,p>.6&&p<.78?-.2:.2,open)}${happy&&p<.97?`<path d="M${gx-R*.16},${cy+R*.2} Q${gx},${cy+R*.38} ${gx+R*.16},${cy+R*.2}" stroke="#141519" stroke-width="${(R*.06).toFixed(1)}" fill="none" stroke-linecap="round"/>`:''}</g>`;
- if(sleepy&&p<.6)s+=T(gx+R*.75,cy-R*.8,'z',`font-weight="600" font-size="18" fill="#2f5fe0" opacity="${(.5+.5*Math.sin(t/300)).toFixed(2)}"`);
- /* friend avatar and messages */
- if(p>.58&&p<.8){const a=eout(seg(p,.58,.63))*(1-seg(p,.76,.8));
-  s+=`<g opacity="${a.toFixed(2)}"><circle cx="330" cy="92" r="20" fill="#ff7aa8"/>`+T(330,98,'S','text-anchor="middle" font-weight="600" font-size="16" fill="#fff"')+T(330,128,'Sis','text-anchor="middle" font-weight="500" font-size="11" fill="#0b2a5b"');
-  const b1=back(seg(p,.6,.65));s+=`<g transform="translate(222,100) scale(${b1.toFixed(3)})"><rect x="-4" y="-16" width="86" height="30" rx="15" fill="#fff"/>`+T(39,3.5,'15 more min?','text-anchor="middle" font-weight="600" font-size="10.5" fill="#0b2a5b"')+`</g>`;
-  if(p>.68){const b2=back(seg(p,.68,.72));s+=`<g transform="translate(276,152) scale(${b2.toFixed(3)})"><rect x="-6" y="-15" width="58" height="28" rx="14" fill="${BLUE}"/>`+T(23,3.5,'Yes!','text-anchor="middle" font-weight="600" font-size="10.5" fill="#fff"')+`</g>`}
-  s+=`</g>`}
- /* confetti */
- if(p>.72&&p<.9){const u=(p-.72)*P/1000;conf.forEach(c=>{const x=150+Math.cos(c.a)*c.v*u*.8,y=118+Math.sin(c.a)*c.v*u*.8+300*u*u;if(y>232)return;s+=`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${c.w}" height="${c.w*1.6}" rx="1" fill="${c.c}" transform="rotate(${(u*400+c.v).toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})" opacity="${(1-seg(p,.8,.9)).toFixed(2)}"/>`})}
- /* time bar with label */
- const mins=Math.round(lc*120),lab=mins>=60?`${Math.floor(mins/60)}h${mins%60?' '+mins%60+'m':''} left`:`${mins}m left`;
- s+=T(100,258,lab,'font-weight="600" font-size="11" fill="#0b2a5b"')+`<rect x="100" y="267" width="200" height="8" rx="4" fill="#0b2a5b" opacity=".1"/><rect x="100" y="267" width="${(200*lc).toFixed(1)}" height="8" rx="4" fill="${col}"/>`;
- sG.innerHTML=s});
 
 
 
@@ -979,7 +956,7 @@ const turn=async(j,dir,hash=true)=>{if(busy)return;busy=true;cur=j;if(hash)setHa
  await done(mover.animate([{transform:`rotateY(${deg}deg)`},{transform:'rotateY(0deg)'}],{duration:420,easing:DEC}));
  hint(false);busy=false};
 
-projs.forEach((pr,i)=>{pr.querySelector('.more').addEventListener('click',()=>{lastFocus=pr.querySelector('.more');openBook(i)});const tl=pr.querySelector('.tile');if(tl.id!=='gloopTile')tl.addEventListener('click',()=>openBook(i))});
+projs.forEach((pr,i)=>{pr.querySelector('.more').addEventListener('click',()=>{lastFocus=pr.querySelector('.more');openBook(i)});const tl=pr.querySelector('.tile');tl.addEventListener('click',()=>openBook(i))});
 document.querySelectorAll('a[href^="#"]').forEach(a=>{const k=a.getAttribute('href').slice(1);if(!tplFor(k))return;if(k==='resume'&&RESUME_PDF){a.href=RESUME_PDF;return}a.addEventListener('click',e=>{e.preventDefault();lastFocus=a;origin=a.closest('.toy')?.querySelector('.box')||a;openBook(k)})});
 document.getElementById('shClose').addEventListener('click',closeBook);document.getElementById('scrim').addEventListener('click',closeBook);
 document.getElementById('shPrev').addEventListener('click',()=>isCase(cur)&&openBook(cur-1));document.getElementById('shNext').addEventListener('click',()=>isCase(cur)&&openBook(cur+1));
