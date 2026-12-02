@@ -25,7 +25,7 @@ h1,h2,h3{font-weight:500;letter-spacing:-.02em;line-height:1.15;margin:0;text-wr
 .wrap{max-width:1120px;margin:0 auto;padding-inline:max(5vw,16px)}
 nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px)}
 nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;height:60px}
-nav .home{font-weight:600;text-decoration:none}
+nav .home{font-weight:600;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;white-space:nowrap}
 nav ul{display:flex;gap:2px;list-style:none;margin:0;padding:0}
 nav ul a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:10px;text-decoration:none;color:var(--muted);transition:color .2s,background .2s}
 nav ul a:hover{color:var(--ink);background:var(--hover)}
@@ -248,7 +248,7 @@ nav.hide{transform:translateY(-100%)}
 
 @media(max-width:760px){.grid,.about{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){.facts{grid-template-columns:minmax(0,1fr)}nav ul a{padding:0 7px;font-size:15px}nav .home{white-space:nowrap}}
-@media(max-width:420px){nav ul li:has(a[href="#play"]){display:none}}
+
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
 /* ---- refresh: calm column, serif accents, outcome-led cards ---- */
@@ -372,6 +372,11 @@ footer{position:relative}
 
 /* back to top: warp lines */
 .warp{position:fixed;inset:0;z-index:60;pointer-events:none;width:100%;height:100%}
+
+/* small phones: keep every nav link, just tighter */
+@media(max-width:420px){nav .wrap{gap:6px}nav ul{gap:0}nav ul a{padding:0 6px;font-size:14px}.navcta{padding:0 11px;margin-left:2px;font-size:14px}nav .home{font-size:15px}}
+@media(max-width:350px){nav ul a{padding:0 4px;font-size:13.5px}.navcta{padding:0 9px;font-size:13.5px}nav .home{font-size:14px}}
+@media(pointer:coarse){.ctl button{min-height:34px;padding-inline:12px}}
 </style>
 </head>
 <body>
@@ -383,7 +388,7 @@ footer{position:relative}
   
   <ul class="slash rise d3">
     <li>Growing a campus marketplace at Bijective Markets</li>
-    <li>Studying Information Systems at Carnegie Mellon</li>
+    <li>Studying Information Systems at Carnegie Mellon University</li>
   </ul>
 </header>
 
@@ -533,7 +538,7 @@ footer{position:relative}
     <div class="re"><b>Bergen County Academies</b><time>June 2026</time><span>Academy for Technology and Computer Science</span></div>
     <h3>Product and design experience</h3>
     <div class="re"><b>Growth Strategist</b><time>Nov 2026 to now</time><span>Bijective Markets, Block Market</span><ul><li>Drive growth and marketing for a meal-swipe marketplace across CMU, Pitt, Duquesne and NYU</li><li>Design product features and user flows in Figma, from early concepts to high-fidelity prototypes</li></ul></div>
-    <div class="re"><b>AI Engineer</b><time>Sep 2026 to now</time><span>ScottyLabs, Carnegie Mellon</span><ul><li>Build AI features for student-built campus tools like CMU Courses, CMU Eats and CMU Maps</li></ul></div>
+    <div class="re"><b>AI Engineer</b><time>Sep 2026 to now</time><span>ScottyLabs, Carnegie Mellon University</span><ul><li>Build AI features for student-built campus tools like CMU Courses, CMU Eats and CMU Maps</li></ul></div>
     <div class="re"><b>UI/UX Designer</b><time>Sep 2025 to Jan 2026</time><span>This Is, a startup under Schieber Research</span><ul><li>Designed and prototyped core mobile app screens, taking user flows from concept to clickable prototype</li><li>Partnered with the research team to improve accessibility and engagement across core screens</li></ul></div>
     <div class="re"><b>HCI Research Intern</b><time>Sep 2025 to June 2026</time><span>Stevens Institute of Technology</span><ul><li>Researched how humans and AI models perceive music, on a professor-led team of 3</li><li>Built datasets and ran analyses and visualizations to pinpoint where human and AI perception diverge</li></ul></div>
   </div>
@@ -634,7 +639,7 @@ footer{position:relative}
   <h3 class="big">Raised on <em>small batches</em></h3>
   <div class="aboutgrid"><div class="story">
     <p>My two sisters and I turned a love of baking into Sister Street, a small-batch cookie business. We've sold more than 700 cookies, and I've handled everything from pricing and production to building our website. It taught me early that a product is more than the thing itself: it's how people find it, order it and come back for more.</p>
-    <p>Now I study Information Systems at Carnegie Mellon, and I'm drawn to the whole arc of a product: talking to the people who'll use it, designing the flow, building it, then figuring out how to get it into more hands. At Stevens I researched how humans and AI models perceive music differently, which made me curious about the gap between how a system reads something and how a person feels it.</p>
+    <p>Now I study Information Systems at Carnegie Mellon University, and I'm drawn to the whole arc of a product: talking to the people who'll use it, designing the flow, building it, then figuring out how to get it into more hands. At Stevens I researched how humans and AI models perceive music differently, which made me curious about the gap between how a system reads something and how a person feels it.</p>
     <p>Away from screens you'll find me behind a film camera, shooting for Lunar Gala, or on a tennis court.</p>
     <p>I care about making things that feel human: a little playful, genuinely useful, and honest about what they are.</p>
   </div>
@@ -650,8 +655,8 @@ footer{position:relative}
   <div class="label"><h2>Where I've been</h2></div>
   <ul class="xps">
     <li class="xp now" tabindex="0" style="--s:0.667;--e:0.97"><span class="tx"><b>Growth Strategist</b><span class="flip"><small>Bijective Markets</small><small class="q">Turning spare meal swipes into someone’s lunch.</small></span></span><time>2026 to now</time></li>
-    <li class="xp now" tabindex="0" style="--s:0.667;--e:0.97"><span class="tx"><b>AI Engineer</b><span class="flip"><small>ScottyLabs, Carnegie Mellon</small><small class="q">Teaching campus tools to talk back (nicely).</small></span></span><time>2026 to now</time></li>
-    <li class="xp now" tabindex="0" style="--s:0.667;--e:0.97"><span class="tx"><b>Photographer</b><span class="flip"><small>Lunar Gala, Carnegie Mellon</small><small class="q">Freezing the runway at 1/250th of a second.</small></span></span><time>2026 to now</time></li>
+    <li class="xp now" tabindex="0" style="--s:0.667;--e:0.97"><span class="tx"><b>AI Engineer</b><span class="flip"><small>ScottyLabs, Carnegie Mellon University</small><small class="q">Teaching campus tools to talk back (nicely).</small></span></span><time>2026 to now</time></li>
+    <li class="xp now" tabindex="0" style="--s:0.667;--e:0.97"><span class="tx"><b>Photographer</b><span class="flip"><small>Lunar Gala, Carnegie Mellon University</small><small class="q">Freezing the runway at 1/250th of a second.</small></span></span><time>2026 to now</time></li>
     <li class="xp" tabindex="0" style="--s:0.333;--e:0.75"><span class="tx"><b>HCI Research Intern</b><span class="flip"><small>Stevens Institute of Technology</small><small class="q">Asking how machines hear music, and how we do.</small></span></span><time>2025 to 2026</time></li>
     <li class="xp" tabindex="0" style="--s:0.333;--e:0.75"><span class="tx"><b>UI/UX Designer</b><span class="flip"><small>This Is, a startup under Schieber Research</small><small class="q">Nudging pixels until they felt obvious.</small></span></span><time>2025 to 2026</time></li>
     <li class="xp now" tabindex="0" style="--s:0;--e:0.97"><span class="tx"><b>Co-Founder and Operator</b><span class="flip"><small>Sister Street</small><small class="q">Three sisters, 700+ cookies, zero leftovers.</small></span></span><time>2024 to now</time></li>
