@@ -670,6 +670,9 @@ footer{position:relative}
 <div class="cpill" id="cpill" aria-hidden="true"></div><div class="toast" id="toast" role="status"></div>
 
 <script>
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+const toTop=()=>{if(!/^#(contract-manager|signman|gloop|block-market|resume|shadefinder-demo|photo-demo)$/.test(location.hash)&&location.hash){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}window.scrollTo({top:0,behavior:'instant'})};toTop();addEventListener('pageshow',e=>{if(e.persisted)toTop()});addEventListener('load',()=>{if(!document.documentElement.classList.contains('lock'))window.scrollTo({top:0,behavior:'instant'})});
+
 {
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const lerp=(a,b,t)=>a+(b-a)*t,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -974,6 +977,7 @@ const genieFrames=(o,opening)=>{const r=book.getBoundingClientRect(),W=r.width,H
 /* the contents lean toward the origin while they pour out */
 const gSkew=o=>{const r=book.getBoundingClientRect();return{x:(o.x-(r.left+r.width/2))*.35,y:(o.y-(r.top+r.height/2))*.35}};
 let lockY=0;
+const topPages=()=>{[pgL,pgR,spread,book].forEach(e=>{e.scrollTop=0})};
 const lockScroll=()=>{if(document.documentElement.classList.contains('lock'))return;lockY=scrollY;const b=document.body.style;b.position='fixed';b.top=-lockY+'px';b.left=b.right='0';b.width='100%';document.documentElement.classList.add('lock')};
 const unlockScroll=()=>{if(!document.documentElement.classList.contains('lock'))return;const b=document.body.style;b.position=b.top=b.left=b.right=b.width='';document.documentElement.classList.remove('lock');window.scrollTo({top:lockY,behavior:'instant'})};
 const canScroll=(t,dy)=>{for(let el=t;el&&el!==sheet;el=el.parentElement){const cs=getComputedStyle(el);if(/(auto|scroll)/.test(cs.overflowY)&&el.scrollHeight>el.clientHeight+1){if(dy<0?el.scrollTop>0:el.scrollTop+el.clientHeight<el.scrollHeight-1)return true;return false}}return false};
@@ -983,7 +987,7 @@ sheet.addEventListener('touchmove',e=>{const dy=tY-e.touches[0].clientY;if(!canS
 const openBook=async(k,hash=true)=>{if(busy)return;if(isCase(k))k=(k+projs.length)%projs.length;
  if(!sheet.hidden){if(k!==cur&&isCase(k)&&isCase(cur))turn(k,k>cur?1:-1,hash);else if(k!==cur){busy=true;await done(spread.animate([{opacity:1},{opacity:0}],{duration:180,easing:IN}));cur=k;fill(k);if(hash)setHash(k);spread.animate([{opacity:0},{opacity:1}],{duration:320,easing:DEC});rise(pgR,0);busy=false}return}
  busy=true;cur=k;lastFocus=lastFocus||document.activeElement;origin=isCase(k)?projs[k].querySelector('.tile'):(origin||document.querySelector(`a[href="#${k}"]`));
- fill(k);if(hash)setHash(k);sheet.hidden=false;lockScroll();
+ fill(k);if(hash)setHash(k);sheet.hidden=false;topPages();lockScroll();
  const f=fromRect();requestAnimationFrame(()=>sheet.classList.add('open'));book.focus({preventScroll:true});
  if(RM){busy=false;return}
  hint(true);
@@ -1001,7 +1005,7 @@ const closeBook=async()=>{if(sheet.hidden||busy)return;busy=true;
  if(!RM){hint(true);const o=fromRect()?originPoint(true):(gOrigin||originPoint(true)),gf=genieFrames(o,false);
   spread.animate(gf.lean,{duration:560,easing:'linear',fill:'forwards'});
   await done(book.animate(gf.clip,{duration:560,easing:'linear',fill:'forwards'}))}
- sheet.hidden=true;[book,spread,pgL,pgR].forEach(e=>e.getAnimations().forEach(a=>a.cancel()));hint(false);sheet.querySelectorAll('video').forEach(v=>v.pause());
+ topPages();sheet.hidden=true;[book,spread,pgL,pgR].forEach(e=>e.getAnimations().forEach(a=>a.cancel()));hint(false);sheet.querySelectorAll('video').forEach(v=>v.pause());
  unlockScroll();mSrc=mDst=null;cur=null;origin=null;busy=false;
  if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true});lastFocus=null};
 
