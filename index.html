@@ -315,6 +315,7 @@ em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:40
 /* scroll reveal */
 .rv{opacity:0;transform:translate3d(0,34px,0);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform 1.15s cubic-bezier(.16,1,.3,1);will-change:opacity,transform}
 .rv.rv-pop{transform:translate3d(0,44px,0) scale(.965)}
+.proj .cap.rv,.proj .out.rv,.proj .more.rv{transform:translate3d(0,12px,0)}
 .rv.in{opacity:1;transform:none}
 .rv.done{will-change:auto}
 .proj .tile.rv.done{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
@@ -972,10 +973,17 @@ const genieFrames=(o,opening)=>{const r=book.getBoundingClientRect(),W=r.width,H
  return{clip,lean}};
 /* the contents lean toward the origin while they pour out */
 const gSkew=o=>{const r=book.getBoundingClientRect();return{x:(o.x-(r.left+r.width/2))*.35,y:(o.y-(r.top+r.height/2))*.35}};
+let lockY=0;
+const lockScroll=()=>{if(document.documentElement.classList.contains('lock'))return;lockY=scrollY;const b=document.body.style;b.position='fixed';b.top=-lockY+'px';b.left=b.right='0';b.width='100%';document.documentElement.classList.add('lock')};
+const unlockScroll=()=>{if(!document.documentElement.classList.contains('lock'))return;const b=document.body.style;b.position=b.top=b.left=b.right=b.width='';document.documentElement.classList.remove('lock');window.scrollTo({top:lockY,behavior:'instant'})};
+const canScroll=(t,dy)=>{for(let el=t;el&&el!==sheet;el=el.parentElement){const cs=getComputedStyle(el);if(/(auto|scroll)/.test(cs.overflowY)&&el.scrollHeight>el.clientHeight+1){if(dy<0?el.scrollTop>0:el.scrollTop+el.clientHeight<el.scrollHeight-1)return true;return false}}return false};
+sheet.addEventListener('wheel',e=>{if(!canScroll(e.target,e.deltaY))e.preventDefault()},{passive:false});
+let tY=0;sheet.addEventListener('touchstart',e=>{tY=e.touches[0].clientY},{passive:true});
+sheet.addEventListener('touchmove',e=>{const dy=tY-e.touches[0].clientY;if(!canScroll(e.target,dy))e.preventDefault()},{passive:false});
 const openBook=async(k,hash=true)=>{if(busy)return;if(isCase(k))k=(k+projs.length)%projs.length;
  if(!sheet.hidden){if(k!==cur&&isCase(k)&&isCase(cur))turn(k,k>cur?1:-1,hash);else if(k!==cur){busy=true;await done(spread.animate([{opacity:1},{opacity:0}],{duration:180,easing:IN}));cur=k;fill(k);if(hash)setHash(k);spread.animate([{opacity:0},{opacity:1}],{duration:320,easing:DEC});rise(pgR,0);busy=false}return}
  busy=true;cur=k;lastFocus=lastFocus||document.activeElement;origin=isCase(k)?projs[k].querySelector('.tile'):(origin||document.querySelector(`a[href="#${k}"]`));
- fill(k);if(hash)setHash(k);sheet.hidden=false;document.documentElement.classList.add('lock');
+ fill(k);if(hash)setHash(k);sheet.hidden=false;lockScroll();
  const f=fromRect();requestAnimationFrame(()=>sheet.classList.add('open'));book.focus({preventScroll:true});
  if(RM){busy=false;return}
  hint(true);
@@ -994,7 +1002,7 @@ const closeBook=async()=>{if(sheet.hidden||busy)return;busy=true;
   spread.animate(gf.lean,{duration:560,easing:'linear',fill:'forwards'});
   await done(book.animate(gf.clip,{duration:560,easing:'linear',fill:'forwards'}))}
  sheet.hidden=true;[book,spread,pgL,pgR].forEach(e=>e.getAnimations().forEach(a=>a.cancel()));hint(false);sheet.querySelectorAll('video').forEach(v=>v.pause());
- document.documentElement.classList.remove('lock');mSrc=mDst=null;cur=null;origin=null;busy=false;
+ unlockScroll();mSrc=mDst=null;cur=null;origin=null;busy=false;
  if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true});lastFocus=null};
 
 /* turning: the page tips toward the spine and lands again; speeds match at the turn so there is no hitch */
@@ -1028,13 +1036,14 @@ navEl.addEventListener('focusin',()=>navEl.classList.remove('hide'));
 
 /* ---------- scroll reveal: each piece rises in as it arrives, one after another ---------- */
 if(!RM&&'IntersectionObserver' in window){
- const SEL='.label,.proj .tile,.proj .cap,.proj .out,.proj .chips2,.proj .morerow,.toy,.rows li,.xps li.xp,.big,.story p,.nums>div,.contact h2,.contact p,.contact .links,footer .wrap';
+ const SEL='.label,.proj .tile,.proj .cap,.proj .out,.proj .more,.toy,.rows li,.xps li.xp,.big,.story p,.nums>div,.contact h2,.contact p,.contact .links,footer .wrap';
  const rio=new IntersectionObserver(es=>{
   const hits=es.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top||a.boundingClientRect.left-b.boundingClientRect.left);
-  hits.forEach((e,i)=>{const el=e.target;el.style.transitionDelay=Math.min(i,8)*70+'ms';requestAnimationFrame(()=>el.classList.add('in'));rio.unobserve(el);
+  es.forEach(e=>{if(!e.isIntersecting&&e.boundingClientRect.top>innerHeight&&!document.documentElement.classList.contains('lock')){const el=e.target;el.style.transitionDelay='';el.classList.remove('in','done')}});
+  hits.forEach((e,i)=>{const el=e.target;if(el.classList.contains('in'))return;el.style.transitionDelay=Math.min(i,8)*70+'ms';requestAnimationFrame(()=>el.classList.add('in'));
    el.addEventListener('transitionend',function f(ev){if(ev.propertyName!=='transform')return;el.classList.add('done');el.style.transitionDelay='';el.removeEventListener('transitionend',f)})});
  },{rootMargin:'0px 0px -12% 0px',threshold:0.01});
- const atEnd=()=>{if(innerHeight+scrollY>=document.documentElement.scrollHeight-40)document.querySelectorAll('.rv:not(.in)').forEach((el,i)=>{el.style.transitionDelay=i*70+'ms';el.classList.add('in');rio.unobserve(el)})};addEventListener('scroll',atEnd,{passive:true});
+ const atEnd=()=>{if(innerHeight+scrollY>=document.documentElement.scrollHeight-40)document.querySelectorAll('.rv:not(.in)').forEach((el,i)=>{el.style.transitionDelay=i*70+'ms';el.classList.add('in')})};addEventListener('scroll',atEnd,{passive:true});
  document.querySelectorAll(SEL).forEach(el=>{if(el.getBoundingClientRect().top>innerHeight*.92){el.classList.add('rv');if(el.classList.contains('tile')||el.classList.contains('toy'))el.classList.add('rv-pop');rio.observe(el)}});
 }
 
