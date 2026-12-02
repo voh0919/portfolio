@@ -48,9 +48,11 @@ section{padding-block:clamp(36px,5vw,64px)}
 .tile{position:relative;aspect-ratio:4/3;border-radius:18px;overflow:hidden;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 .tile svg{position:absolute;inset:0;width:100%;height:100%}
 .tile>video,.btile>video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
-/* film grain: the page background, plus the Contract Manager and SignMan videos (not Gloop) */
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:240px auto;mix-blend-mode:multiply;opacity:.3}
-.tile:has(>video:not([src*="gloop"]))::after,.btile:has(>video:not([src*="gloop"]))::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:240px auto;mix-blend-mode:multiply;opacity:.3;border-radius:inherit}
+/* film grain on the page background and the nav bar. The nav sits at the viewport's top-left, so its
+   240px tiles line up with the page's fixed grain and the two read as one surface. Tiles stay clean. */
+body::before,nav::before{content:"";pointer-events:none;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:240px auto;background-position:0 0;mix-blend-mode:multiply;opacity:.3}
+body::before{position:fixed;inset:0;z-index:-1}
+nav::before{position:absolute;inset:0;z-index:-1}
 .proj .tile{transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(var(--ts,1));transition:transform .6s cubic-bezier(.2,.8,.2,1)}
 .cap{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:14px}
 .cap h3{font-size:19px}
