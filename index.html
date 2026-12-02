@@ -367,7 +367,8 @@ footer{position:relative}
 .xp time{color:var(--muted);font-size:15px;white-space:nowrap;display:inline-flex;align-items:center;gap:8px}
 .xp.now time::before{content:"";width:6px;height:6px;border-radius:50%;background:#2b3dff;animation:nowp 2.4s ease-out infinite}
 @keyframes nowp{0%{box-shadow:0 0 0 0 rgba(43,61,255,.35)}70%,100%{box-shadow:0 0 0 6px rgba(43,61,255,0)}}
-@media(max-width:760px){.xp .flip{height:auto}.xp .flip small{white-space:normal}.xp .flip .q{display:none}.xp time{font-size:13px}}
+@media(max-width:760px){.xp time{font-size:13px}}
+@media(hover:none),(max-width:760px){.xp .flip{height:auto}.xp .flip small{white-space:normal;transform:none!important}.xp .flip .q{display:block;margin-top:3px;font-size:14px;line-height:1.4}.xp:hover,.xp:focus-visible{background-color:transparent}.xp:hover b{color:inherit}}
 @media(prefers-reduced-motion:reduce){.xp *,.xp time::before{animation:none!important;transition:none!important}}
 
 /* back to top: warp lines */
