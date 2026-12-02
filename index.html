@@ -151,6 +151,11 @@ button:focus-visible{outline:2px solid #2b3dff;outline-offset:2px}
 #navList{position:relative}
 .ind{position:absolute;bottom:6px;height:3px;border-radius:3px;background:var(--accent);width:0;left:0;transition:left .45s cubic-bezier(.3,1.3,.5,1),width .45s cubic-bezier(.3,1.3,.5,1),opacity .3s;opacity:0}
 nav ul a.act{color:var(--ink)}
+nav .wrap>ul{margin-left:auto}
+.navcta{display:inline-flex;align-items:center;min-height:36px;margin-left:10px;padding:0 16px;border-radius:99px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:500;font-size:15px;transition:background .25s,transform .3s cubic-bezier(.3,1.6,.5,1)}
+.navcta:hover{background:#2b3dff}.navcta:active{transform:scale(.95)}
+.navcta:focus-visible{outline:2px solid #2b3dff;outline-offset:3px}
+@media(max-width:480px){.navcta{padding:0 12px;margin-left:4px;font-size:14px;min-height:34px}}
 .cpill{position:fixed;left:0;top:0;z-index:30;pointer-events:none;background:#141519;color:#fff;font-size:14px;font-weight:600;padding:8px 14px;border-radius:99px;opacity:0;transform:scale(.6);transition:opacity .2s,transform .25s cubic-bezier(.3,1.4,.5,1);white-space:nowrap}
 .cpill.on{opacity:1;transform:scale(1)}
 @media(pointer:coarse){.cpill{display:none}}
@@ -282,15 +287,6 @@ em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:40
 .pg .sn{font-size:13px!important;color:var(--accent);font-weight:600;margin:34px 0 4px!important;letter-spacing:.01em}
 .pg.r>.sn:first-child{margin-top:2px!important}
 .pg .sn+h3{font-size:22px;color:var(--ink);font-weight:500;letter-spacing:-.015em;margin:0 0 10px}
-/* floating dock */
-.dock{position:fixed;left:50%;bottom:18px;z-index:40;display:flex;align-items:center;gap:6px;padding:6px;border-radius:99px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);box-shadow:0 10px 30px -12px #0b0c1040;transform:translate(-50%,140%);opacity:0;transition:transform .6s cubic-bezier(.3,1.3,.5,1),opacity .35s}
-.dock.on{transform:translate(-50%,0);opacity:1}
-.dock .av{width:40px;height:40px;border-radius:50%;background:var(--hover);display:grid;place-items:center}
-.dock .av svg{width:28px;height:28px}
-.dock a{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 16px;border-radius:99px;text-decoration:none;font-weight:600;font-size:15px}
-.dock .talk{background:var(--ink);color:var(--bg)}.dock .talk span{transition:transform .3s cubic-bezier(.3,1.5,.5,1)}.dock .talk:hover span{transform:translateX(4px)}
-.dock .dres{color:var(--ink)}.dock .dres:hover{background:var(--hover)}
-.dock .av{border:0;padding:0;cursor:pointer;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}.dock .av:hover{transform:scale(1.08)}.dock .av:active{transform:scale(.92)}
 .contact h2.hi{animation:hello 1.4s cubic-bezier(.3,1.4,.5,1)}
 @keyframes hello{0%{transform:none}25%{transform:translateY(-6px) rotate(-1deg)}55%{transform:translateY(2px)}100%{transform:none}}
 @media(max-width:600px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))!important}.toys{display:flex!important}.slash li{font-size:15.5px}}
@@ -376,7 +372,7 @@ footer{position:relative}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><a class="home" href="#top">Vivian Oh</a><ul id="navList"><span class="ind" id="ind" aria-hidden="true"></span><li><a href="#work">Work</a></li><li><a href="#play">Play</a></li><li><a href="#about">About</a></li></ul></div></nav>
+<nav><div class="wrap"><a class="home" href="#top">Vivian Oh</a><ul id="navList"><span class="ind" id="ind" aria-hidden="true"></span><li><a href="#work">Work</a></li><li><a href="#play">Play</a></li><li><a href="#about">About</a></li></ul><a class="navcta" href="#contact">Contact</a></div></nav>
 
 <header class="hero wrap" id="top">
   <h1 class="rise">Hello, I'm Vivian. I make software that feels <mark>a little alive</mark>, then help it <em>grow</em><span class="jelly" id="jelly" title="Hi, I'm Gloop. Click me."><svg viewBox="-50 -50 100 100" id="jellySvg" aria-hidden="true"></svg></span></h1>
@@ -666,7 +662,7 @@ footer{position:relative}
 </div></section>
 
 <footer><button type="button" class="peek" id="peek" aria-label="Poke the jelly"><svg viewBox="-50 -42 100 84" id="peekSvg" aria-hidden="true"></svg></button><div class="wrap"><a href="#top" class="totop">Back to top <span>↑</span></a><span>© 2026 Vivian Oh. Made by hand (and one jelly) in Pittsburgh. Psst, type “gloop”.</span></div></footer>
-<div class="dock" id="dock"><button type="button" class="av" id="dockGloop" aria-label="Poke Gloop"><svg viewBox="-50 -50 100 100" id="dockSvg" aria-hidden="true"></svg></button><a class="talk" href="#contact">Say hello <span>→</span></a><a class="dres" href="#resume">Résumé</a></div>
+
 <div class="cpill" id="cpill" aria-hidden="true"></div><div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -1062,16 +1058,10 @@ if(!RM&&'IntersectionObserver' in window){
   ps.innerHTML=`<g transform="translate(0,${(2+bob).toFixed(1)}) scale(${(1+sq).toFixed(3)},${(1-sq).toFixed(3)})"><path d="${blob(0,0,30,8,t/450,.05+pj*.25,4)}" fill="#2b3dff"/>${eyes(0,0,30,lx,ly,open)}<path d="M-6 10 Q0 ${(15+pj*4).toFixed(1)} 6 10" stroke="#141519" stroke-width="2.2" fill="none" stroke-linecap="round"/></g>`+
    `<ellipse cx="-22" cy="21" rx="8" ry="6" fill="#2b3dff"/><ellipse cx="22" cy="${(21-Math.abs(wave)*.9).toFixed(1)}" rx="8" ry="6" fill="#2b3dff" transform="rotate(${wave.toFixed(1)} 22 21)"/>`});
 }
-/* ---------- reading time, dock ---------- */
+/* ---------- footer jelly lives above; nav contact below ---------- */
 
-const dock=document.getElementById('dock');const dockTick=()=>{const past=scrollY>innerHeight*.6,end=innerHeight+scrollY>document.body.scrollHeight-160;dock.classList.toggle('on',past&&!end)};addEventListener('scroll',dockTick,{passive:true});dockTick();
-
-/* ---------- dock: a tiny live Gloop, and Say hello glides to the contact section ---------- */
-const dSvg=document.getElementById('dockSvg');let dj=0;
-document.getElementById('dockGloop').addEventListener('click',()=>{dj=1;jj=1;const msgs=['Gloop says hi!','Boing.','Hehe, that tickles.','Gloop is awake now.'];toast(msgs[Math.floor(Math.random()*msgs.length)])});
-add(dSvg,t=>{const r=dSvg.getBoundingClientRect();const lx=clamp((px-r.left-r.width/2)/220,-1,1),ly=clamp((py-r.top-r.height/2)/220,-1,1);dj*=.94;const open=(t%5100<130)?.1:1;
- dSvg.innerHTML=`<path d="${blob(0,4,36,8,t/420,.05+dj*.28,2)}" fill="#2b3dff"/>${eyes(0,4,36,lx,ly,open)}`});
-document.querySelector('.dock .talk').addEventListener('click',e=>{e.preventDefault();const c=document.getElementById('contact');c.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});const h=c.querySelector('h2');setTimeout(()=>{h.classList.remove('hi');void h.offsetWidth;h.classList.add('hi')},700)});
+/* ---------- Contact in the nav glides to the contact section and waves ---------- */
+document.querySelector('.navcta').addEventListener('click',e=>{e.preventDefault();const c=document.getElementById('contact');c.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});const h=c.querySelector('h2');setTimeout(()=>{h.classList.remove('hi');void h.offsetWidth;h.classList.add('hi')},700)});
 
 
 /* project tiles lean gently toward the cursor */
