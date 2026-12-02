@@ -47,6 +47,7 @@ section{padding-block:clamp(36px,5vw,64px)}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,36px) clamp(16px,2.4vw,28px)}
 .tile{position:relative;aspect-ratio:4/3;border-radius:18px;overflow:hidden;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 .tile svg{position:absolute;inset:0;width:100%;height:100%}
+.tile>video,.btile>video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
 .proj .tile{transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(var(--ts,1));transition:transform .6s cubic-bezier(.2,.8,.2,1)}
 .cap{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:14px}
 .cap h3{font-size:19px}
@@ -397,7 +398,7 @@ footer{position:relative}
   <div class="label"><h2>Things I've made</h2></div>
   <div class="grid">
     <article class="proj" data-slug="contract-manager">
-      <div class="tile" data-cursor="Open the book" style="background:#f1f1ee"><svg id="sSol" viewBox="0 0 400 300" role="img" aria-label="A click sends approved projects from the pre-referendum table to the post-referendum table"></svg></div>
+      <div class="tile" data-cursor="Open the book" style="background:#ECE9E3"><video id="vSol" src="media/contract-manager.mp4" poster="media/contract-manager.jpg" muted loop playsinline autoplay preload="metadata" aria-label="A facilities report PDF is dropped in, AI extracts five projects into the Pre-referendum table, approved projects are sent to Post-referendum tracking"></video></div>
       <div class="cap"><h3>Contract Manager</h3><span>2025–26</span></div>
       <p class="out">Rescuing a school-building firm from <em>its own spreadsheets</em>.</p>
       <button type="button" class="more">Open the book <span>→</span></button>
@@ -681,6 +682,7 @@ const toTop=()=>{if(!/^#(contract-manager|signman|gloop|block-market|resume|shad
 
 {
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(RM){const v=document.getElementById('vSol');if(v){v.removeAttribute('autoplay');v.pause()}}
 const lerp=(a,b,t)=>a+(b-a)*t,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const mix=(c1,c2,t)=>{const p=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));const a=p(c1),b=p(c2);return'#'+a.map((v,i)=>Math.round(lerp(v,b[i],t)).toString(16).padStart(2,'0')).join('')};
 const blob=(cx,cy,r,n,t,amp,seed)=>{const P=[];for(let i=0;i<n;i++){const a=i/n*Math.PI*2,k=1+amp*(Math.sin(t*1.7+i*1.3+seed)*.6+Math.sin(t*2.9+i*2.1)*.4);P.push([cx+Math.cos(a)*r*k*1.06,cy+Math.sin(a)*r*k*(Math.sin(a)>0?.9:1)])}
@@ -791,27 +793,6 @@ add(sS,t=>{const step=2400,n=word.length+1,k=Math.floor(t/step)%n,u=(t%step)/ste
   else if(i===k&&lock){const d=eout(seg(u,.62,.8));s+=T(x,lerp(150,214,d),w,`text-anchor="middle" font-weight="600" font-size="${lerp(30,20,d).toFixed(1)}" fill="${INK}"`)}});
  sS.innerHTML=s});
 
-/* Contract Manager: click, approved rows glide over, columns fill in, toast */
-const sO=document.getElementById('sSol');const rows=[1,0,1,1,0];
-add(sO,t=>{const P=8400,p=(t%P)/P,fade=1-seg(p,.94,1);
- const tbl=(x,title)=>`<rect x="${x}" y="64" width="164" height="196" rx="12" fill="#fff"/>${T(x+14,88,title,'font-weight="600" font-size="12.5" fill="'+INK+'"')}<line x1="${x}" y1="100" x2="${x+164}" y2="100" stroke="#e8e9ee" stroke-width="1.5"/>`;
- let s=tbl(22,'Pre-referendum')+tbl(214,'Post-referendum'),m=0;
- rows.forEach((y,i)=>{const ry=114+i*28,hi=y&&p>.2+m*.04;const pop=y?1+.18*Math.sin(Math.PI*seg(p,.2+m*.04,.27+m*.04)):1;
-  const sent=y&&p>.38+m*.1+.12;
-  s+=`<g opacity="${y?1:.55}"><rect x="34" y="${ry}" width="62" height="11" rx="5.5" fill="#eceef2"/><rect x="102" y="${ry}" width="34" height="11" rx="5.5" fill="#eceef2"/></g><g transform="translate(159,${ry+5.5}) scale(${hi?pop.toFixed(3):1})"><rect x="-15" y="-8" width="30" height="16" rx="8" fill="${y?(hi?LIME:'#eef6d3'):'#f7dedb'}"/>`+T(0,3.5,sent&&fade>.5?'✓':(y?'Yes':'No'),'text-anchor="middle" font-weight="600" font-size="9.5" fill="'+INK+'"')+`</g>`;
-  if(y){const st=.38+m*.1,u=eio(seg(p,st,st+.14)),ty=114+m*28,x=lerp(34,226,u),yy=lerp(ry,ty,u);
-   if(p>st&&fade>0){const grow=eout(seg(p,.72+m*.03,.84+m*.03));
-    s+=`<g opacity="${(fade*Math.min(1,seg(p,st,st+.03)*1.2+.15)).toFixed(2)}"><rect x="${x.toFixed(1)}" y="${yy.toFixed(1)}" width="62" height="11" rx="5.5" fill="${BLUE}"/><rect x="${(x+68).toFixed(1)}" y="${yy.toFixed(1)}" width="34" height="11" rx="5.5" fill="${BLUE}" opacity=".5"/>`;
-    if(u>=1)s+=`<rect x="${(x+108).toFixed(1)}" y="${yy.toFixed(1)}" width="${(30*grow).toFixed(1)}" height="11" rx="5.5" fill="${BLUE}" opacity=".25"/><rect x="${(x+68).toFixed(1)}" y="${(yy+14).toFixed(1)}" width="${(70*grow).toFixed(1)}" height="5" rx="2.5" fill="${BLUE}" opacity=".15"/>`;
-    s+=`</g>`}m++}});
- /* cursor travels to the button and clicks */
- const press=Math.sin(Math.PI*seg(p,.13,.21)),cu=eio(seg(p,0,.14)),cxp=lerp(330,214,cu),cyp=lerp(250,42,cu)+press*1.5;
- s+=`<g transform="translate(200,34) scale(${(1-press*.05).toFixed(3)}) translate(-200,-34)"><rect x="130" y="20" width="140" height="28" rx="14" fill="${mix('#141519','#2b3dff',press*.55)}"/>`+T(200,38,'Send to post-ref →','text-anchor="middle" font-weight="600" font-size="11.5" fill="#fff"')+`</g>`;
- if(p>.17&&p<.34){const q=eout(seg(p,.17,.34));s+=`<rect x="${(130-q*10).toFixed(1)}" y="${(20-q*10).toFixed(1)}" width="${(140+q*20).toFixed(1)}" height="${(28+q*20).toFixed(1)}" rx="${(14+q*10).toFixed(1)}" fill="none" stroke="${BLUE}" stroke-width="2" opacity="${(1-q).toFixed(2)}"/>`}
- if(p<.4)s+=`<path transform="translate(${cxp.toFixed(1)},${cyp.toFixed(1)}) scale(${(1-press*.1).toFixed(3)})" d="M0 0 L0 17 L4.5 13 L7.5 20 L10.5 18.6 L7.6 12 L13 12Z" fill="${INK}" stroke="#fff" stroke-width="1.5" stroke-linejoin="round" opacity="${(seg(p,0,.05)*(1-seg(p,.3,.4))).toFixed(2)}"/>`;
- /* toast */
- if(p>.84){const a=back(seg(p,.84,.88))*fade;s+=`<g transform="translate(200,284) scale(${clamp(a,0,1.2).toFixed(3)})" opacity="${fade.toFixed(2)}"><rect x="-74" y="-13" width="148" height="26" rx="13" fill="${INK}"/>`+T(0,4,'3 projects moved ✓','text-anchor="middle" font-weight="600" font-size="11" fill="#fff"')+`</g>`}
- sO.innerHTML=s});
 
 /* Freestyle Frenzy: four beat pads, ball hops every beat, rhyme pops on beat four */
 const tB=document.getElementById('tBeat');
@@ -925,7 +906,7 @@ const pages=k=>{const L=document.createElement('div'),R=document.createElement('
  if(!isCase(k)){const tpl=tplFor(k),t=tpl.content.cloneNode(true);L.innerHTML=`<p class="chap"><i style="background:var(--accent)"></i>${tpl.dataset.chap}</p>`;L.append(...t.querySelector('[data-page=L]').childNodes);R.append(...t.querySelector('[data-page=R]').childNodes);
   L.insertAdjacentHTML('beforeend','<span class="pno">1</span>');R.insertAdjacentHTML('beforeend','<span class="pno">2</span>');const h=L.querySelector('h2');if(h)h.id='bTitle';return{L:L.innerHTML,R:R.innerHTML,src:null,foot:tpl.dataset.foot}}
  const pr=projs[k],tile=pr.querySelector('.tile'),kids=[...pr.querySelector('template').content.cloneNode(true).children],cut=kids.findIndex(x=>x.classList&&x.classList.contains('sn'));
- L.innerHTML=`<p class="chap"><i style="background:${TAB[pr.dataset.slug]}"></i>Case study ${k+1} of ${projs.length}</p><div class="btile" style="background:${tile.style.background}"><svg viewBox="0 0 400 300" aria-hidden="true"></svg></div>`;
+ L.innerHTML=`<p class="chap"><i style="background:${TAB[pr.dataset.slug]}"></i>Case study ${k+1} of ${projs.length}</p><div class="btile" style="background:${tile.style.background}">${tile.querySelector('video')?tile.querySelector('video').outerHTML.replace(/ id="[^"]*"/,''):'<svg viewBox="0 0 400 300" aria-hidden="true"></svg>'}</div>`;
  kids.slice(0,cut).forEach(x=>L.appendChild(x));kids.slice(cut).forEach(x=>R.appendChild(x));
  L.insertAdjacentHTML('beforeend',`<span class="pno">${k*2+1}</span>`);R.insertAdjacentHTML('beforeend',`<span class="pno">${k*2+2}</span>`);
  const h=L.querySelector('h2');if(h)h.id='bTitle';return{L:L.innerHTML,R:R.innerHTML,src:tile.querySelector('svg')}};
