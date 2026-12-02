@@ -432,7 +432,7 @@ footer{position:relative}
       </template>
     </article>
     <article class="proj" data-slug="signman">
-      <div class="tile" data-cursor="Open the book" style="background:#eceaff"><svg id="sSign" viewBox="0 0 400 300" role="img" aria-label="A tracked hand fingerspells B, A, K, E, and each letter drops into a hangman word"></svg></div>
+      <div class="tile" data-cursor="Open the book" style="background:#F2F2EF"><video id="vSign" src="media/signman-demo.mp4" poster="media/signman-demo.jpg" muted loop playsinline autoplay preload="metadata" aria-label="A person fingerspells E, A, L and B to the webcam; the game tracks their hand, reads each letter and fills in the word BELLE"></video></div>
       <div class="cap"><h3>SignMan</h3><span>2024</span></div>
       <p class="out">Hangman, <em>spelled with your hands</em>.</p>
       <button type="button" class="more">Open the book <span>→</span></button>
@@ -682,7 +682,7 @@ const toTop=()=>{if(!/^#(contract-manager|signman|gloop|block-market|resume|shad
 
 {
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-if(RM){const v=document.getElementById('vSol');if(v){v.removeAttribute('autoplay');v.pause()}}
+if(RM){['vSol','vSign'].forEach(id=>{const v=document.getElementById(id);if(v){v.removeAttribute('autoplay');v.pause()}})}
 const lerp=(a,b,t)=>a+(b-a)*t,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const mix=(c1,c2,t)=>{const p=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));const a=p(c1),b=p(c2);return'#'+a.map((v,i)=>Math.round(lerp(v,b[i],t)).toString(16).padStart(2,'0')).join('')};
 const blob=(cx,cy,r,n,t,amp,seed)=>{const P=[];for(let i=0;i<n;i++){const a=i/n*Math.PI*2,k=1+amp*(Math.sin(t*1.7+i*1.3+seed)*.6+Math.sin(t*2.9+i*2.1)*.4);P.push([cx+Math.cos(a)*r*k*1.06,cy+Math.sin(a)*r*k*(Math.sin(a)>0?.9:1)])}
@@ -764,34 +764,6 @@ add(sG,t=>{const P=10000,p=(t%P)/P;gJ*=.95;
  s+=T(100,258,lab,'font-weight="600" font-size="11" fill="#0b2a5b"')+`<rect x="100" y="267" width="200" height="8" rx="4" fill="#0b2a5b" opacity=".1"/><rect x="100" y="267" width="${(200*lc).toFixed(1)}" height="8" rx="4" fill="${col}"/>`;
  sG.innerHTML=s});
 
-/* SignMan: viewfinder, steady-hold ring, letter drops into the word */
-const sS=document.getElementById('sSign');
-const poses={B:{th:-35,tc:.55,c:[0,0,0,0],a:[-98,-90,-82,-74]},A:{th:-98,tc:0,c:[1,1,1,1],a:[-98,-90,-82,-74]},Y:{th:-150,tc:0,c:[1,1,1,0],a:[-98,-90,-82,-55]},L:{th:-160,tc:0,c:[0,1,1,1],a:[-92,-90,-82,-74]},K:{th:-95,tc:0,c:[0,0,1,1],a:[-104,-76,-82,-74]},E:{th:-30,tc:.7,c:[.72,.72,.72,.72],a:[-98,-90,-82,-74]}};
-const word=['B','A','K','E'];
-const hand=p=>{const wx=128,wy=258,bases=[[100,232],[104,170],[126,162],[148,166],[168,178]],lens=[[26,22,18],[38,27,20],[41,29,21],[38,27,20],[30,21,17]];const pts=[[wx,wy]];
- for(let f=0;f<5;f++){let[x,y]=bases[f];pts.push([x,y]);const curl=f?p.c[f-1]:p.tc;let ang=(f?p.a[f-1]:p.th)*Math.PI/180;
-  for(let j=0;j<3;j++){const L=lens[f][j]*(1-curl*.62);ang+=(f?curl*.5:curl*.35)*(f<3?1:-1)*(j?1:.4);x+=Math.cos(ang)*L;y+=Math.sin(ang)*L*(1-curl*.3)+curl*L*.55;pts.push([x,y])}}
- const C=[[0,1],[1,2],[2,3],[3,4],[0,5],[5,6],[6,7],[7,8],[5,9],[9,10],[10,11],[11,12],[9,13],[13,14],[14,15],[15,16],[13,17],[0,17],[17,18],[18,19],[19,20]];
- const f=i=>pts[i][0].toFixed(1)+','+pts[i][1].toFixed(1);
- return{palm:`M${f(0)}L${f(1)}L${f(5)}L${f(9)}L${f(13)}L${f(17)}Z`,bones:C.map(([a,b])=>`M${f(a)}L${f(b)}`).join(''),pts}};
-const lp=(a,b,u)=>({th:lerp(a.th,b.th,u),tc:lerp(a.tc,b.tc,u),c:a.c.map((v,i)=>lerp(v,b.c[i],u)),a:a.a.map((v,i)=>lerp(v,b.a[i],u))});
-add(sS,t=>{const step=2400,n=word.length+1,k=Math.floor(t/step)%n,u=(t%step)/step,solved=k===word.length;const cur=solved?'L':word[k],prev=k?word[k-1]:'L';
- const e=eio(seg(u,.05,.4)),h=hand(lp(poses[prev],poses[cur],e)),hold=seg(u,.4,.62),lock=u>.62&&!solved;
- /* viewfinder */
- const vf=(x,y,dx,dy)=>`M${x} ${y+dy*16}V${y}H${x+dx*16}`;
- let s=`<rect x="28" y="40" width="200" height="236" rx="16" fill="#fff" opacity=".7"/><path d="${vf(40,52,1,1)}${vf(216,52,-1,1)}${vf(40,264,1,-1)}${vf(216,264,-1,-1)}" stroke="${solved?'#14b8a6':BLUE}" stroke-width="3" stroke-linecap="round" fill="none"/>`;
- const sy=52+((t/12)%212);s+=`<rect x="40" y="${sy.toFixed(1)}" width="176" height="2" fill="${BLUE}" opacity=".12"/>`;
- s+=`<path d="${h.palm}" fill="${BLUE}" opacity=".1"/><path d="${h.bones}" stroke="${INK}" stroke-width="2.5" stroke-linecap="round" fill="none"/>`+h.pts.map((q,i)=>`<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="${i%4===0?4.5:3.5}" fill="${i?BLUE:INK}"/>`).join('');
- /* steady-hold ring fills, then a lock pulse */
- if(!solved){const r=22,cl=2*Math.PI*r;s+=`<circle cx="300" cy="112" r="${r+18}" fill="#fff" opacity=".8"/><circle cx="300" cy="112" r="${r+12}" fill="none" stroke="${INK}" stroke-opacity=".08" stroke-width="5"/><circle cx="300" cy="112" r="${r+12}" fill="none" stroke="${BLUE}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${(2*Math.PI*(r+12)*hold).toFixed(1)} 999" transform="rotate(-90 300 112)"/>`;
-  const ls=u<.62?1:1+.25*Math.sin(seg(u,.62,.75)*Math.PI);s+=`<g transform="translate(300,112) scale(${ls.toFixed(3)})">`+T(0,17,cur,`text-anchor="middle" font-weight="600" font-size="46" fill="${INK}" opacity="${(.35+.65*e).toFixed(2)}"`)+`</g>`;
-  if(lock){const q=seg(u,.62,.85);s+=`<circle cx="300" cy="112" r="${(34+q*26).toFixed(1)}" fill="none" stroke="${BLUE}" stroke-width="2" opacity="${(1-q).toFixed(2)}"/>`}}
- else{const q=back(seg(u,0,.2));s+=`<g transform="translate(300,112) scale(${q.toFixed(3)})"><circle r="40" fill="${LIME}"/>`+T(0,7,'Yum!','text-anchor="middle" font-weight="600" font-size="18" fill="'+INK+'"')+`</g>`}
- /* word blanks; a locked letter drops into its slot */
- word.forEach((w,i)=>{const x=253+i*30;s+=`<rect x="${x-11}" y="222" width="22" height="3" rx="1.5" fill="${solved?'#14b8a6':INK}"/>`;
-  if(i<k||solved)s+=T(x,214,w,`text-anchor="middle" font-weight="600" font-size="20" fill="${INK}"`);
-  else if(i===k&&lock){const d=eout(seg(u,.62,.8));s+=T(x,lerp(150,214,d),w,`text-anchor="middle" font-weight="600" font-size="${lerp(30,20,d).toFixed(1)}" fill="${INK}"`)}});
- sS.innerHTML=s});
 
 
 /* Freestyle Frenzy: four beat pads, ball hops every beat, rhyme pops on beat four */
