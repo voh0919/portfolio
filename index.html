@@ -1068,17 +1068,18 @@ if(!RM&&'IntersectionObserver' in window){
  document.querySelector('.totop').addEventListener('click',e=>{e.preventDefault();if(busyW)return;
   if(RM){window.scrollTo({top:0,behavior:'instant'});return}
   busyW=true;const dpr=Math.min(2,devicePixelRatio||1),W=innerWidth,H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cv.hidden=false;cx.setTransform(dpr,0,0,dpr,0,0);
-  const fx=W/2,fy=-H*.08,maxR=Math.hypot(W,H)*1.15,N=Math.round(clamp(W/9,60,150));
-  const rays=Array.from({length:N},()=>({a:Math.PI*(.04+Math.random()*.92),r:Math.random()*maxR,v:.7+Math.random()*1.1,len:.12+Math.random()*.28,w:.6+Math.random()*1.8,blue:Math.random()<.3}));
+  const N=Math.round(clamp(W/10,50,140));
+  const rays=Array.from({length:N},()=>({x:Math.random()*W,y:Math.random()*H*1.4-H*.2,v:.6+Math.random()*1.2,len:.12+Math.random()*.3,w:.6+Math.random()*1.6,blue:Math.random()<.3}));
   const y0=scrollY,D=Math.min(1100,650+y0*.06),t0=performance.now();
   const ease=u=>u<.5?8*u*u*u*u:1-Math.pow(-2*u+2,4)/2;
   const step=now=>{const u=Math.min(1,(now-t0)/D),env=Math.sin(Math.PI*u),spd=env*env;
    window.scrollTo({top:y0*(1-ease(u)),behavior:'instant'});
    cx.clearRect(0,0,W,H);
-   rays.forEach(r=>{r.r+=(18+r.v*maxR*.06)*(.25+spd*1.6);if(r.r>maxR){r.r=Math.random()*maxR*.2;r.a=Math.PI*(.04+Math.random()*.92)}
-    const L=r.len*maxR*(.3+spd),c=Math.cos(r.a),sn=Math.sin(r.a),x1=fx+c*r.r,y1=fy+sn*r.r,x2=fx+c*(r.r-L),y2=fy+sn*(r.r-L);
-    const g=cx.createLinearGradient(x2,y2,x1,y1),col=r.blue?'43,61,255':'20,21,25';g.addColorStop(0,`rgba(${col},0)`);g.addColorStop(1,`rgba(${col},${(env*(r.blue?.55:.32)).toFixed(3)})`);
-    cx.strokeStyle=g;cx.lineWidth=r.w*(.6+spd);cx.lineCap='round';cx.beginPath();cx.moveTo(x2,y2);cx.lineTo(x1,y1);cx.stroke()});
+   rays.forEach(r=>{r.y+=(10+r.v*H*.05)*(.25+spd*1.8);const L=r.len*H*(.3+spd*1.2);
+    if(r.y-L>H){r.y=-Math.random()*H*.3;r.x=Math.random()*W}
+    const x=Math.round(r.x)+.5,g=cx.createLinearGradient(0,r.y-L,0,r.y),col=r.blue?'43,61,255':'20,21,25';
+    g.addColorStop(0,`rgba(${col},0)`);g.addColorStop(1,`rgba(${col},${(env*(r.blue?.55:.32)).toFixed(3)})`);
+    cx.strokeStyle=g;cx.lineWidth=r.w*(.6+spd);cx.lineCap='round';cx.beginPath();cx.moveTo(x,r.y-L);cx.lineTo(x,r.y);cx.stroke()});
    if(u<1)requestAnimationFrame(step);else{cx.clearRect(0,0,W,H);cv.hidden=true;busyW=false;window.scrollTo({top:0,behavior:'instant'});try{jj=1}catch(_){}}};
   requestAnimationFrame(step)});
 }
