@@ -188,7 +188,7 @@ nav .wrap>ul{margin-left:auto}
 .sheet[hidden]{display:none}
 .scrim{position:absolute;inset:0;background:color-mix(in srgb,var(--bg) 62%,transparent);backdrop-filter:blur(10px) saturate(.9);-webkit-backdrop-filter:blur(10px);opacity:0;transition:opacity .45s ease}
 .sheet.open .scrim{opacity:1}
-.bookwrap{position:relative;width:min(1040px,100%);height:min(680px,calc(100svh - 132px));perspective:2400px}
+.bookwrap{position:relative;width:min(1320px,100%);height:min(880px,calc(100svh - 96px));perspective:2400px}
 .book{position:absolute;inset:0;outline:none;transform-origin:25% 50%}
 .spread{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;transform-style:preserve-3d}
 .pg{position:relative;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;padding:clamp(22px,3vw,40px) clamp(20px,3vw,40px) 0;scrollbar-width:thin;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -24px #0b0c1040}
@@ -202,6 +202,11 @@ nav .wrap>ul{margin-left:auto}
 .chap i{width:8px;height:8px;border-radius:50%}
 .btile{position:relative;aspect-ratio:16/10;border-radius:14px;overflow:hidden;margin-bottom:22px}
 .btile svg{position:absolute;inset:0;width:100%;height:100%}
+.fig{margin:14px 0 8px;border-radius:14px;overflow:hidden;padding:clamp(16px,4%,34px);display:grid;place-items:center}
+.fig img,.fig video{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 18px 40px -22px #2a201640,0 1px 3px #2a201614}
+.fig.bleed{padding:0}.fig.bleed img,.fig.bleed video{border-radius:0;box-shadow:none}
+.fig.pair{grid-template-columns:1fr 1fr;gap:clamp(12px,3%,24px);align-items:center}
+.fig+.fcap{font-size:13px!important;color:var(--muted);margin:0 0 14px!important}
 .pg h2{font-size:clamp(28px,3.2vw,38px);line-height:1.1}
 .pg .tag{font-size:18px;color:var(--muted);margin:8px 0 20px;max-width:36ch;line-height:1.45}
 .pg .meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px;margin:0;padding:16px 0 0;border-top:1px solid var(--line)}
@@ -300,7 +305,7 @@ em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:40
 /* ---- wider layout, measured against the reference sites at 1440px ---- */
 .wrap{max-width:1200px}
 .hero h1{font-size:clamp(36px,5.4vw,68px);max-width:22ch}
-.bookwrap{width:min(1120px,100%)}
+.bookwrap{width:min(1320px,100%)}
 @media(min-width:900px){
  .slash{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px;row-gap:10px;max-width:none}
  .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:56px 32px!important}
@@ -390,7 +395,7 @@ footer{position:relative}
 <nav><div class="wrap"><a class="home" href="#top">Vivian Oh</a><ul id="navList"><span class="ind" id="ind" aria-hidden="true"></span><li><a href="#work">Work</a></li><li><a href="#play">Play</a></li><li><a href="#about">About</a></li></ul><a class="navcta" href="#contact">Contact</a></div></nav>
 
 <header class="hero wrap" id="top">
-  <h1 class="rise">Hello, I'm Vivian. I make software that feels <mark>a little alive</mark>, then help it <em>grow</em><span class="jelly" id="jelly" title="Hi, I'm Gloop. Click me."><svg viewBox="-50 -50 100 100" id="jellySvg" aria-hidden="true"></svg></span></h1>
+  <h1 class="rise">I'm Vivian. I design it, <mark>build it</mark>, and <em>grow it</em><span class="jelly" id="jelly" title="Hi, I'm Gloop. Click me."><svg viewBox="-50 -50 100 100" id="jellySvg" aria-hidden="true"></svg></span></h1>
   <div class="status rise d2"><span class="pill"><i class="dot"></i>Open to summer 2027 internships</span></div>
   
   <ul class="slash rise d3">
@@ -403,7 +408,7 @@ footer{position:relative}
   <div class="label"><h2>Things I've made</h2></div>
   <div class="grid">
     <article class="proj" data-slug="contract-manager">
-      <div class="tile" data-cursor="Case study" style="background:#ECE9E3"><video id="vSol" src="media/contract-manager.mp4" poster="media/contract-manager.jpg" muted loop playsinline autoplay preload="metadata" aria-label="A facilities report PDF is dropped in, AI extracts five projects into the Pre-referendum table, approved projects are sent to Post-referendum tracking"></video></div>
+      <div class="tile" data-cursor="Case study" style="background:#ECE9E3"><video id="vSol" src="media/cm-cover.mp4" poster="media/cm-cover.jpg" data-detail="media/contract-manager.mp4" data-detail-poster="media/contract-manager.jpg" data-detail-label="A facilities report PDF is dropped in, AI extracts five projects into the Pre-referendum table, approved projects are sent to Post-referendum tracking" muted loop playsinline autoplay preload="metadata" aria-label="A report page is scanned and its line items slide into a table"></video></div>
       <div class="cap"><h3>Solutions Architecture</h3><span>2025–26</span></div>
       <button type="button" class="more">Case study <span>→</span></button>
       <template>
@@ -420,14 +425,20 @@ footer{position:relative}
         <p>Audit details were copied in by hand. Overlapping information was retyped from one spreadsheet to the next. Nothing stopped a wrong value or a broken formula, and every district's sheet looked a little different.</p>
         <p class="sn">03 · What we built</p>
         <h3>One table, three stages</h3>
+        <figure class="fig" style="background:#F6E7D6"><video src="media/cm-scan.mp4" poster="media/cm-scan.jpg" muted loop playsinline autoplay preload="none" aria-label="Gemini reads a facilities report and lists five recommended projects with their costs"></video></figure>
+        <p class="fcap">Gemini reads the audit PDF and drafts each recommended project as a row.</p>
         <ul><li>A standard table designed from years of the firm's own spreadsheets, with cells limited to the right type of data and formulas that stay the same across every district.</li><li>A Send to post-ref button that carries every approved project into the next stage in one click.</li><li>Gemini 2.5 Flash reads audit PDFs and drafts table rows, and staff review each one before it's added.</li><li>Google Sheets export in the format clients already receive, with one tab per category and empty columns left out.</li></ul>
         <p class="sn">04 · Key decisions</p>
         <h3>Fit their workflow, not ours</h3>
         <p><b>Simpler rendering.</b> We planned server-side rendering, then realized only one person edits a table at a time. A simpler client-rendered app matched how the firm actually works.</p>
         <p><b>Prompts, tested.</b> We compared prompting approaches, and role-based prompts produced rows closest to the firm's real spreadsheets. Scanned PDFs go straight to Gemini's vision model, which turned out faster than extracting text first.</p>
+        <figure class="fig" style="background:#E4E8EE"><img src="media/cm-include.jpg" alt="Pre-referendum table with Include Y/N toggles for five projects, totalling $791,500, and a Send to Post-Ref button" loading="lazy"></figure>
+        <p class="fcap">Staff decide what goes to the vote with one toggle per project.</p>
         <p><b>Keep the deliverable.</b> Clients already expected Google Sheets, so exports land there in the same format instead of asking anyone to change.</p>
         <p class="sn">05 · Where it stands</p>
         <h3>So, did it work?</h3>
+        <figure class="fig" style="background:#EEE8DF"><img src="media/cm-post.jpg" alt="Post-referendum view tracking budget against actual spend, with over and under amounts for each project" loading="lazy"></figure>
+        <p class="fcap">After the vote, every approved project is tracked against its budget.</p>
         <p>The app runs on AWS. Next is a trial period with the firm's staff, so they can log real issues before we hand it over.</p>
         <p class="sn">06 · What I learned</p>
         <h3>Things I'd tell past me</h3>
@@ -436,7 +447,7 @@ footer{position:relative}
       </template>
     </article>
     <article class="proj" data-slug="signman">
-      <div class="tile" data-cursor="Case study" style="background:#F2F2EF"><video id="vSign" src="media/signman-demo.mp4" poster="media/signman-demo.jpg" muted loop playsinline autoplay preload="metadata" aria-label="A person fingerspells E, A, L and B to the webcam; the game tracks their hand, reads each letter and fills in the word BELLE"></video></div>
+      <div class="tile" data-cursor="Case study" style="background:#F2F2EF"><video id="vSign" src="media/signman-cover.mp4" poster="media/signman-cover.jpg" data-detail="media/signman-demo.mp4" data-detail-poster="media/signman-demo.jpg" data-detail-label="A person fingerspells E, A, L and B to the webcam; the game tracks their hand, reads each letter and fills in the word BELLE" muted loop playsinline autoplay preload="metadata" aria-label="A tracked hand skeleton signs B, E, L and A, and each letter is read out"></video></div>
       <div class="cap"><h3>SignMan</h3><span>2024</span></div>
       <button type="button" class="more">Case study <span>→</span></button>
       <template>
@@ -450,10 +461,13 @@ footer{position:relative}
         <p class="sn">02 · How it works</p>
         <h3>21 points on a hand</h3>
         <ul><li>MediaPipe Hands finds 21 keypoints on your hand.</li><li>Their coordinates go into a small PyTorch network, exported to ONNX and run right in the browser.</li><li>Six wrong guesses and the game is over.</li></ul>
+        <figure class="fig" style="background:#DEE2F7"><video src="media/sm-read.mp4" poster="media/sm-read.jpg" muted loop playsinline autoplay preload="none" aria-label="The camera feed tracks 21 points on a hand and the readout settles on the letter L, then B"></video></figure>
+        <p class="fcap">The readout settles on a letter only once the hand holds steady.</p>
         <p class="sn">03 · See it running</p>
         <h3>A real game</h3>
-        <div class="demo"><video src="media/signman.mp4" poster="media/signman.jpg" muted loop playsinline autoplay preload="metadata"></video></div>
-        <p class="dcap">Recorded in December 2026. The recording browser had no camera, so letters are tapped on the on-screen keyboard instead of signed.</p>
+        <figure class="fig" style="background:#ECECE7"><img src="media/sm-word.jpg" alt="The word ELLE filled in letter by letter, with five misses left" loading="lazy"></figure>
+        <figure class="fig pair" style="background:#FFE3D8"><img src="media/sm-miss.jpg" alt="Subject status panel: a hangman figure with five of six misses left" loading="lazy"><img src="media/signman-cover.jpg" alt="Hand skeleton signing B next to the letter it reads" loading="lazy"></figure>
+        <p class="fcap">Guessed letters drop into the word, and each miss adds a piece to the figure.</p>
         <p class="sn">04 · Key decisions</p>
         <h3>Make the model forgiving</h3>
         <p><b>Lock in only when steady.</b> A letter appears only once it holds steady for several frames, and you confirm it with Space or Lock in, so a half-formed sign never costs you a guess.</p>
@@ -466,7 +480,7 @@ footer{position:relative}
       </template>
     </article>
     <article class="proj" data-slug="gloop">
-      <div class="tile" data-cursor="Case study" style="background:#EEF5EE"><video id="vGloop" src="media/gloop-demo.mp4" poster="media/gloop-demo.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Alex runs out of Instagram time and asks Sam for 15 more minutes. Sam slimes the first request out; Alex asks again with a photo of the finished essay, and Sam says yes."></video></div>
+      <div class="tile" data-cursor="Case study" style="background:#EEF5EE"><video id="vGloop" src="media/gloop-cover.mp4" poster="media/gloop-cover.jpg" data-detail="media/gloop-demo.mp4" data-detail-poster="media/gloop-demo.jpg" data-detail-label="Alex runs out of Instagram time and asks Sam for 15 more minutes. Sam slimes the first request out; Alex asks again with a photo of the finished essay, and Sam says yes." muted loop playsinline autoplay preload="metadata" aria-label="A jelly creature counts down from 15 minutes, turning from green to deep blue, then springs back to full"></video></div>
       <div class="cap"><h3>Gloop</h3><span>2026</span></div>
       <button type="button" class="more">Case study <span>→</span></button>
       <template>
@@ -480,10 +494,16 @@ footer{position:relative}
         <p class="sn">02 · How it works</p>
         <h3>Ask, and you might get slimed</h3>
         <ul><li>Tap a limited app and you land on a block screen. Ask a keyholder for more time, with a photo or video if you like.</li><li>A yes pops the lock open with confetti and a note from them. A no gets you slimed.</li><li>Your crew can send nudges and hearts, and a board ranks everyone by streak or by how much they're cutting back.</li></ul>
+        <figure class="fig bleed"><img src="media/gloop-flow.jpg" alt="Three iPhone screens: Instagram locked, a request for 15 more minutes with a photo, and the yes with confetti" loading="lazy"></figure>
+        <p class="fcap">Locked, asked, answered.</p>
         <p class="sn">03 · Key decisions</p>
         <h3>Make it feel alive</h3>
         <p><b>Time you can see.</b> Your remaining time is a jelly creature that wobbles, blinks and shrinks as you use it, fading from slime green to deep ocean blue and getting sleepy as you run low. It's much harder to shrug off than a progress bar.</p>
+        <figure class="fig bleed"><img src="media/gloop-blob.jpg" alt="Two iPhone screens: the jelly creature full and green, then small, blue and sleepy" loading="lazy"></figure>
+        <p class="fcap">The same day at 15 minutes left and near zero.</p>
         <p><b>A playful no.</b> Turning down a friend is the hardest part of holding their key, so saying no is a goo splat instead of a cold rejection.</p>
+        <figure class="fig bleed"><video src="media/gloop-slime.mp4" poster="media/gloop-slime.jpg" muted loop playsinline autoplay preload="none" aria-label="A request is turned down and the screen gets slimed"></video></figure>
+        <p class="fcap">Saying no, the Gloop way.</p>
         <p><b>Consent first.</b> Inviting someone walks through who holds the key, buddy or family, and a consent screen. A setting decides how answers count once two or more people hold your key.</p>
         <p class="sn">04 · Where it stands</p>
         <h3>Alive, in the Simulator</h3>
@@ -848,17 +868,18 @@ const mob=()=>innerWidth<=760;
 const OUT='cubic-bezier(.16,1,.3,1)',INOUT='cubic-bezier(.65,0,.35,1)',IN='cubic-bezier(.4,0,1,1)',DEC='cubic-bezier(0,0,.2,1)';
 const isCase=k=>typeof k==='number';
 const tplFor=k=>document.getElementById('T-'+k);
+const detailVideo=v=>{const c=v.cloneNode(true);c.removeAttribute('id');if(v.dataset.detail){c.src=v.dataset.detail;c.poster=v.dataset.detailPoster||'';c.setAttribute('aria-label',v.dataset.detailLabel||v.getAttribute('aria-label'))}c.removeAttribute('data-detail');c.removeAttribute('data-detail-poster');c.removeAttribute('data-detail-label');return c.outerHTML};
 const pages=k=>{const L=document.createElement('div'),R=document.createElement('div');
  if(!isCase(k)){const tpl=tplFor(k),t=tpl.content.cloneNode(true);L.innerHTML=`<p class="chap"><i style="background:var(--accent)"></i>${tpl.dataset.chap}</p>`;L.append(...t.querySelector('[data-page=L]').childNodes);R.append(...t.querySelector('[data-page=R]').childNodes);
   L.insertAdjacentHTML('beforeend','<span class="pno">1</span>');R.insertAdjacentHTML('beforeend','<span class="pno">2</span>');const h=L.querySelector('h2');if(h)h.id='bTitle';return{L:L.innerHTML,R:R.innerHTML,src:null,foot:tpl.dataset.foot}}
  const pr=projs[k],tile=pr.querySelector('.tile'),kids=[...pr.querySelector('template').content.cloneNode(true).children],cut=kids.findIndex(x=>x.classList&&x.classList.contains('sn'));
- L.innerHTML=`<p class="chap"><i style="background:${TAB[pr.dataset.slug]}"></i>Case study ${k+1} of ${projs.length}</p><div class="btile" style="background:${tile.style.background}">${tile.querySelector('video')?tile.querySelector('video').outerHTML.replace(/ id="[^"]*"/,''):'<svg viewBox="0 0 400 300" aria-hidden="true"></svg>'}</div>`;
+ L.innerHTML=`<p class="chap"><i style="background:${TAB[pr.dataset.slug]}"></i>Case study ${k+1} of ${projs.length}</p><div class="btile" style="background:${tile.style.background}">${tile.querySelector('video')?detailVideo(tile.querySelector('video')):'<svg viewBox="0 0 400 300" aria-hidden="true"></svg>'}</div>`;
  kids.slice(0,cut).forEach(x=>L.appendChild(x));kids.slice(cut).forEach(x=>R.appendChild(x));
  L.insertAdjacentHTML('beforeend',`<span class="pno">${k*2+1}</span>`);R.insertAdjacentHTML('beforeend',`<span class="pno">${k*2+2}</span>`);
  const h=L.querySelector('h2');if(h)h.id='bTitle';return{L:L.innerHTML,R:R.innerHTML,src:tile.querySelector('svg')}};
 const bindMirror=src=>{mSrc=src;mDst=src?pgL.querySelector('.btile svg'):null;if(mDst)mDst.innerHTML=src.innerHTML};
 const playVideos=()=>sheet.querySelectorAll('video').forEach(v=>{v.muted=true;const p=v.play();if(p)p.catch(()=>{})});
-const fill=k=>{const p=pages(k);pgL.innerHTML=p.L;pgR.innerHTML=p.R;pgL.scrollTop=pgR.scrollTop=spread.scrollTop=0;bindMirror(p.src);
+const fill=k=>{const p=pages(k);pgL.innerHTML=p.L;pgR.innerHTML=p.R;if(RM)[pgL,pgR].forEach(g=>g.querySelectorAll('video').forEach(v=>{v.removeAttribute('autoplay');v.pause()}));pgL.scrollTop=pgR.scrollTop=spread.scrollTop=0;bindMirror(p.src);
  bctl.classList.toggle('solo',!isCase(k));shCount.textContent=isCase(k)?`${k+1} of ${projs.length}`:(p.foot||'');playVideos()};
 const rise=(el,delay=0)=>{if(RM)return;[...el.children].forEach((c,i)=>c.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:520,delay:delay+Math.min(i,10)*35,easing:OUT,fill:'backwards'}))};
 const slug=k=>isCase(k)?projs[k].dataset.slug:k;
