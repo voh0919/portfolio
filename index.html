@@ -863,8 +863,7 @@ if(matchMedia('(pointer:fine)').matches){
   bd.style.translate=`${x}px ${y}px`;
   bp.setAttribute('d',blob(0,0,R,9,t/300,amp,1.3));
   bp.setAttribute('transform',`rotate(${(ang*180/Math.PI).toFixed(1)}) scale(${st.toFixed(3)} ${sq.toFixed(3)})`);
-  const h=(R-6)/11;bp.setAttribute('fill',h>.05?`color-mix(in srgb, color-mix(in srgb, var(--accent) ${Math.round(h*100)}%, var(--ink)) ${Math.round(100-82*h)}%, transparent)`:'var(--ink)');
-  bp.setAttribute('stroke',`color-mix(in srgb, var(--accent) ${Math.round(h*100)}%, var(--ink))`);bp.setAttribute('stroke-width',(1.6*h).toFixed(2));
+  const h=(R-6)/11;bp.setAttribute('fill',`color-mix(in srgb, var(--ink) ${Math.round(100-82*h)}%, transparent)`);bp.removeAttribute('stroke');
  };requestAnimationFrame(tick);
 }
 
