@@ -313,7 +313,8 @@ em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:40
  .slash{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px;row-gap:10px;max-width:none}
  .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:56px 32px!important}
  .tile{aspect-ratio:4/3}
- .aboutgrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:64px;align-items:start}
+ .aboutgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:72px;align-items:start}
+ .aboutgrid .mephoto{margin-top:6px;max-width:none}
  .aboutgrid .nums{grid-template-columns:repeat(2,minmax(0,1fr))!important;margin-top:0;padding-top:0;border-top:0;gap:28px 24px}
  .aboutgrid .nums strong{font-size:clamp(30px,3.4vw,44px)!important}
 }
@@ -344,9 +345,11 @@ mark{background:linear-gradient(transparent 12%,#d3daff 12%,#d3daff 94%,transpar
 .heroArt{position:absolute;right:max(3vw,16px);top:clamp(80px,9vw,130px);width:min(26vw,360px);aspect-ratio:1;pointer-events:none;z-index:-1}
 .heroArt svg{width:100%;height:100%;overflow:visible}
 .nums strong{color:var(--accent)}
-.mephoto{margin:0}
+.mephoto{margin:32px 0 0;max-width:340px}
+.story .big{margin:0 0 24px}
+.story p:last-child{margin-bottom:0}
 .mephoto-box{aspect-ratio:4/5;border-radius:22px;background:var(--hover);border:1.5px dashed color-mix(in srgb,var(--muted) 45%,transparent);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--muted);font-size:15px}
-@media(max-width:760px){.mephoto{max-width:360px}}
+
 .totop{color:var(--accent)!important}
 @media(max-width:899px){.heroArt{display:none}}
 
@@ -363,13 +366,14 @@ mark{background:linear-gradient(transparent 12%,#d3daff 12%,#d3daff 94%,transpar
 .rows time{color:var(--muted)!important}
 
 .jug svg{width:22px;height:22px;overflow:visible}
-/* ---- the cursor: a dot at the click point with a tiny jelly trailing it ---- */
-.jcur,.jdot{position:fixed;left:0;top:0;pointer-events:none;z-index:60;opacity:0;transition:opacity .2s}
-.jcur{width:44px;height:44px;margin:-22px 0 0 -22px}
-.jcur svg{width:100%;height:100%;overflow:visible}
-.jdot{width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 1.5px var(--bg)}
-html.jc-on .jcur,html.jc-on .jdot{opacity:1}
-@media(pointer:fine){html.jc-on,html.jc-on *{cursor:none!important}html.jc-on input,html.jc-on textarea,html.jc-on [contenteditable]{cursor:text!important}}
+/* ---- the cursor: a blue dot that softens into a ring over clickable things ---- */
+.bdot{position:fixed;left:0;top:0;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--accent);pointer-events:none;z-index:60;opacity:0;
+  transition:opacity .2s,width .22s cubic-bezier(.3,1.4,.5,1),height .22s cubic-bezier(.3,1.4,.5,1),margin .22s cubic-bezier(.3,1.4,.5,1),background .2s,transform .12s}
+html.bc-on .bdot{opacity:1}
+.bdot.hot{width:36px;height:36px;margin:-18px 0 0 -18px;background:color-mix(in srgb,var(--accent) 22%,transparent);box-shadow:inset 0 0 0 1.5px var(--accent)}
+.bdot.down{transform:scale(.8)}
+.bdot.off{opacity:0!important}
+@media(pointer:fine){html.bc-on,html.bc-on *{cursor:none!important}html.bc-on input,html.bc-on textarea,html.bc-on [contenteditable]{cursor:text!important}}
 /* ---- a jelly peeking over the footer line ---- */
 footer{position:relative}
 .peek{position:absolute;bottom:100%;right:max(24px,calc((100% - 1200px)/2 + 48px));width:84px;height:52px;padding:0;border:0;background:none;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -666,8 +670,8 @@ footer{position:relative}
 
 <section id="about"><div class="wrap">
   <div class="label"><h2>A little about me</h2></div>
-  <h3 class="big">I like making things people actually use.</h3>
   <div class="aboutgrid"><div class="story">
+    <h3 class="big">I like making things people actually use.</h3>
     <p>I study Information Systems at Carnegie Mellon. What I like most is the whole life of a product: talking to the people who'll use it, designing how it works, building it, and then getting it in front of more people. At Stevens I researched how people and AI models hear music differently, and since then I've been curious about the gap between what a system measures and what a person feels.</p>
     <p>I want to work in product, on teams where research, design, engineering and growth sit close together. My first taste of that was Sister Street, the cookie business I run with my two sisters, where I've handled pricing, production and our website.</p>
     <p>Outside of class I'm usually behind a film camera, shooting for Lunar Gala, or on a tennis court.</p>
@@ -698,7 +702,7 @@ footer{position:relative}
 <canvas class="warp" id="warp" aria-hidden="true" hidden></canvas>
 <footer><button type="button" class="peek" id="peek" aria-label="Poke the jelly"><svg viewBox="-50 -42 100 84" id="peekSvg" aria-hidden="true"></svg></button><div class="wrap"><a href="#top" class="totop">Back to top <span>↑</span></a><span>© 2026 Vivian Oh. Psst, type “gloop”.</span></div></footer>
 
-<div class="cpill" id="cpill" aria-hidden="true"></div><div class="jcur" id="jcur" aria-hidden="true"><svg viewBox="-30 -30 60 60" id="jcurSvg"></svg></div><div class="jdot" id="jdot" aria-hidden="true"></div><div class="toast" id="toast" role="status"></div>
+<div class="cpill" id="cpill" aria-hidden="true"></div><div class="bdot" id="bdot" aria-hidden="true"></div><div class="toast" id="toast" role="status"></div>
 
 <script>
 if('scrollRestoration' in history)history.scrollRestoration='manual';
@@ -840,25 +844,14 @@ document.querySelectorAll('[data-cursor]').forEach(el=>{el.addEventListener('poi
 add(cp,()=>{cpx=lerp(cpx,px+16,.25);cpy=lerp(cpy,py+18,.25);cp.style.translate=`${cpx.toFixed(1)}px ${cpy.toFixed(1)}px`});
 vis.set(cp,true);
 
-/* ---------- jelly cursor ---------- */
+/* ---------- cursor ---------- */
 if(matchMedia('(pointer:fine)').matches){
- const jc=document.getElementById('jcur'),jsv=document.getElementById('jcurSvg'),jd=document.getElementById('jdot'),root=document.documentElement;
- let jx=-1e4,jy=-1e4,vx=0,vy=0,big=0,press=0,hot=false,typing=false,seen=false;
+ const bd=document.getElementById('bdot'),root=document.documentElement;
  const HOT='a,button,summary,label,select,[role=button],[role=tab],.tile,.jelly,.gal div,[data-cursor]';
- addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;if(!seen){seen=true;jx=e.clientX;jy=e.clientY;root.classList.add('jc-on')}const t=e.target;hot=!!(t.closest&&t.closest(HOT));typing=!!(t.closest&&t.closest('input,textarea,[contenteditable]'))});
- addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')press=1});
- document.addEventListener('pointerleave',()=>root.classList.remove('jc-on'));document.addEventListener('pointerenter',()=>{if(seen)root.classList.add('jc-on')});
- const jtick=t=>{requestAnimationFrame(jtick);if(!seen)return;
-  jd.style.translate=`${px}px ${py}px`;
-  const k=RM?1:.2;const nx=lerp(jx,px+(RM?0:-14),k),ny=lerp(jy,py+(RM?0:14),k);vx=nx-jx;vy=ny-jy;jx=nx;jy=ny;
-  big=lerp(big,hot&&!typing?1:0,.18);press*=.85;
-  const sp=Math.min(Math.hypot(vx,vy)/18,.45),ang=Math.atan2(vy,vx)*180/Math.PI;
-  const r=9+7*big,stretch=RM?1:1+sp,sq=(RM?1:1/(1+sp*.6))*(1-.25*press);
-  jc.style.translate=`${jx.toFixed(1)}px ${jy.toFixed(1)}px`;jc.style.opacity=typing?0:'';
-  const lx=clamp(vx/6,-1,1),ly=clamp(vy/6,-1,1),open=(t%3900<130)?.1:1;
-  jsv.innerHTML=`<g transform="rotate(${ang.toFixed(1)}) scale(${stretch.toFixed(3)} ${sq.toFixed(3)}) rotate(${(-ang).toFixed(1)})"><path d="${blob(0,0,r,8,t/380,.06+press*.2,0)}" fill="#2b3dff" opacity="${(.9-.15*big).toFixed(2)}"/><ellipse cx="${(-r*.38).toFixed(1)}" cy="${(-r*.42).toFixed(1)}" rx="${(r*.22).toFixed(1)}" ry="${(r*.13).toFixed(1)}" fill="#fff" opacity=".55" transform="rotate(-30 ${(-r*.38).toFixed(1)} ${(-r*.42).toFixed(1)})"/>${big>.35?eyes(0,0,r,lx,ly,open):''}</g>`;
- };
- requestAnimationFrame(jtick);
+ addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;root.classList.add('bc-on');bd.style.translate=`${e.clientX}px ${e.clientY}px`;const t=e.target;
+  bd.classList.toggle('hot',!!(t.closest&&t.closest(HOT)));bd.classList.toggle('off',!!(t.closest&&t.closest('input,textarea,[contenteditable]')))});
+ addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')bd.classList.add('down')});addEventListener('pointerup',()=>bd.classList.remove('down'));
+ document.addEventListener('pointerleave',()=>root.classList.remove('bc-on'));
 }
 
 /* ---------- nav indicator follows the section in view ---------- */
