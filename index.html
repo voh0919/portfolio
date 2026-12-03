@@ -515,7 +515,7 @@ footer{position:relative}
       </template>
     </article>
     <article class="proj" data-slug="block-market">
-      <div class="tile" data-cursor="Case study" style="background:#eaf5cf"><svg id="sBlock" viewBox="0 0 400 300" role="img" aria-label="An order travels to a student with spare meal swipes, the meal travels back, and the seller gets paid"></svg></div>
+      <div class="tile" data-cursor="Case study" style="background:#C41230"><video id="vBlock" src="media/bm-cover.mp4" poster="media/bm-cover.jpg" style="object-fit:cover" muted loop playsinline autoplay preload="metadata" aria-label="Close-ups: order lines slide onto a receipt and the savings count up, a day tracker fills in, a Pay button turns into Paid"></video></div>
       <div class="cap"><h3>Bijective Markets</h3><span>Now</span></div>
       <button type="button" class="more">Case study <span>→</span></button>
       <template>
@@ -699,7 +699,7 @@ const toTop=()=>{if(!/^#(contract-manager|signman|gloop|block-market|resume|shad
 
 {
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-if(RM){['vSol','vSign','vGloop'].forEach(id=>{const v=document.getElementById(id);if(v){v.removeAttribute('autoplay');v.pause()}})}
+if(RM){['vSol','vSign','vGloop','vBlock'].forEach(id=>{const v=document.getElementById(id);if(v){v.removeAttribute('autoplay');v.pause()}})}
 const lerp=(a,b,t)=>a+(b-a)*t,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const mix=(c1,c2,t)=>{const p=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));const a=p(c1),b=p(c2);return'#'+a.map((v,i)=>Math.round(lerp(v,b[i],t)).toString(16).padStart(2,'0')).join('')};
 const blob=(cx,cy,r,n,t,amp,seed)=>{const P=[];for(let i=0;i<n;i++){const a=i/n*Math.PI*2,k=1+amp*(Math.sin(t*1.7+i*1.3+seed)*.6+Math.sin(t*2.9+i*2.1)*.4);P.push([cx+Math.cos(a)*r*k*1.06,cy+Math.sin(a)*r*k*(Math.sin(a)>0?.9:1)])}
@@ -727,7 +727,7 @@ const spring=u=>1-Math.exp(-6*u)*Math.cos(14*u);
 const INK='#141519',BLUE='#2b3dff',LIME='#d6f07a';
 
 /* Block Market: order, claim, deliver, get paid */
-const sB=document.getElementById('sBlock');const camp=['CMU','Pitt','Duquesne','NYU'];
+const sB=document.getElementById('sBlock');if(sB){const camp=['CMU','Pitt','Duquesne','NYU'];
 const chipW=c=>c.length*7.2+22;
 const bag=(x,y,s=1,r=0)=>`<g transform="translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${r.toFixed(1)}) scale(${s})"><path d="M-10 9 L-7.5 -6 H7.5 L10 9Z" fill="#d08a4e" stroke="${INK}" stroke-width="1.6" stroke-linejoin="round"/><path d="M-4 -6 Q0 -13 4 -6" stroke="${INK}" stroke-width="1.6" fill="none"/></g>`;
 add(sB,t=>{const P=6400,loopN=Math.floor(t/P),p=(t%P)/P,ci=loopN%4;
@@ -755,7 +755,7 @@ add(sB,t=>{const P=6400,loopN=Math.floor(t/P),p=(t%P)/P,ci=loopN%4;
  if(p>.12&&p<.38){const u=eio(seg(p,.12,.36)),x=lerp(280,120,u),y=120-Math.sin(u*Math.PI)*50;s+=`<g transform="translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${(Math.sin(u*Math.PI)*-8).toFixed(1)})"><rect x="-20" y="-13" width="40" height="26" rx="6" fill="#fff" stroke="${INK}" stroke-width="1.6"/><rect x="-13" y="-6" width="18" height="4" rx="2" fill="${INK}"/><rect x="-13" y="2" width="26" height="4" rx="2" fill="#d5d7de"/></g>`}
  /* food travels seller to buyer, underneath */
  if(p>.5&&p<.76){const u=eio(seg(p,.5,.74)),x=lerp(120,280,u),y=196+Math.sin(u*Math.PI)*46;s+=bag(x,y,1.25,Math.sin(u*Math.PI*3)*10)}
- sB.innerHTML=s});
+ sB.innerHTML=s});}
 
 
 
