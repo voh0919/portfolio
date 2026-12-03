@@ -244,6 +244,9 @@ html.lock{overflow:hidden}
 .demo{position:relative;border-radius:12px;overflow:hidden;background:#111;margin:0 0 10px;aspect-ratio:8/5}
 .pg[id=pgL] .demo,.pg.l .demo{margin-bottom:22px}
 .demo video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.pg.l:has(> .demo){overflow:hidden;container-type:size}
+.pg.l:has(> .demo)>.demo{width:min(100%,calc((100cqh - 230px) * 1.6));align-self:flex-start}
+@media(max-width:760px){.pg.l:has(> .demo){container-type:normal}.pg.l:has(> .demo)>.demo{width:100%}}
 .dcap{font-size:13px!important;color:var(--muted);margin:0 0 4px!important}
 .lb{flex-direction:column;gap:8px}.lb div{width:auto;height:78%;aspect-ratio:4/5;background-size:cover!important}
 .lbt{color:#fff;font-size:13px}
@@ -587,7 +590,6 @@ footer{position:relative}
     <div class="demo" style="background:#F6F4F2"><video src="media/shadefinder.mp4" poster="media/shadefinder.jpg" muted loop playsinline autoplay preload="metadata" aria-label="A blossom photo is opened, a pink is picked with the magnifier, matches narrow to glossy lip products, one is saved, and a second colour is picked from the photo's palette"></video></div>
     <h2>ShadeFinder</h2>
     <p class="tag">Find any colour you love in makeup</p>
-    <dl class="meta"><div><dt>Team</dt><dd>Me, Sarah and Mia</dd></div><div><dt>Built with</dt><dd>HTML, CSS, JavaScript</dd></div></dl>
   </div>
   <div data-page="R">
     <h3>What you're watching</h3>
@@ -604,7 +606,6 @@ footer{position:relative}
     <div class="demo"><video src="media/photo.mp4" poster="media/photo.jpg" muted loop playsinline autoplay preload="metadata"></video></div>
     <h2>Photography</h2>
     <p class="tag">Coastlines, people and light, mostly on film</p>
-    <dl class="meta"><div><dt>Photos</dt><dd>All mine</dd></div><div><dt>Built with</dt><dd>HTML, CSS, JavaScript</dd></div></dl>
   </div>
   <div data-page="R">
     <h3>What you're watching</h3>
