@@ -366,12 +366,10 @@ mark{background:linear-gradient(transparent 12%,#d3daff 12%,#d3daff 94%,transpar
 .rows time{color:var(--muted)!important}
 
 .jug svg{width:22px;height:22px;overflow:visible}
-/* ---- the cursor: a blue dot that softens into a ring over clickable things ---- */
-.bdot{position:fixed;left:0;top:0;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--accent);pointer-events:none;z-index:60;opacity:0;
-  transition:opacity .2s,width .22s cubic-bezier(.3,1.4,.5,1),height .22s cubic-bezier(.3,1.4,.5,1),margin .22s cubic-bezier(.3,1.4,.5,1),background .2s,transform .12s}
+/* ---- the cursor: a jelly dot that stretches, wobbles and swells ---- */
+.bdot{position:fixed;left:0;top:0;width:60px;height:60px;margin:-30px 0 0 -30px;pointer-events:none;z-index:60;opacity:0;transition:opacity .2s}
+.bdot svg{width:100%;height:100%;overflow:visible;display:block}
 html.bc-on .bdot{opacity:1}
-.bdot.hot{width:36px;height:36px;margin:-18px 0 0 -18px;background:color-mix(in srgb,var(--accent) 22%,transparent);box-shadow:inset 0 0 0 1.5px var(--accent)}
-.bdot.down{transform:scale(.8)}
 .bdot.off{opacity:0!important}
 @media(pointer:fine){html.bc-on,html.bc-on *{cursor:none!important}html.bc-on input,html.bc-on textarea,html.bc-on [contenteditable]{cursor:text!important}}
 /* ---- a jelly peeking over the footer line ---- */
@@ -702,7 +700,7 @@ footer{position:relative}
 <canvas class="warp" id="warp" aria-hidden="true" hidden></canvas>
 <footer><button type="button" class="peek" id="peek" aria-label="Poke the jelly"><svg viewBox="-50 -42 100 84" id="peekSvg" aria-hidden="true"></svg></button><div class="wrap"><a href="#top" class="totop">Back to top <span>↑</span></a><span>© 2026 Vivian Oh. Psst, type “gloop”.</span></div></footer>
 
-<div class="cpill" id="cpill" aria-hidden="true"></div><div class="bdot" id="bdot" aria-hidden="true"></div><div class="toast" id="toast" role="status"></div>
+<div class="cpill" id="cpill" aria-hidden="true"></div><div class="bdot" id="bdot" aria-hidden="true"><svg viewBox="-30 -30 60 60"><path id="bdP"/></svg></div><div class="toast" id="toast" role="status"></div>
 
 <script>
 if('scrollRestoration' in history)history.scrollRestoration='manual';
@@ -844,14 +842,30 @@ document.querySelectorAll('[data-cursor]').forEach(el=>{el.addEventListener('poi
 add(cp,()=>{cpx=lerp(cpx,px+16,.25);cpy=lerp(cpy,py+18,.25);cp.style.translate=`${cpx.toFixed(1)}px ${cpy.toFixed(1)}px`});
 vis.set(cp,true);
 
-/* ---------- cursor ---------- */
+/* ---------- cursor: a jelly dot ---------- */
 if(matchMedia('(pointer:fine)').matches){
- const bd=document.getElementById('bdot'),root=document.documentElement;
+ const bd=document.getElementById('bdot'),bp=document.getElementById('bdP'),root=document.documentElement;
  const HOT='a,button,summary,label,select,[role=button],[role=tab],.tile,.jelly,.gal div,[data-cursor]';
- addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;root.classList.add('bc-on');bd.style.translate=`${e.clientX}px ${e.clientY}px`;const t=e.target;
-  bd.classList.toggle('hot',!!(t.closest&&t.closest(HOT)));bd.classList.toggle('off',!!(t.closest&&t.closest('input,textarea,[contenteditable]')))});
- addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')bd.classList.add('down')});addEventListener('pointerup',()=>bd.classList.remove('down'));
+ let x=-1e4,y=-1e4,lx=x,ly=y,hot=false,sx=0,sy=0,vsx=0,vsy=0,ang=0,R=6,press=0,live=false;
+ addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;x=e.clientX;y=e.clientY;if(!live){live=true;lx=x;ly=y;root.classList.add('bc-on')}const t=e.target;
+  hot=!!(t.closest&&t.closest(HOT));bd.classList.toggle('off',!!(t.closest&&t.closest('input,textarea,[contenteditable]')))});
+ addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')press=1});
  document.addEventListener('pointerleave',()=>root.classList.remove('bc-on'));
+ const tick=t=>{requestAnimationFrame(tick);if(!live)return;
+  const dx=x-lx,dy=y-ly;lx=x;ly=y;const v=Math.hypot(dx,dy);
+  if(v>.5)ang=Math.atan2(dy,dx);
+  // stretch follows speed on a spring, so it wobbles back when you stop
+  const target=RM?0:Math.min(v/22,.7);vsx+=(target-sx)*.22;vsx*=.72;sx+=vsx;
+  vsy+=(press*.45-sy)*.3;vsy*=.6;sy+=vsy;press*=.82;
+  R+=((hot?17:6)-R)*.2;
+  const st=1+sx,sq=(1/(1+sx*.7))*(1-sy);
+  const amp=RM?0:(hot?.07:.02)+Math.abs(vsx)*.25;
+  bd.style.translate=`${x}px ${y}px`;
+  bp.setAttribute('d',blob(0,0,R,9,t/300,amp,1.3));
+  bp.setAttribute('transform',`rotate(${(ang*180/Math.PI).toFixed(1)}) scale(${st.toFixed(3)} ${sq.toFixed(3)})`);
+  const h=(R-6)/11;bp.setAttribute('fill',h>.05?`color-mix(in srgb, var(--accent) ${Math.round(100-78*h)}%, transparent)`:'var(--accent)');
+  bp.setAttribute('stroke','var(--accent)');bp.setAttribute('stroke-width',(1.6*h).toFixed(2));
+ };requestAnimationFrame(tick);
 }
 
 /* ---------- nav indicator follows the section in view ---------- */
