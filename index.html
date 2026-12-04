@@ -452,12 +452,45 @@ section{padding-block:clamp(44px,6vw,84px)}
 .totop:hover{color:var(--ink)!important}
 nav{border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
 nav ul a{font-size:15px}
+.ind{background:var(--ink)!important;height:1.5px!important}
 .proj .more span{color:inherit!important}
 @media(max-width:700px){.proj .cap h3 span{display:block;margin-top:2px;font-size:15px}.proj .cap h3 i{display:none}.proj{align-items:start}}
+
+/* ---- placeholder project slot ---- */
+.slot .slotbox{aspect-ratio:4/3;border-radius:10px;border:1.5px dashed color-mix(in srgb,var(--muted) 40%,transparent);background:color-mix(in srgb,var(--hover) 70%,transparent);display:grid;place-items:center;color:var(--muted);font-size:15px}
+.slot .cap{margin-top:14px}.slot .cap h3{font-size:16px;font-weight:500;color:var(--muted)}.slot .cap h3 span{font-weight:400}.slot .cap h3 i{font-style:normal;margin:0 4px;opacity:.6}
+@media(max-width:899px){.slot .slotbox{aspect-ratio:16/10}}
+/* ---- growth: intro + reel shelf ---- */
+.gintro{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:end}
+.gintro p{margin:0;max-width:56ch;color:color-mix(in srgb,var(--ink) 82%,var(--bg))}
+.gfacts{grid-template-columns:minmax(0,1fr)!important;margin:0!important;gap:18px!important}
+.shelfbar{display:flex;justify-content:space-between;align-items:center;margin:clamp(40px,5vw,56px) 0 16px}
+.shelfbar p{margin:0;font-size:14px;color:var(--muted)}
+.shelfnav{display:flex;gap:8px}
+.shelfnav button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:background .2s,opacity .2s}
+.shelfnav button:hover{background:var(--hover)}.shelfnav button:disabled{opacity:.35;cursor:default}
+.shelfnav svg{width:16px;height:16px}
+.shelf{list-style:none;margin:0;padding:4px max(5vw,16px) 8px calc(max(5vw,16px) + max(0px,(100vw - 1120px)/2));display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:calc(max(5vw,16px) + max(0px,(100vw - 1120px)/2));scrollbar-width:none;overscroll-behavior-x:contain}
+.shelf::-webkit-scrollbar{display:none}
+.reel{flex:none;width:clamp(200px,19vw,236px);scroll-snap-align:start;display:flex;flex-direction:column;gap:10px}
+.reelcard{position:relative;display:flex;flex-direction:column;justify-content:flex-end;aspect-ratio:9/16;width:100%;border:0;border-radius:12px;background:var(--bg-c,var(--bg));padding:18px 18px 20px;text-align:left;color:var(--fg);cursor:pointer;overflow:hidden;font:inherit;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.reel .reelcard{background:var(--bg)}
+.reelcard:hover{transform:translateY(-4px)}
+.reelcard .rp{position:absolute;left:18px;top:16px;font-size:13px;opacity:.72}
+.reelcard .rplay{position:absolute;right:14px;top:12px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--fg) 16%,transparent);opacity:0;transform:scale(.8);transition:opacity .25s,transform .35s cubic-bezier(.3,1.5,.5,1)}
+.reelcard .rplay svg{width:12px;height:12px}
+.reelcard:hover .rplay,.reelcard:focus-visible .rplay{opacity:1;transform:none}
+.reelcard .rh{font-family:"Instrument Serif",Georgia,serif;font-size:clamp(26px,2.3vw,32px);line-height:1.02;letter-spacing:-.01em;text-wrap:balance}
+.reelcard .rs{font-size:13px;opacity:.72;margin-top:12px}
+.reel .rout{font-size:13px;color:var(--muted);text-decoration:none;align-self:flex-start;visibility:hidden}
+.reel.on .rout{visibility:visible}.reel .rout:hover{color:var(--ink)}
+.reel.on .reelcard{padding:0;cursor:default;transform:none;background:#000}
+.reel iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+@media(max-width:760px){.gintro{grid-template-columns:minmax(0,1fr);align-items:start}.shelfnav{display:none}.reel{width:62vw}}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><a class="home" href="#top">Vivian Oh</a><ul id="navList"><span class="ind" id="ind" aria-hidden="true"></span><li><a href="#work">Work</a></li><li><a href="#play">Play</a></li><li><a href="#about">About</a></li></ul><a class="navcta" href="#contact">Contact</a></div></nav>
+<nav><div class="wrap"><a class="home" href="#top">Vivian Oh</a><ul id="navList"><span class="ind" id="ind" aria-hidden="true"></span><li><a href="#work">Work</a></li><li><a href="#growth">Growth</a></li><li><a href="#play">Play</a></li><li><a href="#about">About</a></li></ul><a class="navcta" href="#contact">Contact</a></div></nav>
 
 <header class="hero wrap" id="top">
   <h1 class="rise">I'm Vivian. I design it, build it, and <em>grow it</em><span class="jelly" id="jelly" title="Hi, I'm Gloop. Click me."><svg viewBox="-50 -50 100 100" id="jellySvg" aria-hidden="true"></svg></span></h1>
@@ -575,32 +608,9 @@ nav ul a{font-size:15px}
         <p class="lk"><a href="https://github.com/voh0919/Gloop">See the code on GitHub</a></p>
       </template>
     </article>
-    <article class="proj" data-slug="block-market">
-      <div class="tile" data-cursor="Case study" style="background:#C41230"><video id="vBlock" src="media/bm-cover.mp4" poster="media/bm-cover.jpg" style="object-fit:cover" muted loop playsinline autoplay preload="metadata" aria-label="Close-ups: a campus picker hops between schools as a live student count ticks up, a dining spot climbs a ranked list, a day tracker fills in"></video></div>
-      <div class="cap"><h3>Bijective Markets <span><i>/</i> Growth, 2026 to now</span></h3></div>
-      <button type="button" class="more">Case study <span>→</span></button>
-      <template>
-        <h2>Block Market</h2>
-        <p class="tag">No meal swipe left behind</p>
-        <dl class="meta"><div><dt>Role</dt><dd>Growth Strategist</dd></div><div><dt>Timeline</dt><dd>Nov 2026 to now</dd></div><div><dt>Scope</dt><dd>Growth, marketing and product design</dd></div><div><dt>Tools</dt><dd>Figma</dd></div></dl>
-        <p class="sn">01 · Overview</p>
-        <h3>Waste not, pay less</h3>
-        <p class="q">How might we make sure no meal swipe goes to waste?</p>
-        <p>Block Market is a campus dining marketplace. Students with extra meal swipes order food for classmates, who pay less than restaurant prices, and the sellers earn money for meals they would otherwise waste.</p>
-        <p class="sn">02 · The problem</p>
-        <h3>Two sides, one start</h3>
-        <p>On the same campus, one student's swipes go unused while another pays full price at the same dining spots. A marketplace fixes both at once, but only when enough buyers and sellers show up together. Grow one side without the other and orders sit unclaimed, or sellers have nothing to do.</p>
-        <p class="sn">03 · How it works</p>
-        <h3>Order, claim, pick up</h3>
-        <ul><li>Buyers choose items from campus spots, pay with Apple Pay or card, and pick up with a receipt screenshot.</li><li>Sellers claim open orders, place them on their meal plan, upload the receipt and withdraw earnings to Venmo.</li><li>A meal plan tracker and an iPhone app round it out.</li></ul>
-        <p class="sn">04 · My role</p>
-        <h3>Growth and product, both sides</h3>
-        <p>I joined in November 2026. I work on bringing in buyers and sellers across CMU, Pitt, Duquesne and NYU, and on designing new product features in Figma.</p>
-        <p class="sn">05 · Where it stands</p>
-        <h3>Stay tuned</h3>
-        <p>Block Market is live. My part is new, and I'll add results here as they come in.</p>
-        <p class="lk"><a href="https://blockmarket.app">Visit blockmarket.app</a></p>
-      </template>
+    <article class="slot" aria-label="Project coming soon">
+      <div class="slotbox"><span>Project coming soon</span></div>
+      <div class="cap"><h3>Coming soon <span><i>/</i> Next project</span></h3></div>
     </article>
   </div>
 </div></section>
@@ -676,6 +686,35 @@ nav ul a{font-size:15px}
     <p class="lk"><a href="https://github.com/voh0919/Photography-Portfolio-Site">See the code on GitHub</a></p>
   </div>
 </template>
+
+<section id="growth"><div class="wrap">
+  <div class="label"><h2>Growth</h2></div>
+  <div class="gintro">
+    <div>
+      <h3 class="big">Getting students to care about the meal plan.</h3>
+      <p>As Block Market's Growth Strategist, I run our TikTok and Instagram. I film street interviews and food reviews around Carnegie Mellon and write the hooks, turning what students already complain about, like expiring swipes and pricey matcha, into short videos people actually watch.</p>
+    </div>
+    <dl class="facts2 gfacts">
+      <div><dt>TikTok</dt><dd>43K+ views and 1.7K likes across 16 videos</dd></div>
+      <div><dt>Instagram</dt><dd>354 followers, reels with up to 88 likes</dd></div>
+      <div><dt>Formats</dt><dd>Street interviews, campus food reviews, meme edits</dd></div>
+    </dl>
+  </div>
+  <div class="shelfbar"><p>Ten of my videos. Tap one to play it.</p><div class="shelfnav"><button type="button" id="grPrev" aria-label="Previous videos"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" id="grNext" aria-label="More videos"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
+</div>
+  <ul class="shelf" id="shelf" aria-label="Block Market videos">
+      <li class="reel" style="--bg:#C41230;--fg:#fff" data-p="tt" data-id="7708242592378424589"><button type="button" class="reelcard" aria-label="Play: every school needs this fr, 6,523 views on TikTok"><span class="rp">TikTok</span><span class="rplay" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M3.5 2.2v7.6L9.8 6z" fill="currentColor"/></svg></span><span class="rh">every school needs this fr</span><span class="rs">6,523 views</span></button><a class="rout" href="https://www.tiktok.com/@blockmarketapp/video/7708242592378424589" target="_blank" rel="noopener">Open on TikTok</a></li>
+      <li class="reel" style="--bg:#1E4D33;--fg:#fff" data-p="tt" data-id="7709733854101146893"><button type="button" class="reelcard" aria-label="Play: Justice for matcha, 5,920 views on TikTok"><span class="rp">TikTok</span><span class="rplay" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M3.5 2.2v7.6L9.8 6z" fill="currentColor"/></svg></span><span class="rh">Justice for matcha</span><span class="rs">5,920 views</span></button><a class="rout" href="https://www.tiktok.com/@blockmarketapp/video/7709733854101146893" target="_blank" rel="noopener">Open on TikTok</a></li>
+      <li class="reel" style="--bg:#F6E3A1;--fg:#18181B" data-p="tt" data-id="7708610347753655566"><button type="button" class="reelcard" aria-label="Play: Chick-fil-A on the meal plan is goated, 5,801 views on TikTok"><span class="rp">TikTok</span><span class="rplay" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M3.5 2.2v7.6L9.8 6z" fill="currentColor"/></svg></span><span class="rh">Chick-fil-A on the meal plan is goated</span><span class="rs">5,801 views</span></button><a class="rout" href="https://www.tiktok.com/@blockmarketapp/video/7708610347753655566" target="_blank" rel="noopener">Open on TikTok</a></li>
+      <li class="reel" style="--bg:#18181B;--fg:#fff" data-p="ig" data-id="Df57BQ7gSJm"><button type="button" class="reelcard" aria-label="Play: The Exchange is goated, 88 likes on Instagram"><span class="rp">Instagram</span><span class="rplay" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M3.5 2.2v7.6L9.8 6z" fill="currentColor"/></svg></span><span class="rh">The Exchange is goated</span><span class="rs">88 likes</span></button><a class="rout" href="https://www.instagram.com/reel/Df57BQ7gSJm/" target="_blank" rel="noopener">Open on Instagram</a></li>
+      <li class="reel" style="--bg:#ECE6DC;--fg:#18181B" data-p="tt" data-id="7708475000327621901"><button type="button" class="reelcard" aria-label="Play: they need to be saved, 3,030 views on TikTok"><span class="rp">TikTok</span><span class="rplay" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M3.5 2.2v7.6L9.8 6z" fill="currentColor"/></svg></span><span class="rh">they need to be saved</span><span class="rs">3,030 views</span></button><a class="rout" href="https://www.tiktok.com/@blockmarketapp/video/7708475000327621901" target="_blank" rel="noopener">Open on TikTok</a></li>
+      <li class="reel" style="--bg:#C41230;--fg:#fff" data-p="ig" data-id="Df2f-qRNCd1"><button type="button" class="reelcard" aria-label="Play: and then they’re genuinely out of swipes, 72 likes on Instagram"><span class="rp">Instagram</span><span class="rplay" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M3.5 2.2v7.6L9.8 6z" fill="currentColor"/></svg></span><span class="rh">and then they’re genuinely out of swipes</span><span class="rs">72 likes</span></button><a class="rout" href="https://www.instagram.com/reel/Df2f-qRNCd1/" target="_blank" rel="noopener">Open on Instagram</a></li>
+      <li class="reel" style="--bg:#1E4D33;--fg:#fff" data-p="tt" data-id="7710805434298322207"><button type="button" class="reelcard" aria-label="Play: Can we get better boba, 2,746 views on TikTok"><span class="rp">TikTok</span><span class="rplay" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M3.5 2.2v7.6L9.8 6z" fill="currentColor"/></svg></span><span class="rh">Can we get better boba</span><span class="rs">2,746 views</span></button><a class="rout" href="https://www.tiktok.com/@blockmarketapp/video/7710805434298322207" target="_blank" rel="noopener">Open on TikTok</a></li>
+      <li class="reel" style="--bg:#F6E3A1;--fg:#18181B" data-p="ig" data-id="Df3BOR_JtVb"><button type="button" class="reelcard" aria-label="Play: Is Scotty’s Market the best restaurant at CMU?, 59 likes on Instagram"><span class="rp">Instagram</span><span class="rplay" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M3.5 2.2v7.6L9.8 6z" fill="currentColor"/></svg></span><span class="rh">Is Scotty’s Market the best restaurant at CMU?</span><span class="rs">59 likes</span></button><a class="rout" href="https://www.instagram.com/reel/Df3BOR_JtVb/" target="_blank" rel="noopener">Open on Instagram</a></li>
+      <li class="reel" style="--bg:#18181B;--fg:#fff" data-p="tt" data-id="7710355692296703262"><button type="button" class="reelcard" aria-label="Play: CMU students vs the gym, 2,671 views on TikTok"><span class="rp">TikTok</span><span class="rplay" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M3.5 2.2v7.6L9.8 6z" fill="currentColor"/></svg></span><span class="rh">CMU students vs the gym</span><span class="rs">2,671 views</span></button><a class="rout" href="https://www.tiktok.com/@blockmarketapp/video/7710355692296703262" target="_blank" rel="noopener">Open on TikTok</a></li>
+      <li class="reel" style="--bg:#ECE6DC;--fg:#18181B" data-p="ig" data-id="Df5y_vqNgTi"><button type="button" class="reelcard" aria-label="Play: Would you eat on campus more if it was cheaper?, 52 likes on Instagram"><span class="rp">Instagram</span><span class="rplay" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M3.5 2.2v7.6L9.8 6z" fill="currentColor"/></svg></span><span class="rh">Would you eat on campus more if it was cheaper?</span><span class="rs">52 likes</span></button><a class="rout" href="https://www.instagram.com/reel/Df5y_vqNgTi/" target="_blank" rel="noopener">Open on Instagram</a></li>
+  </ul>
+</section>
 
 <section id="play"><div class="wrap">
   <div class="label"><h2>Little experiments</h2></div>
@@ -891,6 +930,24 @@ document.querySelectorAll('[data-cursor]').forEach(el=>{el.addEventListener('poi
 add(cp,()=>{cpx=lerp(cpx,px+16,.25);cpy=lerp(cpy,py+18,.25);cp.style.translate=`${cpx.toFixed(1)}px ${cpy.toFixed(1)}px`});
 vis.set(cp,true);
 
+
+/* ---------- growth reel shelf ---------- */
+(()=>{const sh=document.getElementById('shelf');if(!sh)return;const prev=document.getElementById('grPrev'),next=document.getElementById('grNext');
+ const inset=()=>{const w=document.querySelector('#growth .wrap'),cs=getComputedStyle(w),x=w.getBoundingClientRect().left+parseFloat(cs.paddingLeft);sh.style.paddingLeft=x+'px';sh.style.paddingRight=x+'px';sh.style.scrollPaddingLeft=x+'px'};inset();addEventListener('resize',inset);
+ const step=()=>{const r=sh.querySelector('.reel');return r?(r.getBoundingClientRect().width+16)*2:400};
+ const upd=()=>{prev.disabled=sh.scrollLeft<4;next.disabled=sh.scrollLeft+sh.clientWidth>=sh.scrollWidth-4};
+ prev.addEventListener('click',()=>sh.scrollBy({left:-step(),behavior:RM?'auto':'smooth'}));next.addEventListener('click',()=>sh.scrollBy({left:step(),behavior:RM?'auto':'smooth'}));
+ sh.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
+ let open=null;const close=li=>{if(!li)return;li.classList.remove('on');const b=li.querySelector('.reelcard');b.querySelector('iframe')?.remove();b.querySelectorAll('span').forEach(x=>x.hidden=false)};
+ sh.querySelectorAll('.reel').forEach(li=>{const b=li.querySelector('.reelcard');b.addEventListener('click',()=>{if(li.classList.contains('on'))return;close(open);open=li;li.classList.add('on');b.querySelectorAll('span').forEach(x=>x.hidden=true);
+  const f=document.createElement('iframe');f.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';f.loading='lazy';f.title=b.getAttribute('aria-label').replace(/^Play: /,'');
+  f.src=li.dataset.p==='tt'?`https://www.tiktok.com/player/v1/${li.dataset.id}?autoplay=1&music_info=0&description=0&rel=0`:`https://www.instagram.com/reel/${li.dataset.id}/embed/`;b.appendChild(f)})});
+ // drag to scroll with a mouse
+ let down=false,sx=0,sl=0,moved=false;sh.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;down=true;moved=false;sx=e.clientX;sl=sh.scrollLeft;sh.style.scrollSnapType='none'});
+ addEventListener('pointermove',e=>{if(!down)return;const d=e.clientX-sx;if(Math.abs(d)>4)moved=true;sh.scrollLeft=sl-d});
+ addEventListener('pointerup',()=>{if(!down)return;down=false;sh.style.scrollSnapType=''});
+ sh.addEventListener('click',e=>{if(moved){e.preventDefault();e.stopPropagation();moved=false}},true);
+})();
 /* ---------- cursor: a jelly dot ---------- */
 if(matchMedia('(pointer:fine)').matches){
  const bd=document.getElementById('bdot'),bp=document.getElementById('bdP'),root=document.documentElement;
@@ -1077,7 +1134,7 @@ navEl.addEventListener('focusin',()=>navEl.classList.remove('hide'));
 
 /* ---------- scroll reveal: each piece rises in as it arrives, one after another ---------- */
 if(!RM&&'IntersectionObserver' in window){
- const SEL='.label,.proj .tile,.proj .cap,.proj .out,.proj .more,.toy,.rows li,.xps li.xp,.big,.story p,.nums>div,.contact h2,.contact p,.contact .links,footer .wrap';
+ const SEL='.label,.slot,.gintro>*,.shelfbar,.reel,.proj .tile,.proj .cap,.proj .out,.proj .more,.toy,.rows li,.xps li.xp,.big,.story p,.nums>div,.contact h2,.contact p,.contact .links,footer .wrap';
  const rio=new IntersectionObserver(es=>{
   const hits=es.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top||a.boundingClientRect.left-b.boundingClientRect.left);
   es.forEach(e=>{if(!e.isIntersecting&&e.boundingClientRect.top>innerHeight&&!document.documentElement.classList.contains('lock')){const el=e.target;el.style.transitionDelay='';el.classList.remove('in','done')}});
