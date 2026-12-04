@@ -32,6 +32,8 @@ if(matchMedia('(pointer:fine)').matches){
 }
 
 
+/* back to the homepage: step back in history when we came from it, so it reopens where you left off */
+document.querySelectorAll('a.back,a.back2').forEach(a=>a.addEventListener('click',e=>{try{const r=document.referrer&&new URL(document.referrer);if(r&&r.origin===location.origin&&!/\/work\//.test(r.pathname)&&history.length>1){e.preventDefault();history.back()}}catch(err){}}));
 const nav=document.querySelector('nav');addEventListener('scroll',()=>nav.classList.toggle('stuck',scrollY>8),{passive:true});
 if(!RM&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
  document.querySelectorAll('.glance>div,.sec,.fig,.next').forEach(el=>{if(el.getBoundingClientRect().top>innerHeight*.9){el.classList.add('rv');io.observe(el)}})}
