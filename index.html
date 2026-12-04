@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="color-scheme" content="light only">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vivian Oh Portfolio</title>
+<title>Vivian Oh | Product Design, Engineering &amp; Growth</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 40 40%27%3E%3Cpath d=%27M20 3c9 0 17 6 17 16s-6 18-17 18S3 30 3 20 11 3 20 3z%27 fill=%27%232b3dff%27/%3E%3Ccircle cx=%2715%27 cy=%2718%27 r=%273.4%27 fill=%27white%27/%3E%3Ccircle cx=%2725%27 cy=%2718%27 r=%273.4%27 fill=%27white%27/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -373,7 +373,7 @@ mark{background:linear-gradient(transparent 12%,#d3daff 12%,#d3daff 94%,transpar
 
 .jug svg{width:22px;height:22px;overflow:visible}
 /* ---- the cursor: a jelly dot that stretches, wobbles and swells ---- */
-.bdot{position:fixed;left:0;top:0;width:60px;height:60px;margin:-30px 0 0 -30px;pointer-events:none;z-index:60;opacity:0;transition:opacity .2s}
+.bdot{position:fixed;left:0;top:0;width:60px;height:60px;margin:-30px 0 0 -30px;pointer-events:none;z-index:2147483000;opacity:0;transition:opacity .2s}
 .bdot svg{width:100%;height:100%;overflow:visible;display:block}
 html.bc-on .bdot{opacity:1}
 .bdot.off{opacity:0!important}
@@ -1019,10 +1019,13 @@ if(matchMedia('(pointer:fine)').matches){
  const bd=document.getElementById('bdot'),bp=document.getElementById('bdP'),root=document.documentElement;
  const HOT='a,button,summary,label,select,[role=button],[role=tab],.tile,.jelly,.gal div,[data-cursor]';
  let x=-1e4,y=-1e4,lx=x,ly=y,hot=false,sx=0,sy=0,vsx=0,vsy=0,ang=0,R=6,press=0,live=false;
- addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;x=e.clientX;y=e.clientY;if(!live){live=true;lx=x;ly=y;root.classList.add('bc-on')}const t=e.target;
+ addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;x=e.clientX;y=e.clientY;if(!live){live=true;lx=x;ly=y}root.classList.add('bc-on');const t=e.target;
   hot=!!(t.closest&&t.closest(HOT));bd.classList.toggle('off',!!(t.closest&&t.closest('input,textarea,[contenteditable]')))});
  addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')press=1});
  document.addEventListener('pointerleave',()=>root.classList.remove('bc-on'));
+ // coming back from another tab, window or an embedded video: show the dot again right away
+ const back=e=>{if(e&&e.clientX!=null&&e.pointerType!=='touch'){x=e.clientX;y=e.clientY}if(live)root.classList.add('bc-on')};
+ document.addEventListener('pointerenter',back);document.addEventListener('mouseover',back);addEventListener('focus',()=>back());document.addEventListener('visibilitychange',()=>{if(!document.hidden)back()});
  const tick=t=>{requestAnimationFrame(tick);if(!live)return;
   const dx=x-lx,dy=y-ly;lx=x;ly=y;const v=Math.hypot(dx,dy);
   if(v>.5)ang=Math.atan2(dy,dx);
