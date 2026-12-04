@@ -163,43 +163,45 @@ P.append(dict(
 P.append(dict(
     slug="signman", name="SignMan", color="#1F3BFF", cover="signman-cover.mp4",
     kind="Princeton AI4ALL, summer 2024",
-    lead="Hangman you play in American Sign Language. I designed the game and built the model so that its mistakes never cost the player.",
+    lead="A free browser game that makes learning to fingerspell in American Sign Language more accessible, and a lot more fun.",
     meta=[("Role", "Solo designer and developer"), ("Timeline", "Summer 2024"), ("Scope", "Sign-reading model and browser game"), ("Tools", "MediaPipe, PyTorch, ONNX")],
     hero=dict(video="signman-demo.mp4", poster="signman-demo.jpg",
               alt="A person fingerspells E, A, L and B to the webcam; the game tracks their hand, reads each letter and fills in the word BELLE"),
-    glance=[("Problem", "Fingerspelling takes practice, and practice is easier to keep up when it feels like play."),
-            ("Solution", "A browser game that reads 21 points on your hand and turns each steady sign into a hangman guess."),
-            ("Outcome", "Live on the web. It runs entirely in the browser, and no video ever leaves your computer.")],
+    glance=[("Problem", "Practising fingerspelling alone is hard to keep up, and getting feedback usually means having someone fluent nearby."),
+            ("Solution", "Hangman you play by signing to your webcam. A model in your browser reads each letter, so you get instant feedback for free."),
+            ("Outcome", "Live on the web, with nothing to install. It works with or without a camera, and no video ever leaves your computer.")],
     sections=[
-        dict(lab="Overview", h="Spelled, not typed", body=[
-            hmw("What if practising fingerspelling felt like a game?"),
-            "<p>I built SignMan at Princeton AI4ALL, a fully funded summer program in machine learning and AI ethics. It's hangman, except every guess is a letter you sign to your webcam.</p>"]),
-        dict(lab="The problem", h="A model that's unsure, in a game about being sure", body=[
-            "<p>Hangman is unforgiving on purpose. Six wrong guesses and you lose. A sign-reading model, though, is always a little unsure, especially while your hand moves between letters.</p>",
-            insight("If the model misreads a sign, the player loses a guess for something they did right. That feels like the game cheating, so the design had to absorb the model's uncertainty instead of passing it on."),
-            "<p>That one idea shaped every decision below.</p>"]),
+        dict(lab="Overview", h="Learning to sign, as a game", body=[
+            hmw("How might we make learning sign language more accessible, and more fun?"),
+            "<p>I built SignMan at Princeton AI4ALL, a fully funded summer program in machine learning and AI ethics. It's hangman, except every guess is a letter you fingerspell to your webcam.</p>",
+            "<p>I wanted anyone with a browser to be able to practise, with nothing to buy, download or sign up for, and to want to come back for another round.</p>"]),
+        dict(lab="The problem", h="Fun only works if it's fair", body=[
+            "<p>Practice sticks when it feels like play, which is why I chose a game everyone already knows. But hangman is unforgiving on purpose: six wrong guesses and you lose. A sign-reading model is always a little unsure, especially while your hand moves between letters.</p>",
+            insight("If the model misreads a sign, a beginner loses a guess for something they did right. That feels like the game cheating, and it's exactly the moment someone new gives up. The design had to absorb the model's uncertainty instead of passing it on."),
+            "<p>So every decision below aims at the same two things: easy to start, and fair once you're playing.</p>"]),
         dict(lab="How it works", h="21 points on a hand", body=[
             "<p>MediaPipe Hands tracks 21 keypoints on your hand in every frame. Their coordinates go into a small PyTorch network that I exported to ONNX, so it runs right in the browser, and the letter it reads becomes your guess.</p>"],
              figs=[dict(video="sm-read.mp4", poster="sm-read.jpg", inset=True,
                         alt="The camera feed tracks 21 points on a hand and the readout settles on the letter L, then B",
-                        cap="The readout only settles on a letter once the hand holds steady.")]),
-        dict(lab="Decisions", h="Make the model forgiving", body=[
+                        cap="The readout only settles on a letter once the hand holds steady, and shows how confident it is.")]),
+        dict(lab="Decisions", h="Open to everyone, forgiving to beginners", body=[
             decisions([
-                ("Lock in only when steady", "A letter appears only after it holds for several frames, and you confirm it with Space or Lock in.", "A half-formed sign, or a hand moving between letters, never costs you a guess."),
-                ("Private by default", "Everything runs in your browser, and no video is ever uploaded.", "Turning on a camera is a lot to ask. Keeping it on the device makes that ask smaller, which mattered in a program built around AI ethics."),
-                ("Be honest about limits", "J and Z need motion, which the model can't read, so the on-screen keyboard covers them. The whole game also works without a camera.", "Saying what the model can't do is better than letting players find out by losing."),
+                ("Nothing to install", "SignMan runs entirely in the browser, model included. Open a link and you're playing.", "Every extra step before the first round is a step where someone gives up."),
+                ("Lock in only when steady", "A letter appears only after it holds for several frames, and you confirm it with Space or Lock in.", "A half-formed sign, or a hand moving between letters, never costs a beginner a guess."),
+                ("No camera, no problem", "J and Z need motion, which the model can't read, so an on-screen keyboard covers them, and the whole game also works without a camera.", "Nobody gets locked out because of their setup, or because of what the model can't do yet."),
+                ("Private by default", "No video is ever uploaded.", "Turning on a camera is a lot to ask. Keeping it on the device makes that ask smaller, which mattered in a program built around AI ethics."),
             ])],
              figs=[dict(img="sm-word.jpg", inset=True, alt="The word ELLE filled in letter by letter, with five misses left",
                         cap="Guessed letters drop into the word."),
                    dict(pair=[dict(img="sm-miss.jpg", inset=True, alt="Status panel: a hangman figure with five of six misses left"),
                               dict(img="signman-cover.jpg", alt="Hand skeleton signing B next to the letter it reads")],
-                        cap="Each miss adds a piece to the figure, and the hand skeleton shows exactly what the model sees.")]),
+                        cap="Each miss adds a piece to the figure, and the hand skeleton shows exactly what the model sees, so you can adjust your sign.")]),
         dict(lab="Outcome", h="Go on, try it", body=[
             "<p>SignMan is live. Open the link, allow your camera and start signing, or play with the keyboard if you'd rather not.</p>"]),
         dict(lab="Reflection", h="What I learned", body=[
             decisions([
+                ("Accessible means easy to start", "The model was the hard part to build, but the decisions that mattered most were about removing reasons not to play.", None),
                 ("Design for the model's mistakes", "Accuracy was never going to be perfect, so the experience around a wrong read mattered as much as the model itself.", None),
-                ("Privacy can be a feature people feel", "Keeping everything on the device wasn't only an engineering choice. It changed how comfortable it feels to turn the camera on.", None),
             ])]),
     ],
     links=[("Play SignMan", "https://voh0919.github.io/SignMan/"), ("GitHub", "https://github.com/voh0919/SignMan")],
