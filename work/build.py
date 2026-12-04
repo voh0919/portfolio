@@ -47,7 +47,7 @@ def section(s):
 
 def decisions(items):
     return '<div class="dec">' + "".join(
-        f'<div><h3>{h}</h3><p>{p}</p>' + (f'<p class="why">{w}</p>' if w else "") + "</div>" for h, p, w in items) + "</div>"
+        f'<h3>{h}</h3><p>{p}' + (f' {w}' if w else "") + "</p>" for h, p, w in items) + "</div>"
 
 
 def page(p, nxt):
@@ -87,8 +87,7 @@ def page(p, nxt):
 <div class="glance">{glance}</div>
 {secs}
 <section class="sec"><p class="lab"><span>Links</span></p><div class="body"><div class="lk">{links}</div></div></section>
-<aside class="next"><a href="{nxt["slug"]}.html" style="--nc:{nxt["color"]}"><div class="t"><small>Next project</small><b>{nxt["name"]}</b><span>{nxt["lead"]}</span></div>
-<div class="v"><video src="{M}{nxt["cover"]}" poster="{M}{nxt["cover"].replace(".mp4", ".jpg")}" muted loop playsinline autoplay preload="none" aria-hidden="true"></video></div></a></aside>
+
 </main>
 <footer><div class="wrap"><a href="../index.html">Back to all work</a><span>© 2026 Vivian Oh</span></div></footer>
 <div class="bdot" id="bdot" aria-hidden="true"><svg viewBox="-30 -30 60 60"><path id="bdP"/></svg></div>
@@ -116,13 +115,13 @@ P.append(dict(
             "<p>For our senior capstone, Liam, Martina and I built software for Solutions Architecture, a small firm that designs public schools, municipal buildings and community centers. Its Principal runs large projects and still works hands-on in the drawings and the spreadsheets.</p>",
             "<p>Too much of his week went to correcting mistakes. We set one goal: he should never have to fix the same kind of error again.</p>"]),
         dict(lab="The problem", h="The same data, typed three times", body=[
-            "<p>Each project moves through three stages, and each stage lived in its own file:</p>",
-            '<ul class="pts"><li><b>Facilities audit</b>A stack of PDFs describing what every building needs.</li><li><b>Pre-referendum</b>A spreadsheet listing every possible project and its cost.</li><li><b>Post-referendum</b>A second spreadsheet for the projects voters approve, tracked against budget.</li></ul>',
+            "<p>Each project moves through three stages, and each stage lived in its own file: a stack of facilities audit PDFs describing what every building needs, a pre-referendum spreadsheet listing every possible project and its cost, and a post-referendum spreadsheet for the projects voters approve, tracked against budget.</p>",
             "<p>Audit details were copied in by hand. Overlapping information was retyped from one sheet to the next. Nothing stopped a wrong value or a broken formula, and every district's sheet looked a little different.</p>",
             '<p class="q">The mistakes weren\'t carelessness. The process gave them three chances to happen and no place to get caught.</p>']),
         dict(lab="What we built", h="One table, three stages", body=[
             "<p>Instead of three files that had to agree with each other, we built one place where a project lives from start to finish.</p>",
-            '<ul class="pts"><li><b>A standard table</b>Designed from years of the firm\'s own spreadsheets. Cells only accept the right type of data, and formulas stay the same in every district.</li><li><b>Send to post-ref</b>One button carries every approved project into the next stage, so nothing gets retyped.</li><li><b>AI that drafts, people who decide</b>Gemini 2.5 Flash reads an audit PDF and drafts each recommended project as a row. Staff review every row before it\'s added.</li><li><b>Exports they already know</b>Google Sheets exports in the format clients already receive, with one tab per category and empty columns left out.</li></ul>'],
+            "<p>At the center is a standard table we designed from years of the firm's own spreadsheets. Cells only accept the right type of data, and formulas stay the same in every district. When voters approve a set of projects, one Send to post-ref button carries them into the next stage, so nothing gets retyped.</p>",
+            "<p>Gemini 2.5 Flash reads an audit PDF and drafts each recommended project as a row, and staff review every row before it's added. When it's time to share, the app exports to Google Sheets in the format clients already receive, with one tab per category and empty columns left out.</p>"],
              figs=[dict(video="cm-scan.mp4", poster="cm-scan.jpg", inset=True,
                         alt="Gemini reads a facilities report and lists five recommended projects with their costs",
                         cap="Drop in an audit PDF and Gemini drafts each recommended project, with its cost, as a row.")]),
@@ -141,7 +140,9 @@ P.append(dict(
         dict(lab="Where it stands", h="Live, and about to be tested for real", body=[
             "<p>The app runs on AWS. Next is a trial period with the firm's staff, so they can log real issues on real projects before we hand it over.</p>"]),
         dict(lab="What I learned", h="Things I'd tell past me", body=[
-            '<ul class="pts"><li><b>Know exactly what you\'re paying for.</b>Our first month on AWS cost $120 we didn\'t expect.</li><li><b>Switching tools partway through is fine.</b>When something fits the problem better, the earlier choice isn\'t worth defending.</li><li><b>Security starts on day one.</b>For the people using the app, and for the team building it.</li></ul>']),
+            "<p>Know exactly what you're paying for. Our first month on AWS cost $120 we didn't expect.</p>",
+            "<p>It's fine to switch tools partway through. When something fits the problem better, the earlier choice isn't worth defending.</p>",
+            "<p>Build with security in mind from day one, for the people using the app and for the team building it.</p>"]),
     ],
     links=[("Read the project overview", "https://github.com/voh0919/Solutions-Architecture")],
 ))
@@ -162,7 +163,8 @@ P.append(dict(
             "<p>I built SignMan at Princeton AI4ALL, a fully funded summer program in machine learning and AI ethics. The idea is simple: it's hangman, but every guess is a letter you sign with your hand.</p>",
             "<p>That simplicity set the bar. If the game misread a sign, a player would lose a guess for something they did right, so the decisions below are all about keeping the model fair to the person in front of the camera.</p>"]),
         dict(lab="How it works", h="21 points on a hand", body=[
-            '<ul class="pts"><li><b>Find the hand</b>MediaPipe Hands tracks 21 keypoints on your hand in every frame.</li><li><b>Read the letter</b>Their coordinates go into a small PyTorch network, exported to ONNX so it runs right in the browser.</li><li><b>Play</b>The letter becomes your guess. Six wrong guesses and the game is over.</li></ul>'],
+            "<p>MediaPipe Hands tracks 21 keypoints on your hand in every frame. Their coordinates go into a small PyTorch network, exported to ONNX so it runs right in the browser, and the letter it reads becomes your guess.</p>",
+            "<p>Six wrong guesses and the game is over.</p>"],
              figs=[dict(video="sm-read.mp4", poster="sm-read.jpg", inset=True,
                         alt="The camera feed tracks 21 points on a hand and the readout settles on the letter L, then B",
                         cap="The readout only settles on a letter once the hand holds steady.")]),
@@ -200,7 +202,8 @@ P.append(dict(
             "<p>A limit you set for yourself is one tap away from being ignored. The person who set it is the same person trying to get around it.</p>",
             "<p>So Gloop moves the key. The friends and family you trust hold it instead, and getting more time means asking one of them.</p>"]),
         dict(lab="How it works", h="Ask, and you might get slimed", body=[
-            '<ul class="pts"><li><b>Hit a limit</b>Tap a limited app and you land on a block screen.</li><li><b>Ask</b>Request more time from a keyholder, with a photo or video if you want to make your case.</li><li><b>Get an answer</b>A yes pops the lock open with confetti and a note. A no gets you slimed.</li><li><b>Keep each other going</b>Your crew can send nudges and hearts, and a board ranks everyone by streak or by how much they\'re cutting back.</li></ul>'],
+            "<p>Tap a limited app and you land on a block screen. From there you can ask a keyholder for more time, with a photo or video if you want to make your case. A yes pops the lock open with confetti and a note. A no gets you slimed.</p>",
+            "<p>Between requests, your crew can send nudges and hearts, and a board ranks everyone by streak or by how much they're cutting back.</p>"],
              figs=[dict(img="gloop-flow.jpg", alt="Three iPhone screens: Instagram locked, a request for 15 more minutes with a photo, and the yes with confetti",
                         cap="Locked, asked, answered.")]),
         dict(lab="Decisions", h="Make it feel alive", body=[
@@ -233,7 +236,8 @@ P.append(dict(
         dict(lab="The product", h="Waste not, pay less", body=[
             '<p class="q">How might we make sure no meal swipe goes to waste?</p>',
             "<p>On the same campus, one student's swipes expire unused while another pays full price at the same dining spots. Block Market connects them. Students with extra swipes order food for classmates, who pay less than restaurant prices, and the sellers earn money for meals they would otherwise lose.</p>",
-            '<ul class="pts"><li><b>Buyers</b>Choose items from campus spots, pay with Apple Pay or a card, and pick up with a receipt screenshot.</li><li><b>Sellers</b>Claim open orders, place them on their meal plan, upload the receipt and withdraw earnings to Venmo.</li><li><b>Everyone</b>A meal plan tracker shows how many meals you need to eat or sell each day.</li></ul>'],
+            "<p>Buyers choose items from campus spots, pay with Apple Pay or a card, and pick up with a receipt screenshot. Sellers claim open orders, place them on their meal plan, upload the receipt and withdraw earnings to Venmo.</p>",
+            "<p>A meal plan tracker shows everyone how many meals they need to eat or sell each day.</p>"],
              figs=[dict(img="bm-how.jpg", url="blockmarket.app", inset=True, alt="How it works: order from any spot, a student orders it for you, pick up and eat, beside an order card showing pickup code 4192",
                         cap="Buying, in three steps."),
                    dict(img="bm-tracker.jpg", url="blockmarket.app", inset=True, alt="Meal plan tracker for the Red Plan at CMU: 10 days left, with meals eaten, sold and planned for each day",
