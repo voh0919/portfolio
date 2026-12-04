@@ -458,7 +458,7 @@ section{padding-block:clamp(44px,6vw,84px)}
 .contact p{font-size:16px}
 .totop{color:var(--muted)!important}
 .totop:hover{color:var(--ink)!important}
-nav{border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+nav{border-bottom:0}
 nav ul a{font-size:15px}
 .ind{background:var(--ink)!important;height:1.5px!important}
 .proj .more span{color:inherit!important}
@@ -520,6 +520,15 @@ nav ul a{font-size:15px}
 .shelfbar .shelfnav{margin-left:auto}
 @view-transition{navigation:auto}
 .proj a.more{text-decoration:none}
+footer{border-top:0!important}
+/* no footer line now, so the jelly hops up whole and sits on a soft shadow */
+.peek{overflow:visible!important;height:70px!important}
+.peek svg{transform:translateY(24px) scale(.6)!important;opacity:0;transition:transform 1s cubic-bezier(.34,1.45,.5,1),opacity .5s ease!important;transform-origin:50% 100%}
+.peek.up svg{transform:none!important;opacity:1}
+.peek.up:hover svg{transform:translateY(-5px)!important}
+.peek::after{content:"";position:absolute;left:18px;right:18px;bottom:-4px;height:8px;border-radius:50%;background:rgba(20,21,25,.12);filter:blur(3px);opacity:0;transition:opacity .6s ease}
+.peek.up::after{opacity:1}
+@media(prefers-reduced-motion:reduce){.peek svg{opacity:1;transform:none!important}}
 </style>
 </head>
 <body>
