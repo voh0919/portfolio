@@ -404,19 +404,68 @@ footer{position:relative}
 @media(max-width:420px){nav .wrap{gap:6px}nav ul{gap:0}nav ul a{padding:0 6px;font-size:14px}.navcta{padding:0 11px;margin-left:2px;font-size:14px}nav .home{font-size:15px}}
 @media(max-width:350px){nav ul a{padding:0 4px;font-size:13.5px}.navcta{padding:0 9px;font-size:13.5px}nav .home{font-size:14px}}
 @media(pointer:coarse),(max-width:600px){.ctl button,.term .ctl button{min-height:34px;padding-inline:12px}}
+
+/* ================= refinement: quieter colour, serif display, calmer rhythm ================= */
+.hero h1,.big,.contact h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;letter-spacing:-.012em}
+.hero{padding-block:clamp(72px,12vw,148px) clamp(56px,8vw,112px)}
+.hero h1{font-size:clamp(42px,5.2vw,72px);line-height:1.02;max-width:20ch}
+.hero h1 em{font-size:1em}
+.hero .jelly{vertical-align:.02em}
+.facts2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 40px;margin:clamp(40px,5vw,64px) 0 0;max-width:860px}
+.facts2 dt{font-size:14px;color:var(--muted);margin-bottom:6px}
+.facts2 dd{margin:0;font-size:16px;line-height:1.45;max-width:26ch}
+.facts2 .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#2fb36a;margin-right:9px;vertical-align:2px}
+@media(max-width:700px){.facts2{grid-template-columns:minmax(0,1fr);gap:18px}}
+section{padding-block:clamp(44px,6vw,84px)}
+#play{padding-top:clamp(44px,6vw,84px)}
+.label{border-bottom:0;padding-bottom:0;margin-bottom:clamp(20px,2.4vw,32px)}
+.label h2{font-size:14px!important;font-weight:400;color:var(--muted);letter-spacing:0}
+.grid{gap:clamp(48px,6vw,80px) clamp(20px,2.4vw,28px)!important}
+.tile{border-radius:10px}
+.proj{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline}
+.proj>.tile{grid-column:1/-1}
+.proj .cap{margin-top:14px}
+.proj .cap h3{font-size:16px;font-weight:500;letter-spacing:-.005em}
+.proj .cap h3 span{font-weight:400;color:var(--muted)}
+.proj .cap h3 i{font-style:normal;color:color-mix(in srgb,var(--muted) 55%,transparent);margin:0 4px}
+.proj .more{grid-column:2;font-size:14px;font-weight:400;color:var(--muted);margin:0;min-height:0;padding:14px 0 0;gap:4px}
+.proj .more span{transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.proj:hover .more,.proj .more:focus-visible{color:var(--ink)}
+.proj:hover .more span{transform:translateX(3px)}
+.toy .cap h3{font-size:15px;font-weight:500}
+.links a,.contact .links a{color:var(--ink);font-weight:400;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 11px)/100% 1px no-repeat;background-color:transparent;text-decoration:none}
+.links a{background-image:linear-gradient(color-mix(in srgb,var(--ink) 25%,transparent),color-mix(in srgb,var(--ink) 25%,transparent))}
+.links a:hover{background-image:linear-gradient(var(--ink),var(--ink))}
+.toy .links a{font-size:14px;color:var(--muted);background-position:0 calc(100% - 8px)}
+.toy .links a:hover{color:var(--ink)}
+.big{font-size:clamp(34px,3.8vw,52px)!important;line-height:1.04;margin-bottom:28px!important}
+.story p{color:color-mix(in srgb,var(--ink) 82%,var(--bg))}
+.xp .flip .q{color:var(--ink);font-style:italic}
+.xp:hover,.xp:focus-visible{background-color:var(--hover)!important}
+.xp:hover b,.xp:focus-visible b{color:var(--ink)!important}
+.xp b{font-size:16px}
+.contact{padding-top:clamp(64px,8vw,112px)}
+.contact h2{font-size:clamp(40px,5vw,68px)!important;line-height:1.02;max-width:20ch!important;margin-bottom:20px}
+.contact h2 em{font-size:1em}
+.contact p{font-size:16px}
+.totop{color:var(--muted)!important}
+.totop:hover{color:var(--ink)!important}
+nav{border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+nav ul a{font-size:15px}
+.proj .more span{color:inherit!important}
+@media(max-width:700px){.proj .cap h3 span{display:block;margin-top:2px;font-size:15px}.proj .cap h3 i{display:none}.proj{align-items:start}}
 </style>
 </head>
 <body>
 <nav><div class="wrap"><a class="home" href="#top">Vivian Oh</a><ul id="navList"><span class="ind" id="ind" aria-hidden="true"></span><li><a href="#work">Work</a></li><li><a href="#play">Play</a></li><li><a href="#about">About</a></li></ul><a class="navcta" href="#contact">Contact</a></div></nav>
 
 <header class="hero wrap" id="top">
-  <h1 class="rise">I'm Vivian. I design it, <mark>build it</mark>, and <em>grow it</em><span class="jelly" id="jelly" title="Hi, I'm Gloop. Click me."><svg viewBox="-50 -50 100 100" id="jellySvg" aria-hidden="true"></svg></span></h1>
-  <div class="status rise d2"><span class="pill"><i class="dot"></i>Open to summer 2027 internships</span></div>
-  
-  <ul class="slash rise d3">
-    <li>Growing a campus marketplace at Bijective Markets</li>
-    <li>Studying Information Systems at Carnegie Mellon University</li>
-  </ul>
+  <h1 class="rise">I'm Vivian. I design it, build it, and <em>grow it</em><span class="jelly" id="jelly" title="Hi, I'm Gloop. Click me."><svg viewBox="-50 -50 100 100" id="jellySvg" aria-hidden="true"></svg></span></h1>
+  <dl class="facts2 rise d2">
+    <div><dt>Currently</dt><dd>Growing a campus marketplace at Bijective Markets</dd></div>
+    <div><dt>Studying</dt><dd>Information Systems at Carnegie Mellon University</dd></div>
+    <div><dt>Open to</dt><dd><i class="dot" aria-hidden="true"></i>Summer 2027 internships</dd></div>
+  </dl>
 </header>
 
 <section id="work"><div class="wrap">
@@ -424,7 +473,7 @@ footer{position:relative}
   <div class="grid">
     <article class="proj" data-slug="contract-manager">
       <div class="tile" data-cursor="Case study" style="background:#ECE6DC"><video id="vSol" style="object-fit:cover" src="media/cm-cover.mp4" poster="media/cm-cover.jpg" data-detail="media/contract-manager.mp4" data-detail-poster="media/contract-manager.jpg" data-detail-label="A facilities report PDF is dropped in, AI extracts five projects into the Pre-referendum table, approved projects are sent to Post-referendum tracking" muted loop playsinline autoplay preload="metadata" aria-label="Close-ups: a line on a page is highlighted, a row is switched on and its total climbs, a send button turns into Sent"></video></div>
-      <div class="cap"><h3>Solutions Architecture</h3><span>2025–26</span></div>
+      <div class="cap"><h3>Solutions Architecture <span><i>/</i> Client work, 2025–26</span></h3></div>
       <button type="button" class="more">Case study <span>→</span></button>
       <template>
         <h2>Contract Manager</h2>
@@ -463,7 +512,7 @@ footer{position:relative}
     </article>
     <article class="proj" data-slug="signman">
       <div class="tile" data-cursor="Case study" style="background:#1F3BFF"><video id="vSign" style="object-fit:cover" src="media/signman-cover.mp4" poster="media/signman-cover.jpg" data-detail="media/signman-demo.mp4" data-detail-poster="media/signman-demo.jpg" data-detail-label="A person fingerspells E, A, L and B to the webcam; the game tracks their hand, reads each letter and fills in the word BELLE" muted loop playsinline autoplay preload="metadata" aria-label="Close-ups: a letter is read with a confidence bar, letters drop into a five-letter word, a hand skeleton changes shape"></video></div>
-      <div class="cap"><h3>SignMan</h3><span>2024</span></div>
+      <div class="cap"><h3>SignMan <span><i>/</i> Princeton AI4ALL, 2024</span></h3></div>
       <button type="button" class="more">Case study <span>→</span></button>
       <template>
         <h2>SignMan</h2>
@@ -496,7 +545,7 @@ footer{position:relative}
     </article>
     <article class="proj" data-slug="gloop">
       <div class="tile" data-cursor="Case study" style="background:#1E6091"><video id="vGloop" style="object-fit:cover" src="media/gloop-cover.mp4" poster="media/gloop-cover.jpg" data-detail="media/gloop-demo.mp4" data-detail-poster="media/gloop-demo.jpg" data-detail-label="Alex runs out of Instagram time and asks Sam for 15 more minutes. Sam slimes the first request out; Alex asks again with a photo of the finished essay, and Sam says yes." muted loop playsinline autoplay preload="metadata" aria-label="Close-ups: a jelly creature counts down minutes, a request card gets slimed, a Yes button sets off confetti"></video></div>
-      <div class="cap"><h3>Gloop</h3><span>2026</span></div>
+      <div class="cap"><h3>Gloop <span><i>/</i> iPhone app, 2026</span></h3></div>
       <button type="button" class="more">Case study <span>→</span></button>
       <template>
         <h2>Gloop</h2>
@@ -528,7 +577,7 @@ footer{position:relative}
     </article>
     <article class="proj" data-slug="block-market">
       <div class="tile" data-cursor="Case study" style="background:#C41230"><video id="vBlock" src="media/bm-cover.mp4" poster="media/bm-cover.jpg" style="object-fit:cover" muted loop playsinline autoplay preload="metadata" aria-label="Close-ups: a campus picker hops between schools as a live student count ticks up, a dining spot climbs a ranked list, a day tracker fills in"></video></div>
-      <div class="cap"><h3>Bijective Markets</h3><span>Now</span></div>
+      <div class="cap"><h3>Bijective Markets <span><i>/</i> Growth, 2026 to now</span></h3></div>
       <button type="button" class="more">Case study <span>→</span></button>
       <template>
         <h2>Block Market</h2>
