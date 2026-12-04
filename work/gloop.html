@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
+<title>Gloop | Vivian Oh</title>
+<meta name="description" content="A screen-time app where the friends you trust hold the key to your distracting apps.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 40 40%27%3E%3Cpath d=%27M20 3c9 0 17 6 17 16s-6 18-17 18S3 30 3 20 11 3 20 3z%27 fill=%27%232b3dff%27/%3E%3Ccircle cx=%2715%27 cy=%2718%27 r=%273.4%27 fill=%27white%27/%3E%3Ccircle cx=%2725%27 cy=%2718%27 r=%273.4%27 fill=%27white%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="case.css">
+<style>:root{--pc:#1E6091}</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="back" href="../index.html#work"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Vivian Oh</a>
+<ul><li><a href="../index.html#work">Work</a></li><li><a href="../index.html#growth">Growth</a></li><li><a href="../index.html#about">About</a></li><li><a href="../index.html#contact">Contact</a></li></ul></div></nav>
+<main class="wrap">
+<header class="head">
+<p class="kind">iPhone app, 2026</p>
+<h1>Gloop</h1>
+<p class="lead">A screen-time app where the friends you trust hold the key to your distracting apps.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Designer and developer</dd></div><div><dt>Timeline</dt><dd>2026</dd></div><div><dt>Scope</dt><dd>iPhone app for iOS 17</dd></div><div><dt>Tools</dt><dd>SwiftUI, Supabase</dd></div></dl>
+</header>
+<div class="hero"><video src="../media/gloop-demo.mp4" poster="../media/gloop-demo.jpg" muted loop playsinline autoplay preload="auto" aria-label="Alex runs out of Instagram time and asks Sam for 15 more minutes. Sam slimes the first request out; Alex asks again with a photo of the finished essay, and Sam says yes."></video></div>
+<div class="glance"><div><h2>The question</h2><p>How might we make screen time limits harder to ignore, without making them feel like punishment?</p></div><div><h2>What I built</h2><p>An iPhone app where asking for more time goes to a friend, and your remaining time is a creature you can see.</p></div><div><h2>Where it is</h2><p>The full flow runs in the Simulator on mock data, with sign-in already live on Supabase.</p></div></div>
+<section class="sec"><p class="lab"><span>The problem</span></p><div class="body"><h2>Limits are easy to ignore</h2><p class="q">How might we make screen time limits harder to ignore, without making them feel like punishment?</p><p>A limit you set for yourself is one tap away from being ignored. The person who set it is the same person trying to get around it.</p><p>So Gloop moves the key. The friends and family you trust hold it instead, and getting more time means asking one of them.</p></div></section><section class="sec"><p class="lab"><span>How it works</span></p><div class="body"><h2>Ask, and you might get slimed</h2><ul class="pts"><li><b>Hit a limit</b>Tap a limited app and you land on a block screen.</li><li><b>Ask</b>Request more time from a keyholder, with a photo or video if you want to make your case.</li><li><b>Get an answer</b>A yes pops the lock open with confetti and a note. A no gets you slimed.</li><li><b>Keep each other going</b>Your crew can send nudges and hearts, and a board ranks everyone by streak or by how much they're cutting back.</li></ul></div></section><figure class="fig"><div class="panel"><img src="../media/gloop-flow.jpg" width="1600" height="1000" alt="Three iPhone screens: Instagram locked, a request for 15 more minutes with a photo, and the yes with confetti" loading="lazy"></div><figcaption>Locked, asked, answered.</figcaption></figure><section class="sec"><p class="lab"><span>Decisions</span></p><div class="body"><h2>Make it feel alive</h2><p>The hard part wasn't the lock. It was making a limit something people want to keep, and making it easy for a friend to say no.</p><div class="dec"><div><h3>Time you can see</h3><p>Your remaining time is a jelly creature that wobbles, blinks and shrinks as you use it, fading from slime green to deep ocean blue and getting sleepy as you run low.</p><p class="why">A creature running out of energy is much harder to shrug off than a progress bar.</p></div><div><h3>A playful no</h3><p>Saying no to a request is a goo splat instead of a cold rejection.</p><p class="why">Turning down a friend is the hardest part of holding their key, so I made it the funniest part.</p></div><div><h3>Consent first</h3><p>Inviting someone walks through who holds the key, buddy or family, and a consent screen. A setting decides how answers count once two or more people hold your key.</p><p class="why">Handing someone control over your phone should never happen by accident.</p></div></div></div></section><figure class="fig"><div class="panel"><img src="../media/gloop-blob.jpg" width="1600" height="1000" alt="Two iPhone screens: the jelly creature full and green, then small, blue and sleepy" loading="lazy"></div><figcaption>The same day at 15 minutes left and near zero.</figcaption></figure><figure class="fig"><div class="panel"><video src="../media/gloop-slime.mp4" poster="../media/gloop-slime.jpg" muted loop playsinline autoplay preload="metadata" aria-label="A request is turned down and the screen gets slimed"></video></div><figcaption>Saying no, the Gloop way.</figcaption></figure><section class="sec"><p class="lab"><span>Where it stands</span></p><div class="body"><h2>Alive, in the Simulator</h2><p>Gloop runs on mock data so the whole flow can be tried in the Simulator, and sign-in with email, Google and Apple already runs on Supabase.</p></div></section>
+<section class="sec"><p class="lab"><span>Links</span></p><div class="body"><div class="lk"><a href="https://github.com/voh0919/Gloop" target="_blank" rel="noopener">See the code on GitHub</a></div></div></section>
+<aside class="next"><a href="block-market.html" style="--nc:#C41230"><div class="t"><small>Next project</small><b>Block Market</b><span>Students with extra meal swipes order food for classmates, who pay less than restaurant prices. I help both sides find it.</span></div>
+<div class="v"><video src="../media/bm-cover.mp4" poster="../media/bm-cover.jpg" muted loop playsinline autoplay preload="none" aria-hidden="true"></video></div></a></aside>
+</main>
+<footer><div class="wrap"><a href="../index.html">Back to all work</a><span>© 2026 Vivian Oh</span></div></footer>
+<div class="bdot" id="bdot" aria-hidden="true"><svg viewBox="-30 -30 60 60"><path id="bdP"/></svg></div>
+<script src="case.js"></script>
+</body>
+</html>
