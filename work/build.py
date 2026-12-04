@@ -111,8 +111,8 @@ P.append(dict(
     slug="contract-manager", name="Contract Manager", color="#ECE6DC", cover="cm-cover.mp4",
     kind="Senior capstone for a client, Solutions Architecture, 2025–26",
     lead="A school-building firm was retyping the same project data into three spreadsheets. We turned them into one table that checks itself.",
-    meta=[("Team", "Vivian Oh, Liam Strauser, Martina Lipczyk"), ("Timeline", "Sep 2025 to June 2026"),
-          ("Scope", "Client web app, AI PDF extraction, AWS deployment"), ("Tools", "React, Express, PostgreSQL, Gemini, AWS")],
+    meta=[("My role", "Design and front end"), ("Team", "Liam Strauser<br>Martina Lipczyk"), ("Timeline", "Sep 2025 to June 2026"),
+          ("Tools", "React, Express, PostgreSQL, Gemini, AWS")],
     hero=dict(video="contract-manager.mp4", poster="contract-manager.jpg",
               alt="A facilities report PDF is dropped in, AI extracts five projects into the pre-referendum table, and approved projects are sent to post-referendum tracking"),
     glance=[("Problem", "Every school project was copied by hand across three spreadsheets, and nothing caught a wrong value or a broken formula."),
@@ -122,6 +122,9 @@ P.append(dict(
         dict(lab="Overview", h="A small firm with big projects", body=[
             "<p>Solutions Architecture designs public schools, municipal buildings and community centers. Its Principal runs large public projects and still works hands-on in the drawings and the spreadsheets.</p>",
             "<p>For our senior capstone, Liam, Martina and I became the firm's software team. Too much of the Principal's week went to correcting mistakes, so we gave ourselves one goal: he should never have to fix the same kind of error twice.</p>"]),
+        dict(lab="My part", h="Design and front end", body=[
+            "<p>I did a lot of the design and the front end. That meant turning years of the firm's spreadsheets into one table its staff would recognize, then building it in React: the pre-referendum table, the handoff to post-referendum tracking and the budget view you'll see below.</p>",
+            "<p>Doing both meant every design decision had to hold up in working code, not just in a mockup.</p>"]),
         dict(lab="The problem", h="Three files that had to agree", body=[
             "<p>Every project moves through three stages, and each one lived in its own file: a stack of facilities audit PDFs, a pre-referendum spreadsheet listing every possible project and its cost, and a post-referendum spreadsheet tracking the projects voters approve.</p>",
             "<p>Audit details were typed in by hand, then retyped from one sheet to the next. Nothing stopped a wrong value or a broken formula, and every district's sheet looked a little different.</p>",
