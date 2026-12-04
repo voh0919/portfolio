@@ -411,10 +411,10 @@ footer{position:relative}
 @media(pointer:coarse),(max-width:600px){.ctl button,.term .ctl button{min-height:34px;padding-inline:12px}}
 
 /* ================= refinement: quieter colour, serif display, calmer rhythm ================= */
-.hero h1,.big,.contact h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;letter-spacing:-.012em}
+.hero h1,.big,.contact h2{font-family:"Instrument Sans",system-ui,sans-serif;font-weight:500;letter-spacing:-.025em}
 .hero{padding-block:clamp(72px,12vw,148px) clamp(56px,8vw,112px)}
-.hero h1{font-size:clamp(42px,5.2vw,72px);line-height:1.02;max-width:20ch}
-.hero h1 em{font-size:1em}
+.hero h1{font-size:clamp(38px,4.8vw,64px);line-height:1.08;max-width:20ch}
+.hero h1 em{font-size:1.1em;line-height:1}
 .hero .jelly{vertical-align:.02em}
 .facts2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 40px;margin:clamp(40px,5vw,64px) 0 0;max-width:860px}
 .facts2 dt{font-size:14px;color:var(--muted);margin-bottom:6px}
@@ -484,7 +484,7 @@ nav ul a{font-size:15px}
 .reelcard .rplay{position:absolute;right:14px;top:12px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--fg) 16%,transparent);opacity:0;transform:scale(.8);transition:opacity .25s,transform .35s cubic-bezier(.3,1.5,.5,1)}
 .reelcard .rplay svg{width:12px;height:12px}
 .reelcard:hover .rplay,.reelcard:focus-visible .rplay{opacity:1;transform:none}
-.reelcard .rh{font-family:"Instrument Serif",Georgia,serif;font-size:clamp(26px,2.3vw,32px);line-height:1.02;letter-spacing:-.01em;text-wrap:balance}
+.reelcard .rh{font-weight:500;font-size:clamp(21px,1.9vw,25px);line-height:1.12;letter-spacing:-.02em;text-wrap:balance}
 .reelcard .rs{font-size:13px;opacity:.72;margin-top:12px}
 .reelcard .rs{display:inline-flex;align-items:center;gap:7px;font-size:15px;opacity:.88;margin-top:12px}
 .reelcard .rs svg{width:15px;height:15px;flex:none}
