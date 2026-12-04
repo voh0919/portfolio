@@ -124,3 +124,8 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 html.bc-on .bdot{opacity:1}
 .bdot.off{opacity:0!important}
 @media(pointer:fine){html.bc-on,html.bc-on *{cursor:none!important}}
+
+/* key insight callout */
+.ki{margin:26px 0 26px;padding:22px 24px;border-radius:14px;background:var(--tint)}
+.ki .kl{font-size:14px;color:var(--muted);margin:0 0 6px}
+.ki p:last-child{margin:0;font-size:20px;line-height:1.45;letter-spacing:-.01em;color:var(--ink)}
