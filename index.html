@@ -314,7 +314,9 @@ em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:40
  .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:56px 32px!important}
  .tile{aspect-ratio:4/3}
  .aboutgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:72px;align-items:start}
- .aboutgrid .mephoto{margin-top:6px;max-width:none}
+ .aboutgrid{align-items:stretch!important}
+ .aboutgrid .mephoto{margin-top:6px;max-width:none;display:flex;flex-direction:column}
+ .aboutgrid .mephoto-box{flex:1;aspect-ratio:auto;min-height:0}
  .aboutgrid .nums{grid-template-columns:repeat(2,minmax(0,1fr))!important;margin-top:0;padding-top:0;border-top:0;gap:28px 24px}
  .aboutgrid .nums strong{font-size:clamp(30px,3.4vw,44px)!important}
 }
@@ -388,9 +390,8 @@ footer{position:relative}
 .xp b{display:block;font-weight:500;transition:color .25s}
 .xp:hover b,.xp:focus-visible b{color:#2232c9}
 .xp .flip{display:block;height:1.45em;overflow:hidden;line-height:1.45}
-.xp .flip small{display:block;font-size:15px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:transform .55s cubic-bezier(.22,1,.36,1)}
+.xp .flip small{display:block;font-size:15px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .xp .flip .q{color:#2232c9}
-.xp:hover .flip small,.xp:focus-visible .flip small{transform:translateY(-100%)}
 .xp time{color:var(--muted);font-size:15px;white-space:nowrap;display:inline-flex;align-items:center;gap:8px}
 .xp.now time::before{content:none}
 @keyframes nowp{0%{box-shadow:0 0 0 0 rgba(43,61,255,.35)}70%,100%{box-shadow:0 0 0 6px rgba(43,61,255,0)}}
@@ -770,9 +771,9 @@ nav ul a{font-size:15px}
   <div class="label"><h2>A little about me</h2></div>
   <div class="aboutgrid"><div class="story">
     <h3 class="big">I build products, then I help people find them.</h3>
-    <p>I study Information Systems at Carnegie Mellon. I like being around for a product's whole life: talking to the people who'll use it, designing it, building it, and then getting it in front of more of them.</p>
-    <p>That last part is my job at Block Market, an app for trading spare meal swipes at CMU. I plan, film and edit our short videos, mostly street interviews and campus food reviews, and together they've passed <a href="#growth">180K views</a> on Instagram and TikTok. I first learned to sell something at Sister Street, the cookie business I run with my two sisters, where I handle pricing, production and our website, and where we've sold more than 700 cookies.</p>
-    <p>I want to work in product, on teams where research, design, engineering and growth sit close together. At Stevens I researched how people and AI models hear music differently, and I'm still curious about the gap between what a system measures and what a person feels.</p>
+    <p>I study Information Systems at Carnegie Mellon. I like being around for a product's whole life, from talking to the people who'll use it to getting it in front of more of them.</p>
+    <p>At Block Market, an app for trading spare meal swipes at CMU, I plan, film and edit our short videos, which have passed <a href="#growth">180K views</a>. I learned to sell at Sister Street, the cookie business I run with my two sisters, where we've sold more than 700 cookies.</p>
+    <p>I want to work in product, on teams where research, design, engineering and growth sit close together.</p>
     <p>Outside of class I'm usually behind a film camera, shooting for Lunar Gala, or on a tennis court.</p>
   </div>
   <figure class="mephoto" aria-label="Photo of Vivian, coming soon">
@@ -783,12 +784,12 @@ nav ul a{font-size:15px}
 <section><div class="wrap">
   <div class="label"><h2>Where I've been</h2></div>
   <ul class="xps">
-    <li class="xp now" tabindex="0" style="--s:0.667;--e:0.97"><span class="tx"><b>Growth Strategist</b><span class="flip"><small>Bijective Markets</small><small class="q">Turning spare meal swipes into someone’s lunch.</small></span></span><time>2026 to now</time></li>
-    <li class="xp now" tabindex="0" style="--s:0.667;--e:0.97"><span class="tx"><b>AI Engineer</b><span class="flip"><small>ScottyLabs, Carnegie Mellon University</small><small class="q">Teaching campus tools to talk back (nicely).</small></span></span><time>2026 to now</time></li>
-    <li class="xp now" tabindex="0" style="--s:0.667;--e:0.97"><span class="tx"><b>Photographer</b><span class="flip"><small>Lunar Gala, Carnegie Mellon University</small><small class="q">Freezing the runway at 1/250th of a second.</small></span></span><time>2026 to now</time></li>
-    <li class="xp" tabindex="0" style="--s:0.333;--e:0.75"><span class="tx"><b>HCI Research Intern</b><span class="flip"><small>Stevens Institute of Technology</small><small class="q">Asking how machines hear music, and how we do.</small></span></span><time>2025 to 2026</time></li>
-    <li class="xp" tabindex="0" style="--s:0.333;--e:0.75"><span class="tx"><b>UI/UX Designer</b><span class="flip"><small>This Is, a startup under Schieber Research</small><small class="q">Nudging pixels until they felt obvious.</small></span></span><time>2025 to 2026</time></li>
-    <li class="xp now" tabindex="0" style="--s:0;--e:0.97"><span class="tx"><b>Co-Founder and Operator</b><span class="flip"><small>Sister Street</small><small class="q">Three sisters, 700+ cookies, zero leftovers.</small></span></span><time>2024 to now</time></li>
+    <li class="xp now" tabindex="0" style="--s:0.667;--e:0.97"><span class="tx"><b>Growth Strategist</b><span class="flip"><small>Bijective Markets</small></span></span><time>2026 to now</time></li>
+    <li class="xp now" tabindex="0" style="--s:0.667;--e:0.97"><span class="tx"><b>AI Engineer</b><span class="flip"><small>ScottyLabs, Carnegie Mellon University</small></span></span><time>2026 to now</time></li>
+    <li class="xp now" tabindex="0" style="--s:0.667;--e:0.97"><span class="tx"><b>Photographer</b><span class="flip"><small>Lunar Gala, Carnegie Mellon University</small></span></span><time>2026 to now</time></li>
+    <li class="xp" tabindex="0" style="--s:0.333;--e:0.75"><span class="tx"><b>HCI Research Intern</b><span class="flip"><small>Stevens Institute of Technology</small></span></span><time>2025 to 2026</time></li>
+    <li class="xp" tabindex="0" style="--s:0.333;--e:0.75"><span class="tx"><b>UI/UX Designer</b><span class="flip"><small>This Is, a startup under Schieber Research</small></span></span><time>2025 to 2026</time></li>
+    <li class="xp now" tabindex="0" style="--s:0;--e:0.97"><span class="tx"><b>Co-Founder and Operator</b><span class="flip"><small>Sister Street</small></span></span><time>2024 to now</time></li>
   </ul>
 </div></section>
 
