@@ -529,10 +529,11 @@ footer{border-top:0!important}
 .peek::after{content:"";position:absolute;left:18px;right:18px;bottom:-4px;height:8px;border-radius:50%;background:rgba(20,21,25,.12);filter:blur(3px);opacity:0;transition:opacity .6s ease}
 .peek.up::after{opacity:1}
 @media(prefers-reduced-motion:reduce){.peek svg{opacity:1;transform:none!important}}
+#growth{padding-top:clamp(24px,3vw,40px)!important}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><a class="home" href="#top">Vivian Oh</a><ul id="navList"><span class="ind" id="ind" aria-hidden="true"></span><li><a href="#work">Work</a></li><li><a href="#growth">Growth</a></li><li><a href="#play">Play</a></li><li><a href="#about">About</a></li></ul><a class="navcta" href="#contact">Contact</a></div></nav>
+<nav><div class="wrap"><a class="home" href="#top">Vivian Oh</a><ul id="navList"><span class="ind" id="ind" aria-hidden="true"></span><li><a href="#work">Work</a></li><li><a href="#play">Play</a></li><li><a href="#about">About</a></li></ul><a class="navcta" href="#contact">Contact</a></div></nav>
 
 <header class="hero wrap" id="top">
   <h1 class="rise">I'm Vivian. I design it, build it, and grow it<span class="jelly" id="jelly" title="Hi, I'm Gloop. Click me."><svg viewBox="-50 -50 100 100" id="jellySvg" aria-hidden="true"></svg></span></h1>
@@ -1064,8 +1065,8 @@ if(matchMedia('(pointer:fine)').matches){
 /* ---------- nav indicator follows the section in view ---------- */
 const ind=document.getElementById('ind'),navLinks=[...document.querySelectorAll('#navList a')];
 const moveInd=a=>{navLinks.forEach(l=>l.classList.toggle('act',l===a));if(!a){ind.style.opacity=0;return}const r=a.getBoundingClientRect(),pr=a.closest('ul').getBoundingClientRect();ind.style.left=(r.left-pr.left+12)+'px';ind.style.width=(r.width-24)+'px';ind.style.opacity=1};
-const secIo=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)moveInd(navLinks.find(l=>l.getAttribute('href')==='#'+e.target.id))})},{rootMargin:'-45% 0px -50% 0px'});
-['work','play','about','contact'].forEach(id=>secIo.observe(document.getElementById(id)));
+const secIo=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const id=e.target.id==='growth'?'work':e.target.id;moveInd(navLinks.find(l=>l.getAttribute('href')==='#'+id))}})},{rootMargin:'-45% 0px -50% 0px'});
+['work','growth','play','about','contact'].forEach(id=>secIo.observe(document.getElementById(id)));
 const topIo=new IntersectionObserver(es=>{if(es[0].isIntersecting)moveInd(null)},{rootMargin:'-45% 0px -50% 0px'});topIo.observe(document.getElementById('top'));
 
 /* ---------- live Pittsburgh clock ---------- */
