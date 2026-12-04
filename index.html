@@ -135,6 +135,7 @@ button:focus-visible{outline:2px solid #2b3dff;outline-offset:2px}
 .toy .cap{margin-top:10px}.toy .cap h3{font-size:16px}.toy .cap span{font-size:13px}
 .toy p{font-size:14px;margin-top:2px}
 .toy .links{margin-top:2px}.toy .links a{font-size:14px;min-height:36px}
+.toy .links .try{font:400 14px "Instrument Sans",sans-serif;color:rgb(98,101,111);border:0;padding:0;min-height:36px;display:inline-flex;align-items:center;cursor:pointer;background:linear-gradient(color-mix(in srgb,var(--ink) 25%,transparent),color-mix(in srgb,var(--ink) 25%,transparent)) 0 calc(100% - 8px)/100% 1px no-repeat;transition:color .25s}.toy .links .try:hover{color:var(--ink)}
 .ctl{left:8px;bottom:8px;gap:6px}.ctl.top{right:8px;top:8px}
 .ctl button,.chips button{font-size:13px;min-height:30px;padding:0 11px}
 .ctl .ic{width:32px;height:32px;padding:0;display:grid;place-items:center}.ctl .ic svg{width:18px;height:18px}
@@ -202,6 +203,7 @@ nav .wrap>ul{margin-left:auto}
 .chap i{width:8px;height:8px;border-radius:50%}
 .btile{position:relative;aspect-ratio:16/10;border-radius:14px;overflow:hidden;margin-bottom:22px}
 .btile svg{position:absolute;inset:0;width:100%;height:100%}
+@media(min-width:761px){.pg.l:has(> .btile){overflow:hidden;container-type:size}.pg.l>.btile{flex:1 1 auto;min-height:120px;max-height:62.5cqw;aspect-ratio:auto;margin-bottom:20px}.pg.l>.btile~h2{margin-top:0}.pg.l>.btile~.tag{margin:6px 0 16px}}
 .fig{margin:14px 0 8px;border-radius:14px;overflow:hidden;padding:clamp(16px,4%,34px);display:grid;place-items:center}
 .fig img,.fig video{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 18px 40px -22px #2a201640,0 1px 3px #2a201614}
 .fig.bleed{padding:0}.fig.bleed img,.fig.bleed video{border-radius:0;box-shadow:none}
@@ -298,7 +300,7 @@ em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:40
 .contact h2{font-size:clamp(32px,4.4vw,46px);max-width:18ch;line-height:1.1}
 .contact h2 em{font-size:1.1em}
 /* booklet sections */
-.pg .sn{font-size:13px!important;color:var(--accent);font-weight:600;margin:34px 0 4px!important;letter-spacing:.01em}
+.pg .sn{font-size:13px!important;color:var(--muted);font-weight:500;margin:34px 0 4px!important;letter-spacing:.01em}
 .pg.r>.sn:first-child{margin-top:2px!important}
 .pg .sn+h3{font-size:22px;color:var(--ink);font-weight:500;letter-spacing:-.015em;margin:0 0 10px}
 .contact h2.hi{animation:hello 1.4s cubic-bezier(.3,1.4,.5,1)}
@@ -407,12 +409,13 @@ footer{position:relative}
 
 /* small phones: keep every nav link, just tighter */
 @media(max-width:420px){nav .wrap{gap:6px}nav ul{gap:0}nav ul a{padding:0 6px;font-size:14px}.navcta{padding:0 11px;margin-left:2px;font-size:14px}nav .home{font-size:15px}}
+@media(max-width:420px){nav .home{display:none}nav .wrap{justify-content:flex-end}}
 @media(max-width:350px){nav ul a{padding:0 4px;font-size:13.5px}.navcta{padding:0 9px;font-size:13.5px}nav .home{font-size:14px}}
 @media(pointer:coarse),(max-width:600px){.ctl button,.term .ctl button{min-height:34px;padding-inline:12px}}
 
 /* ================= refinement: quieter colour, serif display, calmer rhythm ================= */
 .hero h1,.big,.contact h2{font-family:"Instrument Sans",system-ui,sans-serif;font-weight:500;letter-spacing:-.025em}
-.hero{padding-block:clamp(72px,12vw,148px) clamp(56px,8vw,112px)}
+.hero{padding-block:clamp(72px,12vw,148px) clamp(24px,3vw,40px)}
 .hero h1{font-size:clamp(38px,4.8vw,64px);line-height:1.08;max-width:20ch}
 .hero h1 em{font-size:1.1em;line-height:1}
 .hero .jelly{vertical-align:.02em}
@@ -466,9 +469,11 @@ nav ul a{font-size:15px}
 .slot .cap{margin-top:14px}.slot .cap h3{font-size:16px;font-weight:500;color:var(--muted)}.slot .cap h3 span{font-weight:400}.slot .cap h3 i{font-style:normal;margin:0 4px;opacity:.6}
 @media(max-width:899px){.slot .slotbox{aspect-ratio:16/10}}
 /* ---- growth: intro + reel shelf ---- */
-.gintro{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:end}
+.gintro{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(28px,3vw,40px)}
 .gintro p{margin:0;max-width:56ch;color:color-mix(in srgb,var(--ink) 82%,var(--bg))}
-.gfacts{grid-template-columns:minmax(0,1fr)!important;margin:0!important;gap:18px!important}
+.gfacts{grid-template-columns:repeat(3,minmax(0,max-content))!important;column-gap:clamp(32px,6vw,88px)!important;row-gap:18px!important;margin:0!important;max-width:none!important}
+@media(min-width:601px){.gfacts dd{white-space:nowrap}}
+@media(max-width:600px){.gfacts{grid-template-columns:minmax(0,1fr)!important}}
 .shelfbar{display:flex;justify-content:space-between;align-items:center;margin:clamp(40px,5vw,56px) 0 16px}
 .shelfbar p{margin:0;font-size:14px;color:var(--muted)}
 .shelfnav{display:flex;gap:8px}
@@ -477,7 +482,7 @@ nav ul a{font-size:15px}
 .shelfnav svg{width:16px;height:16px}
 .shelf{list-style:none;margin:0;padding:4px max(5vw,16px) 8px calc(max(5vw,16px) + max(0px,(100vw - 1120px)/2));display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:calc(max(5vw,16px) + max(0px,(100vw - 1120px)/2));scrollbar-width:none;overscroll-behavior-x:contain}
 .shelf::-webkit-scrollbar{display:none}
-.reel{flex:none;width:clamp(200px,19vw,236px);scroll-snap-align:start;display:flex;flex-direction:column;gap:10px}
+.reel{--w:clamp(200px,19vw,236px);flex:none;width:var(--w);scroll-snap-align:start;display:flex;flex-direction:column;gap:10px}
 .reelcard{position:relative;display:flex;flex-direction:column;justify-content:flex-end;aspect-ratio:9/16;width:100%;border:0;border-radius:12px;background:var(--bg-c,var(--bg));padding:18px 18px 20px;text-align:left;color:var(--fg);cursor:pointer;overflow:hidden;font:inherit;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
 .reel .reelcard{background:var(--bg)}
 .reelcard .rp{position:absolute;left:18px;top:16px;font-size:13px;opacity:.72}
@@ -502,23 +507,25 @@ nav ul a{font-size:15px}
 .reel .rgo:hover,.reel .rgo:focus-visible{background:var(--fg);color:var(--bg);transform:scale(1.08)}
 .reel.on .rgo{bottom:auto;top:12px;color:#fff;background:rgba(0,0,0,.42);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .reel.on .rgo:hover{background:#fff;color:#111}
-.reel .reelcard{transition:box-shadow .35s ease;box-shadow:0 18px 30px -24px rgba(20,21,25,.32)}
+.reel .reelcard{aspect-ratio:auto;height:calc(var(--w)*1.25);justify-content:flex-start;transition:box-shadow .35s ease,height .6s cubic-bezier(.22,1,.36,1);box-shadow:0 18px 30px -24px rgba(20,21,25,.32)}
 .reel .reelcard:hover{box-shadow:0 26px 40px -26px rgba(20,21,25,.42)}
 .reel.on .reelcard{box-shadow:none}
 .reel.on .reelcard{padding:0;cursor:default;background:#000}
 .reel iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity .5s ease .15s}
 .reel iframe.ready{opacity:1}
-.reel.on .reelcard{transition:box-shadow .35s ease,background-color .4s ease}
-@media(max-width:760px){.gintro{grid-template-columns:minmax(0,1fr);align-items:start}.shelfnav{display:none}.reel{width:62vw}}
+.reel.on .reelcard{height:calc(var(--w)*16/9);transition:box-shadow .35s ease,background-color .4s ease,height .6s cubic-bezier(.22,1,.36,1)}
+.reel .reelcard .rp{position:static;margin:0 0 14px}
+.reel .reelcard .rs{margin:auto 0 0!important;font-size:15px!important;line-height:1.3!important;padding-right:44px}
+@media(max-width:760px){.gintro{grid-template-columns:minmax(0,1fr);align-items:start}.shelfnav{display:none}.reel{--w:62vw}}
 </style>
 </head>
 <body>
 <nav><div class="wrap"><a class="home" href="#top">Vivian Oh</a><ul id="navList"><span class="ind" id="ind" aria-hidden="true"></span><li><a href="#work">Work</a></li><li><a href="#growth">Growth</a></li><li><a href="#play">Play</a></li><li><a href="#about">About</a></li></ul><a class="navcta" href="#contact">Contact</a></div></nav>
 
 <header class="hero wrap" id="top">
-  <h1 class="rise">I'm Vivian. I design it, build it, and <em>grow it</em><span class="jelly" id="jelly" title="Hi, I'm Gloop. Click me."><svg viewBox="-50 -50 100 100" id="jellySvg" aria-hidden="true"></svg></span></h1>
+  <h1 class="rise">I'm Vivian. I design it, build it, and grow it<span class="jelly" id="jelly" title="Hi, I'm Gloop. Click me."><svg viewBox="-50 -50 100 100" id="jellySvg" aria-hidden="true"></svg></span></h1>
   <dl class="facts2 rise d2">
-    <div><dt>Currently</dt><dd>Growing a campus marketplace at Bijective Markets</dd></div>
+    <div><dt>Currently</dt><dd>Growing Block Market, a campus marketplace</dd></div>
     <div><dt>Studying</dt><dd>Information Systems at Carnegie Mellon University</dd></div>
     <div><dt>Open to</dt><dd><i class="dot" aria-hidden="true"></i>Summer 2027 internships</dd></div>
   </dl>
@@ -529,38 +536,38 @@ nav ul a{font-size:15px}
   <div class="grid">
     <article class="proj" data-slug="contract-manager">
       <div class="tile" data-cursor="Case study" style="background:#ECE6DC"><video id="vSol" style="object-fit:cover" src="media/cm-cover.mp4" poster="media/cm-cover.jpg" data-detail="media/contract-manager.mp4" data-detail-poster="media/contract-manager.jpg" data-detail-label="A facilities report PDF is dropped in, AI extracts five projects into the Pre-referendum table, approved projects are sent to Post-referendum tracking" muted loop playsinline autoplay preload="metadata" aria-label="Close-ups: a line on a page is highlighted, a row is switched on and its total climbs, a send button turns into Sent"></video></div>
-      <div class="cap"><h3>Solutions Architecture <span><i>/</i> Client work, 2025–26</span></h3></div>
-      <button type="button" class="more">Case study <span>→</span></button>
+      <div class="cap"><h3>Contract Manager <span><i>/</i> Solutions Architecture, 2025–26</span></h3></div>
+      <button type="button" class="more">Case study</button>
       <template>
         <h2>Contract Manager</h2>
         <p class="tag">Rescuing a school-building firm from its own spreadsheets</p>
         <dl class="meta"><div><dt>Collaborators</dt><dd>Liam Strauser<br>Martina Lipczyk</dd></div><div><dt>Timeline</dt><dd>Sep 2025 to June 2026</dd></div><div><dt>Scope</dt><dd>Client web app for Solutions Architecture, AI PDF extraction, AWS deployment</dd></div><div><dt>Tools</dt><dd>React, Express, PostgreSQL, AWS, Gemini</dd></div></dl>
-        <p class="sn">01 · Overview</p>
+        <p class="sn">Overview</p>
         <h3>Our first real client</h3>
         <p>For our senior capstone, Liam, Martina and I built software for Solutions Architecture, a small firm that designs public schools, municipal buildings and community centers. Its Principal oversees large projects and still works hands-on in the drawings and spreadsheets.</p>
         <p>Too much of his week went to correcting mistakes. Our goal was simple: make sure he never had to again.</p>
-        <p class="sn">02 · The problem</p>
+        <p class="sn">The problem</p>
         <h3>Same data, typed three times</h3>
         <p>Every project moves through three stages: a facilities audit full of PDFs, a pre-referendum spreadsheet listing every possible project, and a post-referendum spreadsheet for the projects voters approve.</p>
         <p>Audit details were copied in by hand. Overlapping information was retyped from one spreadsheet to the next. Nothing stopped a wrong value or a broken formula, and every district's sheet looked a little different.</p>
-        <p class="sn">03 · What we built</p>
+        <p class="sn">What we built</p>
         <h3>One table, three stages</h3>
         <figure class="fig" style="background:#F6E7D6"><video src="media/cm-scan.mp4" poster="media/cm-scan.jpg" muted loop playsinline autoplay preload="none" aria-label="Gemini reads a facilities report and lists five recommended projects with their costs"></video></figure>
         <p class="fcap">Gemini reads the audit PDF and drafts each recommended project as a row.</p>
         <ul><li>A standard table designed from years of the firm's own spreadsheets, with cells limited to the right type of data and formulas that stay the same across every district.</li><li>A Send to post-ref button that carries every approved project into the next stage in one click.</li><li>Gemini 2.5 Flash reads audit PDFs and drafts table rows, and staff review each one before it's added.</li><li>Google Sheets export in the format clients already receive, with one tab per category and empty columns left out.</li></ul>
-        <p class="sn">04 · Key decisions</p>
+        <p class="sn">Key decisions</p>
         <h3>Fit their workflow, not ours</h3>
         <p><b>Simpler rendering.</b> We planned server-side rendering, then realized only one person edits a table at a time. A simpler client-rendered app matched how the firm actually works.</p>
         <p><b>Prompts, tested.</b> We compared prompting approaches, and role-based prompts produced rows closest to the firm's real spreadsheets. Scanned PDFs go straight to Gemini's vision model, which turned out faster than extracting text first.</p>
         <figure class="fig" style="background:#E4E8EE"><img src="media/cm-include.jpg" alt="Pre-referendum table with Include Y/N toggles for five projects, totalling $791,500, and a Send to Post-Ref button" loading="lazy"></figure>
         <p class="fcap">Staff decide what goes to the vote with one toggle per project.</p>
         <p><b>Keep the deliverable.</b> Clients already expected Google Sheets, so exports land there in the same format instead of asking anyone to change.</p>
-        <p class="sn">05 · Where it stands</p>
+        <p class="sn">Where it stands</p>
         <h3>So, did it work?</h3>
         <figure class="fig" style="background:#EEE8DF"><img src="media/cm-post.jpg" alt="Post-referendum view tracking budget against actual spend, with over and under amounts for each project" loading="lazy"></figure>
         <p class="fcap">After the vote, every approved project is tracked against its budget.</p>
         <p>The app runs on AWS. Next is a trial period with the firm's staff, so they can log real issues before we hand it over.</p>
-        <p class="sn">06 · What I learned</p>
+        <p class="sn">What I learned</p>
         <h3>Things I'd tell past me</h3>
         <ul><li>Know exactly what you're paying for. Our first month on AWS cost $120 we didn't expect.</li><li>It's fine to switch tools partway through when something fits better.</li><li>Build with security in mind from day one, for users and for yourself.</li></ul>
         <p class="lk"><a href="https://github.com/voh0919/Solutions-Architecture">Read the project overview</a></p>
@@ -569,31 +576,31 @@ nav ul a{font-size:15px}
     <article class="proj" data-slug="signman">
       <div class="tile" data-cursor="Case study" style="background:#1F3BFF"><video id="vSign" style="object-fit:cover" src="media/signman-cover.mp4" poster="media/signman-cover.jpg" data-detail="media/signman-demo.mp4" data-detail-poster="media/signman-demo.jpg" data-detail-label="A person fingerspells E, A, L and B to the webcam; the game tracks their hand, reads each letter and fills in the word BELLE" muted loop playsinline autoplay preload="metadata" aria-label="Close-ups: a letter is read with a confidence bar, letters drop into a five-letter word, a hand skeleton changes shape"></video></div>
       <div class="cap"><h3>SignMan <span><i>/</i> Princeton AI4ALL, 2024</span></h3></div>
-      <button type="button" class="more">Case study <span>→</span></button>
+      <button type="button" class="more">Case study</button>
       <template>
         <h2>SignMan</h2>
         <p class="tag">Hangman, spelled with your hands</p>
         <dl class="meta"><div><dt>Role</dt><dd>Designer and developer</dd></div><div><dt>Timeline</dt><dd>Summer 2024</dd></div><div><dt>Scope</dt><dd>Sign-reading model and browser game</dd></div><div><dt>Tools</dt><dd>MediaPipe, PyTorch, ONNX</dd></div></dl>
-        <p class="sn">01 · Overview</p>
+        <p class="sn">Overview</p>
         <h3>Spelled, not typed</h3>
         <p class="q">What if practising fingerspelling felt like a game?</p>
         <p>At Princeton AI4ALL, a fully funded summer program in machine learning and AI ethics, I built SignMan: hangman you play in American Sign Language. You fingerspell letters to your webcam, and a model running in your browser turns your signs into guesses.</p>
-        <p class="sn">02 · How it works</p>
+        <p class="sn">How it works</p>
         <h3>21 points on a hand</h3>
         <ul><li>MediaPipe Hands finds 21 keypoints on your hand.</li><li>Their coordinates go into a small PyTorch network, exported to ONNX and run right in the browser.</li><li>Six wrong guesses and the game is over.</li></ul>
         <figure class="fig" style="background:#DEE2F7"><video src="media/sm-read.mp4" poster="media/sm-read.jpg" muted loop playsinline autoplay preload="none" aria-label="The camera feed tracks 21 points on a hand and the readout settles on the letter L, then B"></video></figure>
         <p class="fcap">The readout settles on a letter only once the hand holds steady.</p>
-        <p class="sn">03 · See it running</p>
+        <p class="sn">See it running</p>
         <h3>A real game</h3>
         <figure class="fig" style="background:#ECECE7"><img src="media/sm-word.jpg" alt="The word ELLE filled in letter by letter, with five misses left" loading="lazy"></figure>
         <figure class="fig pair" style="background:#FFE3D8"><img src="media/sm-miss.jpg" alt="Subject status panel: a hangman figure with five of six misses left" loading="lazy"><img src="media/signman-cover.jpg" alt="Hand skeleton signing B next to the letter it reads" loading="lazy"></figure>
         <p class="fcap">Guessed letters drop into the word, and each miss adds a piece to the figure.</p>
-        <p class="sn">04 · Key decisions</p>
+        <p class="sn">Key decisions</p>
         <h3>Make the model forgiving</h3>
         <p><b>Lock in only when steady.</b> A letter appears only once it holds steady for several frames, and you confirm it with Space or Lock in, so a half-formed sign never costs you a guess.</p>
         <p><b>Private by default.</b> Everything runs in your browser. No video is ever uploaded.</p>
         <p><b>Be honest about limits.</b> J and Z need motion, which the model can't read, so the on-screen keyboard covers them. The whole game also works without a camera.</p>
-        <p class="sn">05 · Where it stands</p>
+        <p class="sn">Where it stands</p>
         <h3>Go on, try it</h3>
         <p>Open the link, allow your camera and start signing.</p>
         <p class="lk"><a href="https://voh0919.github.io/SignMan/">Play SignMan</a> <a href="https://github.com/voh0919/SignMan">GitHub</a></p>
@@ -602,21 +609,21 @@ nav ul a{font-size:15px}
     <article class="proj" data-slug="gloop">
       <div class="tile" data-cursor="Case study" style="background:#1E6091"><video id="vGloop" style="object-fit:cover" src="media/gloop-cover.mp4" poster="media/gloop-cover.jpg" data-detail="media/gloop-demo.mp4" data-detail-poster="media/gloop-demo.jpg" data-detail-label="Alex runs out of Instagram time and asks Sam for 15 more minutes. Sam slimes the first request out; Alex asks again with a photo of the finished essay, and Sam says yes." muted loop playsinline autoplay preload="metadata" aria-label="Close-ups: a jelly creature counts down minutes, a request card gets slimed, a Yes button sets off confetti"></video></div>
       <div class="cap"><h3>Gloop <span><i>/</i> iPhone app, 2026</span></h3></div>
-      <button type="button" class="more">Case study <span>→</span></button>
+      <button type="button" class="more">Case study</button>
       <template>
         <h2>Gloop</h2>
         <p class="tag">Screen time, held by your friends</p>
         <dl class="meta"><div><dt>Role</dt><dd>Designer and developer</dd></div><div><dt>Timeline</dt><dd>2026</dd></div><div><dt>Scope</dt><dd>iPhone app for iOS 17</dd></div><div><dt>Tools</dt><dd>SwiftUI, Supabase</dd></div></dl>
-        <p class="sn">01 · Overview</p>
+        <p class="sn">Overview</p>
         <h3>Limits are easy to ignore</h3>
         <p class="q">How might we make screen time limits harder to ignore, without making them feel like punishment?</p>
         <p>A limit you set for yourself is one tap away from being ignored. In Gloop, the friends and family you trust hold the key to your distracting apps instead.</p>
-        <p class="sn">02 · How it works</p>
+        <p class="sn">How it works</p>
         <h3>Ask, and you might get slimed</h3>
         <ul><li>Tap a limited app and you land on a block screen. Ask a keyholder for more time, with a photo or video if you like.</li><li>A yes pops the lock open with confetti and a note from them. A no gets you slimed.</li><li>Your crew can send nudges and hearts, and a board ranks everyone by streak or by how much they're cutting back.</li></ul>
         <figure class="fig bleed"><img src="media/gloop-flow.jpg" alt="Three iPhone screens: Instagram locked, a request for 15 more minutes with a photo, and the yes with confetti" loading="lazy"></figure>
         <p class="fcap">Locked, asked, answered.</p>
-        <p class="sn">03 · Key decisions</p>
+        <p class="sn">Key decisions</p>
         <h3>Make it feel alive</h3>
         <p><b>Time you can see.</b> Your remaining time is a jelly creature that wobbles, blinks and shrinks as you use it, fading from slime green to deep ocean blue and getting sleepy as you run low. It's much harder to shrug off than a progress bar.</p>
         <figure class="fig bleed"><img src="media/gloop-blob.jpg" alt="Two iPhone screens: the jelly creature full and green, then small, blue and sleepy" loading="lazy"></figure>
@@ -625,7 +632,7 @@ nav ul a{font-size:15px}
         <figure class="fig bleed"><video src="media/gloop-slime.mp4" poster="media/gloop-slime.jpg" muted loop playsinline autoplay preload="none" aria-label="A request is turned down and the screen gets slimed"></video></figure>
         <p class="fcap">Saying no, the Gloop way.</p>
         <p><b>Consent first.</b> Inviting someone walks through who holds the key, buddy or family, and a consent screen. A setting decides how answers count once two or more people hold your key.</p>
-        <p class="sn">04 · Where it stands</p>
+        <p class="sn">Where it stands</p>
         <h3>Alive, in the Simulator</h3>
         <p>It runs on mock data so the whole flow can be tried in the Simulator, and sign-in with email, Google and Apple already runs on Supabase.</p>
         <p class="lk"><a href="https://github.com/voh0919/Gloop">See the code on GitHub</a></p>
@@ -634,25 +641,25 @@ nav ul a{font-size:15px}
     <article class="proj" data-slug="block-market">
       <div class="tile" data-cursor="Case study" style="background:#C41230"><video id="vBlock" src="media/bm-cover.mp4" poster="media/bm-cover.jpg" style="object-fit:cover" muted loop playsinline autoplay preload="metadata" aria-label="Close-ups: a campus picker hops between schools as a live student count ticks up, a dining spot climbs a ranked list, a day tracker fills in"></video></div>
       <div class="cap"><h3>Block Market <span><i>/</i> Campus marketplace, 2026</span></h3></div>
-      <button type="button" class="more">Case study <span>→</span></button>
+      <button type="button" class="more">Case study</button>
       <template>
         <h2>Block Market</h2>
         <p class="tag">No meal swipe left behind</p>
         <dl class="meta"><div><dt>Role</dt><dd>Growth Strategist</dd></div><div><dt>Timeline</dt><dd>Nov 2026 to now</dd></div><div><dt>Scope</dt><dd>Growth, marketing and product design</dd></div><div><dt>Tools</dt><dd>Figma</dd></div></dl>
-        <p class="sn">01 · Overview</p>
+        <p class="sn">Overview</p>
         <h3>Waste not, pay less</h3>
         <p class="q">How might we make sure no meal swipe goes to waste?</p>
         <p>Block Market is a campus dining marketplace. Students with extra meal swipes order food for classmates, who pay less than restaurant prices, and the sellers earn money for meals they would otherwise waste.</p>
-        <p class="sn">02 · The problem</p>
+        <p class="sn">The problem</p>
         <h3>Two sides, one start</h3>
         <p>On the same campus, one student's swipes go unused while another pays full price at the same dining spots. A marketplace fixes both at once, but only when enough buyers and sellers show up together. Grow one side without the other and orders sit unclaimed, or sellers have nothing to do.</p>
-        <p class="sn">03 · How it works</p>
+        <p class="sn">How it works</p>
         <h3>Order, claim, pick up</h3>
         <ul><li>Buyers choose items from campus spots, pay with Apple Pay or card, and pick up with a receipt screenshot.</li><li>Sellers claim open orders, place them on their meal plan, upload the receipt and withdraw earnings to Venmo.</li><li>A meal plan tracker and an iPhone app round it out.</li></ul>
-        <p class="sn">04 · My role</p>
+        <p class="sn">My role</p>
         <h3>Growth and product, both sides</h3>
         <p>I joined in November 2026. I work on bringing in buyers and sellers across CMU, Pitt, Duquesne and NYU, and on designing new product features in Figma.</p>
-        <p class="sn">05 · Where it stands</p>
+        <p class="sn">Where it stands</p>
         <h3>Stay tuned</h3>
         <p>Block Market is live. My part is new, and I'll add results here as they come in.</p>
         <p class="lk"><a href="https://blockmarket.app">Visit blockmarket.app</a></p>
@@ -680,7 +687,7 @@ nav ul a{font-size:15px}
     <div class="re"><b>Carnegie Mellon University</b><time>Expected May 2029</time><span>B.S. in Information Systems</span></div>
     <div class="re"><b>Bergen County Academies</b><time>June 2026</time><span>Academy for Technology and Computer Science</span></div>
     <h3>Product and design experience</h3>
-    <div class="re"><b>Growth Strategist</b><time>Nov 2026 to now</time><span>Bijective Markets, Block Market</span><ul><li>Drive growth and marketing for a meal-swipe marketplace across CMU, Pitt, Duquesne and NYU</li><li>Design product features and user flows in Figma, from early concepts to high-fidelity prototypes</li></ul></div>
+    <div class="re"><b>Growth Strategist</b><time>Nov 2026 to now</time><span>Block Market</span><ul><li>Drive growth and marketing for a meal-swipe marketplace across CMU, Pitt, Duquesne and NYU</li><li>Design product features and user flows in Figma, from early concepts to high-fidelity prototypes</li></ul></div>
     <div class="re"><b>AI Engineer</b><time>Sep 2026 to now</time><span>ScottyLabs, Carnegie Mellon University</span><ul><li>Build AI features for student-built campus tools like CMU Courses, CMU Eats and CMU Maps</li></ul></div>
     <div class="re"><b>UI/UX Designer</b><time>Sep 2025 to Jan 2026</time><span>This Is, a startup under Schieber Research</span><ul><li>Designed and prototyped core mobile app screens, taking user flows from concept to clickable prototype</li><li>Partnered with the research team to improve accessibility and engagement across core screens</li></ul></div>
     <div class="re"><b>HCI Research Intern</b><time>Sep 2025 to June 2026</time><span>Stevens Institute of Technology</span><ul><li>Researched how humans and AI models perceive music, on a professor-led team of 3</li><li>Built datasets and ran analyses and visualizations to pinpoint where human and AI perception diverge</li></ul></div>
@@ -734,7 +741,6 @@ nav ul a{font-size:15px}
 </template>
 
 <section id="growth"><div class="wrap">
-  <div class="label"><h2>Growth</h2></div>
   <div class="gintro">
     <div>
       <h3 class="big">Growing products with short-form video.</h3>
@@ -770,7 +776,7 @@ nav ul a{font-size:15px}
       <div class="box" style="background:#ffe8f0"><svg id="tBeat" viewBox="0 0 400 260" role="img" aria-label="A ball bouncing on each of four beats, with a rhyme word dropping on beat four"></svg>
         <div class="ctl top"><button type="button" class="ic" id="beatSound" aria-pressed="false" aria-label="Turn sound on" title="Sound"><svg viewBox="0 0 20 20"><path d="M3 8h3l4-4v12l-4-4H3z" fill="currentColor"/><path id="wave" d="M13 7c1.5 1.6 1.5 4.4 0 6M15.5 5c2.8 2.8 2.8 7.2 0 10" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" opacity=".3"/></svg></button><button type="button" class="ic" id="beatWord" aria-label="New rhymes" title="New rhymes"><svg viewBox="0 0 20 20"><path d="M3 6h9l-2.5-2.5M17 14H8l2.5 2.5" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
       <div class="cap"><h3>Rhyme on the beat</h3></div>
-      <div class="links"><a href="https://github.com/voh0919/Freestyle-Frenzy">GitHub</a></div>
+      <div class="links"><button type="button" class="try" data-for="beatSound">Play with sound</button><a href="https://github.com/voh0919/Freestyle-Frenzy">GitHub</a></div>
     </article>
 
     <article class="toy">
@@ -794,7 +800,7 @@ nav ul a{font-size:15px}
         <div class="expr" id="lamExpr" aria-live="polite"></div>
         <div class="ctl"><button type="button" id="lamStep">Step →</button><button type="button" id="lamNext">Next</button></div></div>
       <div class="cap"><h3>Lambda calculus</h3></div>
-      <div class="links"><a href="https://github.com/voh0919/TheLamdaLab">GitHub</a></div>
+      <div class="links"><button type="button" class="try" data-for="lamStep">Step through it</button><a href="https://github.com/voh0919/TheLamdaLab">GitHub</a></div>
     </article>
 
   </div>
@@ -817,7 +823,7 @@ nav ul a{font-size:15px}
 <section><div class="wrap">
   <div class="label"><h2>Where I've been</h2></div>
   <ul class="xps">
-    <li class="xp now" tabindex="0" style="--s:0.667;--e:0.97"><span class="tx"><b>Growth Strategist</b><span class="flip"><small>Bijective Markets</small></span></span><time>2026 to now</time></li>
+    <li class="xp now" tabindex="0" style="--s:0.667;--e:0.97"><span class="tx"><b>Growth Strategist</b><span class="flip"><small>Block Market</small></span></span><time>2026 to now</time></li>
     <li class="xp now" tabindex="0" style="--s:0.667;--e:0.97"><span class="tx"><b>AI Engineer</b><span class="flip"><small>ScottyLabs, Carnegie Mellon University</small></span></span><time>2026 to now</time></li>
     <li class="xp now" tabindex="0" style="--s:0.667;--e:0.97"><span class="tx"><b>Photographer</b><span class="flip"><small>Lunar Gala, Carnegie Mellon University</small></span></span><time>2026 to now</time></li>
     <li class="xp" tabindex="0" style="--s:0.333;--e:0.75"><span class="tx"><b>HCI Research Intern</b><span class="flip"><small>Stevens Institute of Technology</small></span></span><time>2025 to 2026</time></li>
@@ -827,7 +833,7 @@ nav ul a{font-size:15px}
 </div></section>
 
 <section class="contact" id="contact"><div class="wrap">
-  <h2>Let's make something <em>together</em>.</h2>
+  <h2>Let's make something together.</h2>
   <p>I'm looking for product design, product management and startup internships for summer 2027. If you're building something, I'd love to hear about it at vivianoh0919@gmail.com.</p>
   <div class="links"><a href="mailto:vivianoh0919@gmail.com">Email</a><a href="#resume">Résumé</a><a href="https://www.linkedin.com/in/vivian-oh-3b901b32b/">LinkedIn</a></div>
 </div></section>
@@ -978,6 +984,7 @@ add(cp,()=>{cpx=lerp(cpx,px+16,.25);cpy=lerp(cpy,py+18,.25);cp.style.translate=`
 vis.set(cp,true);
 
 
+document.querySelectorAll('.try').forEach(b=>b.addEventListener('click',()=>document.getElementById(b.dataset.for)?.click()));
 /* ---------- growth reel shelf ---------- */
 (()=>{const sh=document.getElementById('shelf');if(!sh)return;const prev=document.getElementById('grPrev'),next=document.getElementById('grNext');
  const inset=()=>{const w=document.querySelector('#growth .wrap'),cs=getComputedStyle(w),x=w.getBoundingClientRect().left+parseFloat(cs.paddingLeft);sh.style.paddingLeft=x+'px';sh.style.paddingRight=x+'px';sh.style.scrollPaddingLeft=x+'px'};inset();addEventListener('resize',inset);
@@ -989,7 +996,7 @@ vis.set(cp,true);
  let open=null;const close=li=>{if(!li)return;li.classList.remove('on');const b=li.querySelector('.reelcard');b.querySelector('iframe')?.remove();b.querySelectorAll('span').forEach(x=>x.hidden=false)};
  sh.querySelectorAll('.reel').forEach(li=>{const b=li.querySelector('.reelcard');b.addEventListener('click',()=>{if(li.classList.contains('on'))return;close(open);open=li;li.classList.add('on');b.querySelectorAll('span').forEach(x=>x.hidden=true);
   const f=document.createElement('iframe');f.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';f.loading='lazy';f.title=b.getAttribute('aria-label').replace(/^Play: /,'');
-  const fit=()=>{const W=b.clientWidth,H=b.clientHeight;if(li.dataset.p==='ig'){const w=Math.round(H*.8);Object.assign(f.style,{width:w+'px',height:(54+Math.ceil(w*1.25)+160)+'px',left:Math.round((W-w)/2)+'px',top:'-54px',right:'auto',bottom:'auto'})}};fit();f.onload=()=>f.classList.add('ready');setTimeout(()=>f.classList.add('ready'),1500);
+  const fit=()=>{const W=b.clientWidth,H=Math.round(W*16/9);if(li.dataset.p==='ig'){const w=Math.round(H*.8);Object.assign(f.style,{width:w+'px',height:(54+Math.ceil(w*1.25)+160)+'px',left:Math.round((W-w)/2)+'px',top:'-54px',right:'auto',bottom:'auto'})}};fit();f.onload=()=>f.classList.add('ready');setTimeout(()=>f.classList.add('ready'),1500);
   f.src=li.dataset.p==='tt'?`https://www.tiktok.com/player/v1/${li.dataset.id}?autoplay=1&music_info=0&description=0&rel=0`:`https://www.instagram.com/reel/${li.dataset.id}/embed/`;b.appendChild(f);sh.dispatchEvent(new Event('scroll'))})});
 
  // clothesline: each card follows a smoothed scroll speed on a soft spring
@@ -1082,7 +1089,7 @@ const pages=k=>{const L=document.createElement('div'),R=document.createElement('
  if(!isCase(k)){const tpl=tplFor(k),t=tpl.content.cloneNode(true);L.innerHTML=`<p class="chap"><i style="background:var(--accent)"></i>${tpl.dataset.chap}</p>`;L.append(...t.querySelector('[data-page=L]').childNodes);R.append(...t.querySelector('[data-page=R]').childNodes);
   L.insertAdjacentHTML('beforeend','<span class="pno">1</span>');R.insertAdjacentHTML('beforeend','<span class="pno">2</span>');const h=L.querySelector('h2');if(h)h.id='bTitle';return{L:L.innerHTML,R:R.innerHTML,src:null,foot:tpl.dataset.foot}}
  const pr=projs[k],tile=pr.querySelector('.tile'),kids=[...pr.querySelector('template').content.cloneNode(true).children],cut=kids.findIndex(x=>x.classList&&x.classList.contains('sn'));
- L.innerHTML=`<p class="chap"><i style="background:${TAB[pr.dataset.slug]}"></i>Case study ${k+1} of ${projs.length}</p><div class="btile" style="background:${tile.style.background}">${tile.querySelector('video')?detailVideo(tile.querySelector('video')):'<svg viewBox="0 0 400 300" aria-hidden="true"></svg>'}</div>`;
+ L.innerHTML=`<div class="btile" style="background:${tile.style.background}">${tile.querySelector('video')?detailVideo(tile.querySelector('video')):'<svg viewBox="0 0 400 300" aria-hidden="true"></svg>'}</div>`;
  kids.slice(0,cut).forEach(x=>L.appendChild(x));kids.slice(cut).forEach(x=>R.appendChild(x));
  L.insertAdjacentHTML('beforeend',`<span class="pno">${k*2+1}</span>`);R.insertAdjacentHTML('beforeend',`<span class="pno">${k*2+2}</span>`);
  const h=L.querySelector('h2');if(h)h.id='bTitle';return{L:L.innerHTML,R:R.innerHTML,src:tile.querySelector('svg')}};
